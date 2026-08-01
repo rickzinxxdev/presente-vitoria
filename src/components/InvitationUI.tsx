@@ -300,16 +300,6 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
                 <Lock className="w-3.5 h-3.5 text-red-600" />
                 Senha de Acesso do Casal
               </span>
-              <button 
-                type="button" 
-                onClick={() => {
-                  setNewPasswordInput(configuredPassword);
-                  setShowSetPasswordModal(true);
-                }}
-                className="text-[10px] text-red-600 hover:text-red-700 hover:underline font-bold flex items-center gap-1 cursor-pointer"
-              >
-                ⚙️ Definir Senha
-              </button>
             </div>
             <input 
               type="password"
