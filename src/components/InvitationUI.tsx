@@ -48,13 +48,13 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
           initial={{ y: 20, opacity: 0, rotate: 0 }}
           animate={{ y: 0, opacity: 1, rotate: -2 }}
           transition={{ delay: 0.5 }}
-          className="absolute -bottom-2 sm:-bottom-4 z-20 flex items-center gap-3 sm:gap-4 uppercase font-black text-[10px] sm:text-sm tracking-widest italic bg-white text-red-700 px-4 sm:px-8 py-2 sm:py-3 shadow-xl rounded-full whitespace-nowrap"
+          className="absolute -bottom-2 sm:-bottom-4 z-20 flex items-center justify-center gap-1.5 sm:gap-4 uppercase font-black text-[9px] sm:text-sm tracking-wider sm:tracking-widest italic bg-white text-red-700 px-3.5 sm:px-8 py-2 sm:py-3 shadow-xl rounded-full max-w-[95vw] overflow-hidden text-ellipsis whitespace-nowrap"
         >
-          <span className="flex items-center gap-1.5"><Heart className="w-3.5 h-3.5 fill-red-600" /> 1 Mês de Nós</span>
+          <span className="flex items-center gap-1"><Heart className="w-3.5 h-3.5 fill-red-600 shrink-0" /> 1 Mês de Nós</span>
           <span>•</span>
           <span>Desde o Dia 29</span>
-          <span>•</span>
-          <span className="text-purple-800">TI & Tecnologia</span>
+          <span className="hidden xs:inline">•</span>
+          <span className="text-purple-800 hidden xs:inline">TI & Tecnologia</span>
         </motion.div>
       </div>
 

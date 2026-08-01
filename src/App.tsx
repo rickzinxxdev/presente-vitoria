@@ -29,12 +29,6 @@ export default function App() {
         playing={isPlaying && (stage === 'cinematic' || stage === 'letter' || stage === 'final')} 
       />
 
-      {/* Trilha Sonora 2: Galeria de Fotos de Vitória (9Sk7RQtSl5g) - toca apenas na galeria */}
-      <MusicPlayer 
-        url="https://youtu.be/9Sk7RQtSl5g?si=Ry9odyj-3GEqsXtw" 
-        playing={isPlaying && stage === 'gallery'} 
-      />
-
       <AnimatePresence mode="wait">
         {stage === 'invitation' && (
           <motion.div

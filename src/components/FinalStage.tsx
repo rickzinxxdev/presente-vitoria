@@ -43,7 +43,7 @@ export default function FinalStage({ onGoToGallery, onGoToLetter }: FinalStagePr
           <h1 className="font-heading text-4xl sm:text-7xl italic tracking-tighter leading-tight drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
             Obrigado, Vitória
           </h1>
-          <p className="font-sans text-sm sm:text-base uppercase tracking-[0.3em] text-red-400 font-black">
+          <p className="font-sans text-xs sm:text-base uppercase tracking-[0.15em] sm:tracking-[0.3em] text-red-400 font-black px-2">
             Por ser a coisa mais linda que já me aconteceu
           </p>
         </motion.div>

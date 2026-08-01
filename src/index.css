@@ -210,6 +210,41 @@
   padding-left: 5px;
 }
 
+@keyframes animGravityMobile {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  30%, 80% {
+    letter-spacing: 10px;
+    padding-left: 10px;
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  92%, 100% {
+    letter-spacing: 8px;
+    padding-left: 8px;
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  #title {
+    font-size: 24px !important;
+    letter-spacing: 6px !important;
+    margin-top: -40px !important;
+    padding-left: 0 !important;
+    animation: animGravityMobile 22s ease-in-out var(--animation-iteration) !important;
+  }
+  #subtitle {
+    font-size: 11px !important;
+    letter-spacing: 2px !important;
+    padding-left: 0 !important;
+    margin-top: 16px !important;
+  }
+}
+
 .subtitle-part-1 { animation: animDont 22s ease-in-out var(--animation-iteration); display: inline-block; }
 .subtitle-part-2 { animation: animLet 22s ease-in-out var(--animation-iteration); display: inline-block; }
 .subtitle-part-3 { animation: animGo 22s ease-in-out var(--animation-iteration); display: inline-block; }

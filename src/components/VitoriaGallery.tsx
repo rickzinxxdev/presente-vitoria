@@ -12,8 +12,21 @@ import {
   Calendar, 
   Code2, 
   Film,
-  Camera
+  Camera,
+  Play,
+  Plus,
+  ListMusic,
+  ExternalLink,
+  Volume2
 } from "lucide-react";
+import { onSnapshot, doc, deleteDoc } from "firebase/firestore";
+import { 
+  photosCollection, 
+  playlistCollection, 
+  savePhotoToFirestore, 
+  saveSongToFirestore, 
+  deleteSongFromFirestore 
+} from "../lib/firebase";
 
 export interface PhotoItem {
   id: string;
@@ -22,6 +35,42 @@ export interface PhotoItem {
   tag: string;
   date?: string;
   isCustom?: boolean;
+}
+
+export interface PlaylistItem {
+  id: string;
+  title: string;
+  artist: string;
+  url: string;
+  videoId: string;
+}
+
+const defaultPlaylist: PlaylistItem[] = [
+  {
+    id: "default-1",
+    title: "Pupila",
+    artist: "ANAVITÓRIA • Vitor Kley",
+    url: "https://youtu.be/9Sk7RQtSl5g",
+    videoId: "9Sk7RQtSl5g"
+  },
+  {
+    id: "default-2",
+    title: "Anunciação",
+    artist: "Alceu Valença",
+    url: "https://youtu.be/1sI1D6D24A4",
+    videoId: "1sI1D6D24A4"
+  }
+];
+
+function extractYouTubeId(url: string): string {
+  if (url.includes("v=")) {
+    return url.split("v=")[1]?.split("&")[0] || "";
+  } else if (url.includes("youtu.be/")) {
+    return url.split("youtu.be/")[1]?.split("?")[0] || "";
+  } else if (url.includes("embed/")) {
+    return url.split("embed/")[1]?.split("?")[0] || "";
+  }
+  return "";
 }
 
 // Inicialmente sem fotos para que Henrique e Vitória adicionem manualmente as suas fotos preferidas
@@ -37,18 +86,118 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
   const [selectedPhoto, setSelectedPhoto] = useState<PhotoItem | null>(null);
   const [filter, setFilter] = useState<string>("todos");
 
-  // Load any custom photos saved in localStorage
+  // Playlist & Music Player States
+  const [playlist, setPlaylist] = useState<PlaylistItem[]>(defaultPlaylist);
+  const [activeSong, setActiveSong] = useState<PlaylistItem>(defaultPlaylist[0]);
+  const [isPlayingSong, setIsPlayingSong] = useState(true);
+  const [newSongTitle, setNewSongTitle] = useState("");
+  const [newSongArtist, setNewSongArtist] = useState("");
+  const [newSongUrl, setNewSongUrl] = useState("");
+  const [showAddSong, setShowAddSong] = useState(false);
+
+  // Load and sync photos & playlist from Firestore (with localStorage fallback)
   useEffect(() => {
+    // 1. Initial localStorage fallback
     try {
-      const saved = localStorage.getItem("vitoria_custom_photos");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        setPhotos(parsed);
+      const savedPhotos = localStorage.getItem("vitoria_custom_photos");
+      if (savedPhotos) {
+        setPhotos(JSON.parse(savedPhotos));
+      }
+      const savedPlaylist = localStorage.getItem("vitoria_custom_playlist");
+      if (savedPlaylist) {
+        const parsedPlaylist = JSON.parse(savedPlaylist);
+        if (parsedPlaylist && parsedPlaylist.length > 0) {
+          setPlaylist(parsedPlaylist);
+          setActiveSong(parsedPlaylist[0]);
+        }
       }
     } catch (e) {
-      console.error("Erro ao carregar fotos salvas", e);
+      console.error("Erro ao carregar storage local", e);
     }
+
+    // 2. Real-time Firestore listeners
+    const unsubscribePhotos = onSnapshot(photosCollection, (snapshot) => {
+      const firestorePhotos: PhotoItem[] = [];
+      snapshot.forEach((docSnap) => {
+        firestorePhotos.push(docSnap.data() as PhotoItem);
+      });
+      if (firestorePhotos.length > 0) {
+        setPhotos(firestorePhotos);
+        try {
+          localStorage.setItem("vitoria_custom_photos", JSON.stringify(firestorePhotos));
+        } catch (err) {}
+      }
+    }, (error) => {
+      console.error("Erro no onSnapshot de photos:", error);
+    });
+
+    const unsubscribePlaylist = onSnapshot(playlistCollection, (snapshot) => {
+      const firestoreSongs: PlaylistItem[] = [];
+      snapshot.forEach((docSnap) => {
+        firestoreSongs.push(docSnap.data() as PlaylistItem);
+      });
+      if (firestoreSongs.length > 0) {
+        setPlaylist(firestoreSongs);
+        setActiveSong((prev) => firestoreSongs.find(s => s.id === prev?.id) || firestoreSongs[0]);
+        try {
+          localStorage.setItem("vitoria_custom_playlist", JSON.stringify(firestoreSongs));
+        } catch (err) {}
+      }
+    }, (error) => {
+      console.error("Erro no onSnapshot da playlist:", error);
+    });
+
+    return () => {
+      unsubscribePhotos();
+      unsubscribePlaylist();
+    };
   }, []);
+
+  const handleAddSong = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const vid = extractYouTubeId(newSongUrl);
+    if (!vid || !newSongTitle.trim()) {
+      alert("Por favor, insira um link válido do YouTube e o nome da música.");
+      return;
+    }
+    const newSong: PlaylistItem = {
+      id: `song-${Date.now()}`,
+      title: newSongTitle.trim(),
+      artist: newSongArtist.trim() || "Henrique & Vitória",
+      url: newSongUrl.trim(),
+      videoId: vid
+    };
+    const updated = [...playlist, newSong];
+    setPlaylist(updated);
+    setActiveSong(newSong);
+    setIsPlayingSong(true);
+    setNewSongTitle("");
+    setNewSongArtist("");
+    setNewSongUrl("");
+    setShowAddSong(false);
+    try {
+      localStorage.setItem("vitoria_custom_playlist", JSON.stringify(updated));
+    } catch (err) {
+      console.error("Erro ao salvar playlist localmente", err);
+    }
+    await saveSongToFirestore(newSong);
+  };
+
+  const handleDeleteSong = async (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const updated = playlist.filter(s => s.id !== id);
+    if (updated.length === 0) return; // manter ao menos 1
+    setPlaylist(updated);
+    if (activeSong.id === id) {
+      setActiveSong(updated[0]);
+    }
+    try {
+      localStorage.setItem("vitoria_custom_playlist", JSON.stringify(updated));
+    } catch (err) {
+      console.error("Erro ao deletar música localmente", err);
+    }
+    await deleteSongFromFirestore(id);
+  };
 
   const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -56,7 +205,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
     files.forEach((file, index) => {
       const reader = new FileReader();
-      reader.onload = (event) => {
+      reader.onload = async (event) => {
         const base64 = event.target?.result as string;
         if (!base64) return;
 
@@ -81,16 +230,17 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           try {
             localStorage.setItem("vitoria_custom_photos", JSON.stringify(updated));
           } catch (err) {
-            console.error("Erro ao salvar foto", err);
+            console.error("Erro ao salvar foto localmente", err);
           }
           return updated;
         });
+        await savePhotoToFirestore(newPhoto);
       };
       reader.readAsDataURL(file);
     });
   };
 
-  const handleDelete = (id: string, e: React.MouseEvent) => {
+  const handleDelete = async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     const updated = photos.filter(p => p.id !== id);
     setPhotos(updated);
@@ -99,6 +249,11 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
       localStorage.setItem("vitoria_custom_photos", JSON.stringify(customOnly));
     } catch (err) {
       console.error("Erro ao atualizar storage", err);
+    }
+    try {
+      await deleteDoc(doc(photosCollection, id));
+    } catch (err) {
+      console.error("Erro ao deletar foto do Firestore:", err);
     }
   };
 
@@ -128,10 +283,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
           {/* Add custom photo input */}
-          <label className="cursor-pointer flex items-center gap-2 px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-red-900/30">
-            <Upload className="w-4 h-4" />
+          <label className="cursor-pointer flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all shadow-lg shadow-red-900/30 text-center">
+            <Upload className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             Adicionar Fotos Nossas
             <input
               type="file"
@@ -141,48 +296,151 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
               className="hidden"
             />
           </label>
-
-          <button
-            onClick={onNext}
-            className="flex items-center gap-2 px-5 py-2 rounded-full bg-white text-black hover:bg-white/90 font-bold text-xs uppercase tracking-wider transition-all shadow-lg"
-          >
-            Ir para Declaração <Sparkles className="w-4 h-4 text-red-600" />
-          </button>
         </div>
       </div>
 
-      {/* Instagram Story / Pupila Music Tribute Banner */}
+      {/* Interactive YouTube Playlist & Player Banner */}
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 max-w-6xl mx-auto mb-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-red-950/40 via-purple-950/40 to-black border border-red-500/30 backdrop-blur-xl shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6"
+        className="relative z-10 max-w-6xl mx-auto mb-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-red-950/50 via-purple-950/40 to-[#121218] border border-red-500/30 backdrop-blur-xl shadow-2xl space-y-6"
       >
-        <div className="space-y-2 text-center md:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-[10px] font-bold tracking-widest uppercase">
-            <Music className="w-3.5 h-3.5" /> Trilha Sonora Oficial • Em repetição
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-[10px] font-bold tracking-widest uppercase">
+              <ListMusic className="w-3.5 h-3.5" /> Nossa Playlist de 1 Mês • Toca no Site
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black italic tracking-tight">
+              Músicas que Me Lembram Você 🎶
+            </h2>
+            <p className="text-xs sm:text-sm text-white/70">
+              Adicione links do <span className="text-white font-bold underline decoration-red-500">YouTube</span> para montar nossa trilha sonora perfeita. Clique em qualquer música abaixo para tocar no site!
+            </p>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black italic">
-            "agora vou baixar essa música e ficar ouvindo ela constantemente"
-          </h2>
-          <p className="text-sm text-white/70">
-            Quando escuto <span className="text-white font-bold underline decoration-red-500">Pupila</span>, é em você que eu penso na hora. A sintonia perfeita de tudo.
-          </p>
+
+          {/* Embedded Mini YouTube Player */}
+          <div className="w-full lg:w-80 aspect-video rounded-2xl overflow-hidden bg-black border border-white/20 shadow-2xl shrink-0 relative">
+            <iframe
+              src={`https://www.youtube.com/embed/${activeSong?.videoId || "9Sk7RQtSl5g"}?autoplay=${isPlayingSong ? 1 : 0}&modestbranding=1&rel=0`}
+              title={activeSong?.title || "Playlist"}
+              className="w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
         </div>
 
-        {/* Music Player Mockup Badge */}
-        <div className="flex items-center gap-4 bg-black/60 px-5 py-3 rounded-2xl border border-white/10 shrink-0">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-green-500 to-emerald-400 flex items-center justify-center text-black font-bold">
-            <Music className="w-5 h-5 animate-spin" style={{ animationDuration: "8s" }} />
+        {/* Playlist Tracks List & Add Song Button */}
+        <div className="border-t border-white/10 pt-6 space-y-4">
+          <div className="flex items-center justify-between flex-wrap gap-3">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-red-300 flex items-center gap-2">
+              <Volume2 className="w-4 h-4 text-emerald-400" /> Músicas da Playlist ({playlist.length})
+            </h3>
+            <button
+              onClick={() => setShowAddSong(!showAddSong)}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-bold text-white transition-all"
+            >
+              <Plus className="w-3.5 h-3.5 text-red-400" />
+              {showAddSong ? "Fechar do YouTube" : "Adicionar do YouTube"}
+            </button>
           </div>
-          <div>
-            <p className="text-xs font-bold text-white leading-none mb-1">Pupila</p>
-            <p className="text-[10px] text-emerald-400 font-medium">ANAVITÓRIA • Vitor Kley</p>
-          </div>
-          <div className="flex items-end gap-1 h-5 px-2">
-            <span className="w-1 bg-emerald-400 animate-pulse h-3" />
-            <span className="w-1 bg-emerald-400 animate-pulse h-5" />
-            <span className="w-1 bg-emerald-400 animate-pulse h-2" />
-            <span className="w-1 bg-emerald-400 animate-pulse h-4" />
+
+          {/* Add Song Form */}
+          <AnimatePresence>
+            {showAddSong && (
+              <motion.form
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                onSubmit={handleAddSong}
+                className="bg-black/50 p-4 rounded-2xl border border-white/10 space-y-3 overflow-hidden"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Link do YouTube (ex: https://youtu.be/...)"
+                    value={newSongUrl}
+                    onChange={(e) => setNewSongUrl(e.target.value)}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-red-500"
+                  />
+                  <input
+                    type="text"
+                    required
+                    placeholder="Nome da música (ex: Pupila - Anavitória)"
+                    value={newSongTitle}
+                    onChange={(e) => setNewSongTitle(e.target.value)}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-red-500"
+                  />
+                </div>
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    className="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg"
+                  >
+                    Adicionar e Tocar Agora
+                  </button>
+                </div>
+              </motion.form>
+            )}
+          </AnimatePresence>
+
+          {/* Songs List Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-52 overflow-y-auto pr-1">
+            {playlist.map((song) => {
+              const isCurrent = activeSong?.id === song.id;
+              return (
+                <div
+                  key={song.id}
+                  onClick={() => {
+                    setActiveSong(song);
+                    setIsPlayingSong(true);
+                  }}
+                  className={`group relative flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${
+                    isCurrent
+                      ? "bg-red-950/40 border-red-500/50 shadow-lg shadow-red-950/20"
+                      : "bg-black/30 border-white/5 hover:bg-white/5 hover:border-white/10"
+                  }`}
+                >
+                  <div className="flex items-center gap-3 overflow-hidden">
+                    <div
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold text-xs ${
+                        isCurrent
+                          ? "bg-red-600 text-white animate-pulse"
+                          : "bg-white/10 text-white/70"
+                      }`}
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                    </div>
+                    <div className="overflow-hidden">
+                      <p className={`text-xs font-bold truncate ${isCurrent ? "text-white" : "text-white/90"}`}>
+                        {song.title}
+                      </p>
+                      <p className="text-[10px] text-white/50 truncate">
+                        {song.artist}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    {isCurrent && (
+                      <span className="text-[10px] uppercase font-bold text-red-400 bg-red-500/20 px-2 py-0.5 rounded-full">
+                        Tocando
+                      </span>
+                    )}
+                    {playlist.length > 1 && (
+                      <button
+                        onClick={(e) => handleDeleteSong(song.id, e)}
+                        className="p-1.5 rounded-full hover:bg-red-600/30 text-white/40 hover:text-red-400 transition-colors"
+                        title="Remover da playlist"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </motion.div>
@@ -298,6 +556,18 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           "Em apenas um mês, parece que te conheço de outras vidas... Que a gente continue descobrindo o mundo juntos."
         </p>
       </motion.div>
+
+      {/* Footer Navigation Button to Declaration */}
+      <div className="relative z-10 max-w-6xl mx-auto mt-10 flex justify-center pb-12">
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.98 }}
+          onClick={onNext}
+          className="flex items-center gap-2.5 px-8 py-4 rounded-full bg-white text-black hover:bg-white/90 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-2xl shadow-white/10 cursor-pointer"
+        >
+          Ir para Declaração & Carta de 1 Mês <Sparkles className="w-5 h-5 text-red-600 shrink-0" />
+        </motion.button>
+      </div>
 
       {/* Lightbox Modal */}
       <AnimatePresence>

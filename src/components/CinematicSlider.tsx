@@ -76,21 +76,9 @@ export default function CinematicSlider({ onComplete }: CinematicSliderProps) {
   return (
     <div className="fixed inset-0 z-[100] bg-black overflow-hidden">
       <ShaderAnimation>
-        <div className="relative w-full h-full flex flex-col items-center justify-center text-white px-6">
-          
-          {/* Cinematic Letterbox Effects */}
-          <div className="absolute top-0 left-0 w-full h-[15vh] bg-black/50 backdrop-blur-md z-20 pointer-events-none flex items-center justify-between px-8">
-            <div className="flex items-center gap-2 text-red-500 font-bold text-xs uppercase tracking-widest">
-              <Heart className="w-4 h-4 fill-red-500" /> Vitória • 1 Mês de Nós
-            </div>
-            <div className="flex items-center gap-2 text-xs text-white/60">
-              <Music className="w-3.5 h-3.5 text-emerald-400" /> Pupila • ANAVITÓRIA
-            </div>
-          </div>
-          <div className="absolute bottom-0 left-0 w-full h-[15vh] bg-black/50 backdrop-blur-md z-20 pointer-events-none"></div>
-
+        <div className="relative w-full h-full flex flex-col items-center justify-center text-white px-4 sm:px-6">
           {/* Progress Bar (Cinematic Style) */}
-          <div className="absolute bottom-[17vh] left-1/2 -translate-x-1/2 w-48 h-[2px] bg-white/20 z-30">
+          <div className="absolute bottom-12 sm:bottom-16 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-[2px] bg-white/20 z-30">
             <motion.div 
               className="h-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)]"
               style={{ width: `${progress}%` }}
@@ -105,23 +93,23 @@ export default function CinematicSlider({ onComplete }: CinematicSliderProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 1.05, y: -20 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-center max-w-2xl flex flex-col items-center gap-6 z-10"
+              className="text-center max-w-xl flex flex-col items-center gap-4 sm:gap-6 z-10 px-2"
             >
               {/* Emblem badge */}
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-red-500/40 bg-red-950/40 backdrop-blur-xl shadow-2xl shadow-red-900/30 flex flex-col items-center justify-center gap-2">
+              <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-red-500/40 bg-red-950/40 backdrop-blur-xl shadow-2xl shadow-red-900/30 flex flex-col items-center justify-center gap-1.5 sm:gap-2">
                 {React.createElement(messages[currentIndex].icon, {
-                  className: "w-10 h-10 sm:w-12 sm:h-12 text-red-500 animate-pulse"
+                  className: "w-9 h-9 sm:w-12 sm:h-12 text-red-500 animate-pulse"
                 })}
-                <div className="bg-black/80 backdrop-blur-md px-3 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase text-red-300">
+                <div className="bg-black/80 backdrop-blur-md px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase text-red-300">
                   {messages[currentIndex].tag}
                 </div>
               </div>
 
               <div>
-                <h2 className="text-3xl sm:text-5xl font-black italic tracking-tighter mb-3 font-heading drop-shadow-2xl text-white">
+                <h2 className="text-2xl sm:text-5xl font-black italic tracking-tighter mb-2 sm:mb-3 font-heading drop-shadow-2xl text-white leading-tight">
                   {messages[currentIndex].title}
                 </h2>
-                <p className="text-xs sm:text-sm font-bold tracking-[0.3em] uppercase text-red-300">
+                <p className="text-[11px] sm:text-sm font-bold tracking-[0.15em] sm:tracking-[0.3em] uppercase text-red-300">
                   {messages[currentIndex].subtitle}
                 </p>
               </div>
@@ -131,10 +119,10 @@ export default function CinematicSlider({ onComplete }: CinematicSliderProps) {
           {/* Skip Button */}
           <button 
             onClick={onComplete}
-            className="absolute bottom-8 right-8 z-40 group flex items-center gap-2 text-[10px] font-black tracking-widest uppercase opacity-60 hover:opacity-100 transition-all bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full"
+            className="absolute top-4 right-4 sm:top-auto sm:bottom-8 sm:right-8 z-40 group flex items-center gap-2 text-[10px] font-black tracking-widest uppercase opacity-80 sm:opacity-60 hover:opacity-100 transition-all bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-full"
           >
             Pular Introdução
-            <SkipForward className="w-4 h-4 group-hover:translate-x-1 transition-transform text-red-400" />
+            <SkipForward className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform text-red-400" />
           </button>
 
           {/* Vignette */}

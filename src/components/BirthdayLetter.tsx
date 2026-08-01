@@ -104,23 +104,14 @@ export default function BirthdayLetter({ onBack, isPlaying, onToggleMusic, onCom
       />
 
       {/* Floating Header Buttons */}
-      <div className="fixed top-6 right-6 z-[130] flex items-center gap-3">
-        {onGallery && (
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            onClick={onGallery}
-            className="px-4 py-2 bg-red-600 hover:bg-red-700 backdrop-blur-xl rounded-full flex items-center gap-2 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-xl"
-          >
-            <ImageIcon className="w-4 h-4" /> Ver Fotos de Vitória
-          </motion.button>
-        )}
-
+      <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[130] flex items-center gap-2 sm:gap-3">
         <motion.button
           whileHover={{ scale: 1.05 }}
           onClick={() => setIsModalOpen(true)}
-          className="px-4 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/20 rounded-full flex items-center gap-2 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-xl"
+          className="px-3 py-1.5 sm:px-4 sm:py-2 bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/20 rounded-full flex items-center gap-1.5 sm:gap-2 text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all shadow-xl"
         >
-          <BookOpen className="w-4 h-4 text-red-400" /> Ler Carta Completa
+          <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-400" />
+          <span className="hidden xs:inline">Ler</span> Carta<span className="hidden sm:inline"> Completa</span>
         </motion.button>
 
         <motion.button
@@ -128,10 +119,10 @@ export default function BirthdayLetter({ onBack, isPlaying, onToggleMusic, onCom
           animate={{ opacity: 0.8, scale: 1 }}
           whileHover={{ opacity: 1 }}
           onClick={onToggleMusic}
-          className="w-10 h-10 bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/20 rounded-full flex items-center justify-center text-white transition-all shadow-xl"
+          className="w-9 h-9 sm:w-10 sm:h-10 bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/20 rounded-full flex items-center justify-center text-white transition-all shadow-xl"
           title="Alternar Música"
         >
-          {isPlaying ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5 text-red-400" />}
+          {isPlaying ? <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" /> : <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-red-400" />}
         </motion.button>
       </div>
 
@@ -141,27 +132,27 @@ export default function BirthdayLetter({ onBack, isPlaying, onToggleMusic, onCom
         animate={{ opacity: 0.6, x: 0 }}
         whileHover={{ opacity: 1 }}
         onClick={onBack}
-        className="fixed top-6 left-6 z-[130] flex items-center gap-2 text-white/60 hover:text-white transition-colors uppercase tracking-[0.2em] text-xs font-bold"
+        className="fixed top-4 left-4 sm:top-6 sm:left-6 z-[130] flex items-center gap-1.5 sm:gap-2 text-white/70 hover:text-white transition-colors uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[10px] sm:text-xs font-bold bg-black/40 sm:bg-transparent px-3 py-1.5 sm:px-0 rounded-full sm:rounded-none backdrop-blur-md sm:backdrop-blur-none"
       >
-        <ArrowLeft className="w-4 h-4" /> Voltar
+        <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Voltar
       </motion.button>
 
       {/* Navigation Controls */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[140] flex items-center gap-6">
+      <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-[140] flex items-center gap-3 sm:gap-6">
         <button 
           disabled={currentIndex === 0}
           onClick={() => setCurrentIndex(prev => prev - 1)}
-          className="text-xs font-black tracking-widest uppercase opacity-60 hover:opacity-100 transition-all disabled:hidden text-white px-3 py-1 bg-white/10 rounded-full"
+          className="text-[10px] sm:text-xs font-black tracking-widest uppercase opacity-80 hover:opacity-100 transition-all disabled:hidden text-white px-3.5 py-1.5 bg-white/15 hover:bg-white/25 rounded-full backdrop-blur-md border border-white/10 shadow-lg"
         >
           Anterior
         </button>
-        <div className="text-xs font-black tracking-widest text-white/40">
+        <div className="text-[11px] sm:text-xs font-black tracking-widest text-white/60 bg-black/40 px-3 py-1 rounded-full backdrop-blur-md">
           {currentIndex + 1} / {letterSegments.length}
         </div>
         <button 
           disabled={currentIndex === letterSegments.length - 1}
           onClick={() => setCurrentIndex(prev => prev + 1)}
-          className="text-xs font-black tracking-widest uppercase opacity-60 hover:opacity-100 transition-all disabled:hidden text-white px-3 py-1 bg-white/10 rounded-full"
+          className="text-[10px] sm:text-xs font-black tracking-widest uppercase opacity-80 hover:opacity-100 transition-all disabled:hidden text-white px-3.5 py-1.5 bg-white/15 hover:bg-white/25 rounded-full backdrop-blur-md border border-white/10 shadow-lg"
         >
           Próximo
         </button>
