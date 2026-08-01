@@ -27,7 +27,7 @@ const messages = [
     subtitle: "A coisa mais linda que já me aconteceu.",
     delay: 9000,
     icon: Heart,
-    tag: "TRILHA: PUPILA"
+    tag: "TRILHA: LANA DEL REY"
   },
   {
     title: "PRIMEIRO BEIJO MÁGICO",

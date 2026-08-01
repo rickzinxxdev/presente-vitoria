@@ -47,6 +47,13 @@ export interface PlaylistItem {
 
 const defaultPlaylist: PlaylistItem[] = [
   {
+    id: "default-lana",
+    title: "Young and Beautiful",
+    artist: "Lana Del Rey",
+    url: "https://youtu.be/tQz93eTCpSA",
+    videoId: "tQz93eTCpSA"
+  },
+  {
     id: "default-1",
     title: "Pupila",
     artist: "ANAVITÓRIA • Vitor Kley",
@@ -211,7 +218,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
         const captions = [
           "A coisa mais linda que já me aconteceu. O seu sorriso tem um poder absurdo de transformar o meu dia.",
-          "Quando escuto 'Pupila', é em você que eu penso na hora. Você virou minha música favorita.",
+          "Quero namorar com você e que você seja minha mulher. Não precisa ter medo de se entregar, sou mais que apaixonado em você.",
           "O seu cabelo cacheado é perfeito de um jeito único, até o seu jeitinho mais simples me fascina.",
           "Aquele nosso primeiro beijo... foi algo simplesmente mágico. Sintonia perfeita de Dia 29."
         ];
@@ -367,7 +374,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                   <input
                     type="text"
                     required
-                    placeholder="Nome da música (ex: Pupila - Anavitória)"
+                    placeholder="Nome da música (ex: Young & Beautiful - Lana Del Rey)"
                     value={newSongTitle}
                     onChange={(e) => setNewSongTitle(e.target.value)}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-red-500"

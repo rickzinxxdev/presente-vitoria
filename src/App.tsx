@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import BackgroundShaders from "@/components/ui/background-shaders"
 import InvitationUI from "@/components/InvitationUI"
@@ -14,18 +14,44 @@ export default function App() {
   const [stage, setStage] = useState<AppStage>('invitation');
   const [isPlaying, setIsPlaying] = useState(false);
 
+  // Proteção anti-clonagem e anti-inspeção do site
+  useEffect(() => {
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Bloquear F12, Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "i" || e.key === "C" || e.key === "c" || e.key === "J" || e.key === "j")) ||
+        (e.ctrlKey && (e.key === "U" || e.key === "u" || e.key === "S" || e.key === "s"))
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("contextmenu", handleContextMenu);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("contextmenu", handleContextMenu);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
   const handleConfirm = () => {
     setStage('cinematic');
     setIsPlaying(true);
   };
 
   return (
-    <main className="relative overflow-hidden selection:bg-red-500/30">
+    <main className="relative overflow-hidden select-none selection:bg-red-500/30">
       <BackgroundShaders />
       
-      {/* Trilha Sonora 1: História, Declaração e Final (tQz93eTCpSA) - toca de onde parou */}
+      {/* Trilha Sonora 1: História, Declaração e Final (Lana Del Rey) */}
       <MusicPlayer 
-        url="https://youtu.be/tQz93eTCpSA?si=El_cHrTN6LecY9nI" 
+        url="https://youtu.be/tQz93eTCpSA?si=mIj6Xyy5SmfHLI2L" 
         playing={isPlaying && (stage === 'cinematic' || stage === 'letter' || stage === 'final')} 
       />
 
