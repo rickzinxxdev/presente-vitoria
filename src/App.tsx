@@ -49,10 +49,10 @@ export default function App() {
     <main className="relative overflow-hidden select-none selection:bg-red-500/30">
       <BackgroundShaders />
       
-      {/* Trilha Sonora 1: História, Declaração e Final (Lana Del Rey) */}
+      {/* Trilha Sonora do Casal (Lana Del Rey - Young and Beautiful): Pausa ao entrar na galeria e volta ao sair */}
       <MusicPlayer 
         url="https://youtu.be/tQz93eTCpSA?si=mIj6Xyy5SmfHLI2L" 
-        playing={isPlaying && (stage === 'cinematic' || stage === 'letter' || stage === 'final')} 
+        playing={isPlaying && stage !== 'gallery'} 
       />
 
       <AnimatePresence mode="wait">

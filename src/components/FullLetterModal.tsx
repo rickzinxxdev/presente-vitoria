@@ -44,19 +44,19 @@ export default function FullLetterModal({ isOpen, onClose }: FullLetterModalProp
             {/* Letter Content */}
             <div className="space-y-5 text-sm sm:text-base text-white/90 leading-relaxed font-sans border-l-2 border-red-500/50 pl-4 sm:pl-6 my-6">
               <p>
-                Sabe, dizem que algumas conexões simplesmente não acontecem por acaso — elas são escritas, alinhadas pelas estrelas e preparadas nos mínimos detalhes. Desde o dia 29, quando nossos caminhos se cruzaram, nada mais foi igual. Em apenas um mês, parece que te conheço de outras vidas, e a cada conversa nossa eu só confirmo o quanto a gente combina em tudo, até no amor por tecnologia e TI.
+                Dizem que algumas conexões não acontecem por acaso — elas são escritas, alinhadas pelas estrelas e preparadas nos mínimos detalhes. Desde o dia 29, quando nossos caminhos se cruzaram, minha vida mudou. Em apenas um mês, sinto como se te conhecesse de outras vidas, e a cada conversa nossa confirmo o quanto combinamos em tudo, inclusive na nossa paixão por tecnologia e TI.
               </p>
               <p>
-                Eu queria que você pudesse se olhar através dos meus olhos, pelo menos por um segundo. Se pudesse, veria a coisa mais linda que já me aconteceu. O seu sorriso tem um poder absurdo de transformar o meu dia, o seu cabelo cacheado é perfeito de um jeito único, e a forma como você olha e fala... até o seu jeitinho mais simples me fascina de um jeito que eu nem sei explicar direito.
+                Queria que você pudesse se olhar através dos meus olhos, nem que fosse por um segundo. Você veria a mulher mais incrível e linda do mundo. Seu sorriso tem o poder de transformar o meu dia, seu cabelo cacheado é lindo de um jeito único, e cada gesto seu me fascina de uma forma que nem sei explicar.
               </p>
               <p>
-                E aquele nosso primeiro beijo... foi algo simplesmente mágico. Sabe quando o tempo parece parar e o mundo em volta desaparece? Foi exatamente assim. Nossos signos, nossos gostos, nossas ideias, parece que tudo se encaixa perfeitamente, criando uma sintonia só nossa.
+                Nosso primeiro beijo foi mágico — o tempo parou e o mundo em volta simplesmente desapareceu. E é por tudo isso que quero te dizer, com todo o meu coração: você não precisa ter medo de se entregar. Eu sou mais que apaixonado por você.
               </p>
               <p>
-                Quando escuto <strong className="text-red-400 font-bold">"Pupila"</strong>, é em você que eu penso na hora. Você virou minha música favorita, aquela que dá vontade de colocar no repetidor e ouvir constantemente, sem jamais cansar.
+                <strong className="text-red-400 font-bold">Quero namorar com você.</strong> Quero que você seja a minha mulher, minha companheira e meu amor para toda a vida. Com a música da <strong className="text-red-400 font-bold">Lana Del Rey</strong> tocando ao fundo, quero construir a nossa história juntos, passo a passo.
               </p>
               <p>
-                Fiz este site para deixar registrado o quanto você é especial para mim e o quanto eu gosto de você. Que a gente continue descobrindo o mundo juntos, somando momentos e construindo essa história linda que está só começando.
+                Fiz este site para eternizar o quanto você é especial pra mim. E amanhã, assistindo Homem-Aranha juntos, celebraremos o início do capítulo mais lindo das nossas vidas.
               </p>
             </div>
 
@@ -64,7 +64,7 @@ export default function FullLetterModal({ isOpen, onClose }: FullLetterModalProp
             <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <p className="text-sm uppercase tracking-widest text-white/50 font-bold">
-                  Com todo o meu carinho,
+                  Com todo o meu amor e carinho,
                 </p>
                 <p className="text-2xl font-black italic font-heading text-red-500 mt-1">
                   Henrique
@@ -72,7 +72,7 @@ export default function FullLetterModal({ isOpen, onClose }: FullLetterModalProp
               </div>
 
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-white/70">
-                <Music className="w-3.5 h-3.5 text-emerald-400" /> Trilha: Pupila • ANAVITÓRIA
+                <Music className="w-3.5 h-3.5 text-emerald-400" /> Trilha: Young and Beautiful • Lana Del Rey
               </div>
             </div>
           </motion.div>

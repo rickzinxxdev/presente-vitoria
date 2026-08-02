@@ -47,13 +47,6 @@ export interface PlaylistItem {
 
 const defaultPlaylist: PlaylistItem[] = [
   {
-    id: "default-lana",
-    title: "Young and Beautiful",
-    artist: "Lana Del Rey",
-    url: "https://youtu.be/tQz93eTCpSA",
-    videoId: "tQz93eTCpSA"
-  },
-  {
     id: "default-1",
     title: "Pupila",
     artist: "ANAVITÓRIA • Vitor Kley",
@@ -114,8 +107,11 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
       if (savedPlaylist) {
         const parsedPlaylist = JSON.parse(savedPlaylist);
         if (parsedPlaylist && parsedPlaylist.length > 0) {
-          setPlaylist(parsedPlaylist);
-          setActiveSong(parsedPlaylist[0]);
+          const filtered = parsedPlaylist.filter((s: PlaylistItem) => s.id !== "default-lana" && !s.url.includes("tQz93eTCpSA"));
+          if (filtered.length > 0) {
+            setPlaylist(filtered);
+            setActiveSong(filtered[0]);
+          }
         }
       }
     } catch (e) {
@@ -141,7 +137,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
     const unsubscribePlaylist = onSnapshot(playlistCollection, (snapshot) => {
       const firestoreSongs: PlaylistItem[] = [];
       snapshot.forEach((docSnap) => {
-        firestoreSongs.push(docSnap.data() as PlaylistItem);
+        const song = docSnap.data() as PlaylistItem;
+        if (song.id !== "default-lana" && !song.url.includes("tQz93eTCpSA")) {
+          firestoreSongs.push(song);
+        }
       });
       if (firestoreSongs.length > 0) {
         setPlaylist(firestoreSongs);

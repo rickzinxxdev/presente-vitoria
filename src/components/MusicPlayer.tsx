@@ -102,6 +102,16 @@ export default function MusicPlayer({ url, playing }: MusicPlayerProps) {
                 // Ignore autoplay interruption
               }
             }
+          },
+          onStateChange: (event: any) => {
+            // 0 = YT.PlayerState.ENDED: reiniciar imediatamente para loop infinito
+            if (event.data === 0 && playingRef.current) {
+              try {
+                if (typeof event.target.playVideo === 'function') {
+                  event.target.playVideo();
+                }
+              } catch (e) {}
+            }
           }
         }
       });

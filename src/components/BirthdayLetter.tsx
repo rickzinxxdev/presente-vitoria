@@ -15,56 +15,56 @@ interface BirthdayLetterProps {
 const letterSegments = [
   {
     head: "VITÓRIA, MEU AMOR",
-    text: "CONEXÕES ESCRITAS, PELAS, ESTRELAS",
-    body: "Sabe, dizem que algumas conexões simplesmente não acontecem por acaso — elas são escritas, alinhadas pelas estrelas e preparadas nos mínimos detalhes.",
+    text: "CONEXÕES ESCRITAS PELAS ESTRELAS",
+    body: "Dizem que algumas conexões não acontecem por acaso — elas são escritas, alinhadas pelas estrelas e preparadas nos mínimos detalhes.",
     delay: 20000
   },
   {
     head: "DESDE O DIA 29",
-    text: "UM MÊS QUE, VALE POR, OUTRAS VIDAS",
-    body: "Desde o dia 29, quando nossos caminhos se cruzaram, nada mais foi igual. Em apenas um mês, parece que te conheço de outras vidas.",
+    text: "UM MÊS QUE VALE POR OUTRAS VIDAS",
+    body: "Desde o dia 29, quando nossos caminhos se cruzaram, nada mais foi igual. Em apenas um mês, sinto como se te conhecesse de outras vidas.",
     delay: 20000
   },
   {
-    head: "SINTONIA PURA",
-    text: "AMAMOS ATÉ, TECNOLOGIA, E TI",
-    body: "A cada conversa nossa eu só confirmo o quanto a gente combina em tudo, até no amor por tecnologia e TI. Nossas ideias se encaixam perfeitamente.",
+    head: "SINTONIA EM TUDO",
+    text: "CONECTADOS ATÉ NO AMOR POR TI",
+    body: "A cada conversa nossa, confirmo o quanto combinamos em tudo, inclusive na nossa paixão por tecnologia e TI. Nossas ideias se encaixam em uma sintonia perfeita.",
     delay: 20000
   },
   {
     head: "ATRAVÉS DOS MEUS OLHOS",
-    text: "A COISA MAIS LINDA, QUE JÁ, ME ACONTECEU",
-    body: "Eu queria que você pudesse se olhar através dos meus olhos, pelo menos por um segundo. O seu sorriso tem um poder absurdo de transformar o meu dia.",
+    text: "A COISA MAIS LINDA QUE JÁ ME ACONTECEU",
+    body: "Queria que você pudesse se olhar através dos meus olhos, nem que fosse por um segundo. Você veria a mulher mais incrível e linda do mundo.",
     delay: 20000
   },
   {
     head: "JEITINHO QUE FASCINA",
-    text: "SEU CABELO CACHEADO, É, PERFEITO",
-    body: "O seu cabelo cacheado é perfeito de um jeito único, e a forma como você olha e fala... até o seu jeitinho mais simples me fascina de um jeito que eu nem sei explicar direito.",
+    text: "SEU CABELO CACHEADO É PERFEITO",
+    body: "Seu cabelo cacheado é perfeito de um jeito único, e a forma como você fala e me olha me encanta. Cada detalhe simples em você me fascina completamente.",
     delay: 20000
   },
   {
     head: "PRIMEIRO BEIJO",
-    text: "O MUNDO EM VOLTA, SIMPLESMENTE, DESAPARECEU",
-    body: "E aquele nosso primeiro beijo... foi algo simplesmente mágico. Sabe quando o tempo parece parar e o mundo em volta desaparece? Foi exatamente assim.",
+    text: "O MUNDO EM VOLTA DESAPARECEU",
+    body: "Nosso primeiro beijo foi mágico. Sabe quando o tempo parece parar e o mundo em volta simplesmente desaparece? Foi exatamente assim, inesquecível.",
     delay: 20000
   },
   {
-    head: "NOSSA TRILHA SONORA",
-    text: "QUANDO ESCUTO PUPILA, PENSO EM, VOCÊ",
-    body: "Quando escuto 'Pupila', é em você que eu penso na hora. Você virou minha música favorita, aquela que dá vontade de colocar no repetidor e ouvir constantemente, sem jamais cansar.",
+    head: "SEM MEDO DE SE ENTREGAR",
+    text: "SOU MAIS QUE APAIXONADO POR VOCÊ",
+    body: "Você não precisa ter medo de se entregar, meu amor. Sou mais que apaixonado por você, cuido do seu coração e quero estar sempre ao seu lado.",
     delay: 20000
   },
   {
-    head: "AMANHÃ • CINEMA",
-    text: "HOMEM-ARANHA, UM NOVO DIA, JUNTOS",
-    body: "Fiz este site para deixar registrado o quanto você é especial para mim. E amanhã, quando formos assistir Homem-Aranha juntos, te entregarei este presente.",
+    head: "O MEU PEDIDO",
+    text: "QUERO NAMORAR COM VOCÊ E QUE SEJA MINHA MULHER",
+    body: "Quero namorar com você, quero que você seja a minha mulher, minha companheira e meu grande amor para toda a vida.",
     delay: 20000
   },
   {
-    head: "SÓ O COMEÇO",
-    text: "QUE A GENTE CONTINUE, DESCOBRINDO, O MUNDO",
-    body: "Que a gente continue descobrindo o mundo juntos, somando momentos e construindo essa história linda que está só começando. Com todo o meu carinho, Henrique.",
+    head: "AMANHÃ NO CINEMA",
+    text: "HOMEM-ARANHA: UM NOVO DIA JUNTOS",
+    body: "Fiz este site para eternizar tudo o que sinto por você. Amanhã, no cinema assistindo Homem-Aranha, celebraremos nosso primeiro mês de muitos. Com todo meu amor, Henrique.",
     delay: 25000
   }
 ];

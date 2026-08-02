@@ -17,29 +17,29 @@ const messages = [
   },
   {
     title: "SINTONIA EM TUDO",
-    subtitle: "Até no amor por tecnologia e TI.",
+    subtitle: "Conectados em cada ideia e no amor por TI.",
     delay: 9000,
     icon: Code2,
     tag: "CONEXÃO TOTAL"
   },
   {
-    title: "VITÓRIA",
-    subtitle: "A coisa mais linda que já me aconteceu.",
+    title: "VITÓRIA, MEU AMOR",
+    subtitle: "A mulher mais incrível e linda do mundo.",
     delay: 9000,
     icon: Heart,
     tag: "TRILHA: LANA DEL REY"
   },
   {
-    title: "PRIMEIRO BEIJO MÁGICO",
-    subtitle: "O tempo parecia parar e o mundo desapareceu.",
-    delay: 9000,
+    title: "SEM MEDO DE SE ENTREGAR",
+    subtitle: "Quero namorar com você e que seja minha mulher.",
+    delay: 9500,
     icon: Sparkles,
-    tag: "MOMENTO ÚNICO"
+    tag: "O MEU PEDIDO"
   },
   {
     title: "AMANHÃ NO CINEMA",
     subtitle: "Homem-Aranha: Um Novo Dia juntos.",
-    delay: 8000,
+    delay: 8500,
     icon: Film,
     tag: "PRESENTE DE 1 MÊS"
   }
