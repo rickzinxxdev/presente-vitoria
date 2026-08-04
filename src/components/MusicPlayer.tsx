@@ -122,6 +122,8 @@ export default function MusicPlayer({ url, playing }: MusicPlayerProps) {
     };
   }, [videoId]);
 
+  const keepAliveAudioRef = useRef<HTMLAudioElement>(null);
+
   useEffect(() => {
     const player = playerRef.current;
     if (!player || !isReadyRef.current) return;
@@ -131,19 +133,52 @@ export default function MusicPlayer({ url, playing }: MusicPlayerProps) {
         if (typeof player.playVideo === 'function') {
           player.playVideo();
         }
+        if (keepAliveAudioRef.current) {
+          keepAliveAudioRef.current.play().catch(() => {});
+        }
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: 'Young and Beautiful',
+            artist: 'Lana Del Rey • Henrique & Vitória',
+            album: '1 Mês de Nós • Desde o Dia 29',
+            artwork: [
+              {
+                src: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+                sizes: '480x360',
+                type: 'image/jpeg',
+              },
+            ],
+          });
+          navigator.mediaSession.setActionHandler('play', () => {
+            if (typeof player.playVideo === 'function') player.playVideo();
+          });
+          navigator.mediaSession.setActionHandler('pause', () => {
+            if (typeof player.pauseVideo === 'function') player.pauseVideo();
+          });
+        }
       } else {
         if (typeof player.pauseVideo === 'function') {
           player.pauseVideo();
+        }
+        if (keepAliveAudioRef.current) {
+          keepAliveAudioRef.current.pause();
         }
       }
     } catch (e) {
       // Ignore interruption exceptions
     }
-  }, [playing]);
+  }, [playing, videoId]);
 
   return (
     <div className="fixed bottom-0 left-0 w-1 h-1 opacity-0 pointer-events-none overflow-hidden -z-50">
       <div ref={containerRef} />
+      <audio
+        ref={keepAliveAudioRef}
+        loop
+        playsInline
+        preload="auto"
+        src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA"
+      />
     </div>
   );
 }
