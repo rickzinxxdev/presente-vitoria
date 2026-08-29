@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react"
-import { motion } from "motion/react"
-import { Calendar, Film, Heart, ArrowRight, Music, Sparkles, Clock, Lock, Key, X, Check, RefreshCw } from "lucide-react"
+import { motion, AnimatePresence } from "motion/react"
+import { Calendar, Film, Heart, ArrowRight, Music, Sparkles, Clock, Lock, Key, X, Check, RefreshCw, BookOpen } from "lucide-react"
 import { doc, setDoc, onSnapshot } from "firebase/firestore"
 import { db } from "../lib/firebase"
+import LetterOpeningCeremony from "./LetterOpeningCeremony"
+import FullLetterModal from "./FullLetterModal"
 
 interface InvitationUIProps {
   onConfirm: () => void;
@@ -41,6 +43,8 @@ export function getAnniversaryInfo(startDateMs: number = new Date(2026, 5, 29).g
   let monthsDiff = now.getMonth() - start.getMonth();
   let totalMonths = yearsDiff * 12 + monthsDiff;
 
+  const isAnniversaryToday = now.getDate() === dayOfAnniversary;
+
   if (now.getDate() < dayOfAnniversary) {
     totalMonths -= 1;
   }
@@ -60,12 +64,15 @@ export function getAnniversaryInfo(startDateMs: number = new Date(2026, 5, 29).g
   }
 
   const nextAnniversaryDate = new Date(nextYear, nextMonth, dayOfAnniversary, 0, 0, 0);
+  const daysTogether = Math.max(1, Math.floor((now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)));
 
   return {
     currentMonthsCompleted,
     nextMilestoneMonths,
     nextAnniversaryDate,
     dayOfAnniversary,
+    isAnniversaryToday,
+    daysTogether,
     targetMonthName: monthNamesPt[nextAnniversaryDate.getMonth()],
     formattedTargetDate: `${dayOfAnniversary} de ${monthNamesPt[nextAnniversaryDate.getMonth()]}`
   };
@@ -78,6 +85,8 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
   const [showSetPasswordModal, setShowSetPasswordModal] = useState(false);
   const [newPasswordInput, setNewPasswordInput] = useState("eu te amo rick");
   const [errorMsg, setErrorMsg] = useState("");
+  const [showCeremony, setShowCeremony] = useState(false);
+  const [showFullLetter, setShowFullLetter] = useState(false);
 
   // Estado para Relacionamento e Contagem
   const [relationshipStartMs, setRelationshipStartMs] = useState<number>(new Date(2026, 5, 29).getTime()); // 29 de Junho
@@ -200,7 +209,7 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
     const cleanInput = passwordInput.trim().toLowerCase();
     const cleanConfigured = configuredPassword.trim().toLowerCase();
     if (cleanInput === cleanConfigured || (!cleanConfigured && cleanInput === "eu te amo rick") || cleanInput === "eu te amo rick" || cleanInput === "rick") {
-      onConfirm();
+      setShowCeremony(true);
     } else {
       setErrorMsg("Senha incorreta, meu amor! ❤️ Digite a senha secreta que o Henrique (Rick) te falou.");
     }
@@ -268,8 +277,13 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
           <p className="text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-red-400">
             NOSSO APP DE CASAL • RICK & VITÓRIA
           </p>
-          <p className="text-2xl sm:text-4xl font-black italic tracking-tighter uppercase text-white">
+          <p className="text-2xl sm:text-4xl font-black italic tracking-tighter uppercase text-white flex items-center gap-2">
             {annivInfo.currentMonthsCompleted} {annivInfo.currentMonthsCompleted === 1 ? 'Mês' : 'Meses'} de Nós
+            {annivInfo.isAnniversaryToday && (
+              <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider bg-gradient-to-r from-amber-400 to-rose-500 text-black px-2.5 py-0.5 rounded-full shadow-lg animate-pulse">
+                Hoje! 🎉
+              </span>
+            )}
           </p>
         </motion.div>
         
@@ -280,10 +294,12 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
           className="text-right"
         >
           <p className="text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-amber-400">
-            Próximo Mesversário
+            {annivInfo.isAnniversaryToday ? 'Comemoração de Hoje' : 'Próximo Mesversário'}
           </p>
           <p className="text-base sm:text-2xl font-bold font-heading text-white">
-            {annivInfo.nextMilestoneMonths} MESES • {annivInfo.formattedTargetDate.toUpperCase()}
+            {annivInfo.isAnniversaryToday 
+              ? `HOJE • ${annivInfo.currentMonthsCompleted} MESES JUNTOS!` 
+              : `${annivInfo.nextMilestoneMonths} MESES • ${annivInfo.formattedTargetDate.toUpperCase()}`}
           </p>
         </motion.div>
       </div>
@@ -305,14 +321,16 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
           transition={{ delay: 0.5 }}
           className="relative -top-3 sm:-top-5 z-20 flex items-center justify-center gap-1.5 sm:gap-4 uppercase font-black text-[9px] sm:text-xs tracking-wider sm:tracking-widest italic bg-gradient-to-r from-white via-rose-50 to-white text-red-700 px-4 sm:px-8 py-2 sm:py-3 shadow-2xl rounded-full max-w-[95vw] overflow-hidden text-ellipsis whitespace-nowrap border border-white/80"
         >
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-1.5 font-black">
             <Heart className="w-3.5 h-3.5 fill-red-600 shrink-0 text-red-600" /> 
-            {annivInfo.currentMonthsCompleted} {annivInfo.currentMonthsCompleted === 1 ? 'Mês' : 'Meses'} de Nós
+            {annivInfo.currentMonthsCompleted} Meses ({annivInfo.daysTogether} dias juntos)
           </span>
           <span className="text-red-300">•</span>
-          <span className="text-amber-700 font-extrabold">Rumo aos {annivInfo.nextMilestoneMonths} Meses em {annivInfo.formattedTargetDate}</span>
+          <span className="text-amber-700 font-extrabold">
+            {annivInfo.isAnniversaryToday ? '🎉 Hoje é nosso aniversário de 2 Meses!' : `Rumo aos ${annivInfo.nextMilestoneMonths} Meses em ${annivInfo.formattedTargetDate}`}
+          </span>
           <span className="hidden xs:inline text-red-300">•</span>
-          <span className="text-purple-800 hidden xs:inline">Nosso App de Casal 💖</span>
+          <span className="text-purple-800 hidden xs:inline">Nosso Amor 💖</span>
         </motion.div>
 
         {/* Contagem Regressiva do Casal */}
@@ -642,6 +660,24 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
           </motion.div>
         </div>
       )}
+      {/* Modal: Cerimônia de Abertura da Carta */}
+      {showCeremony && (
+        <LetterOpeningCeremony
+          onProceed={() => {
+            setShowCeremony(false);
+            onConfirm();
+          }}
+          onOpenFullLetter={() => {
+            setShowFullLetter(true);
+          }}
+        />
+      )}
+
+      {/* Modal: Carta Completa & Acróstico */}
+      <FullLetterModal 
+        isOpen={showFullLetter}
+        onClose={() => setShowFullLetter(false)}
+      />
     </div>
   )
 }

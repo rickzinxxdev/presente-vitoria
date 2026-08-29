@@ -49,9 +49,9 @@ export default function App() {
     <main className="relative overflow-hidden select-none selection:bg-red-500/30">
       <BackgroundShaders />
       
-      {/* Trilha Sonora do Casal (Lana Del Rey - Young and Beautiful): Pausa ao entrar na galeria e volta ao sair */}
+      {/* Trilha Sonora do Casal (Luan Santana - Dia, Lugar e Hora): Pausa ao entrar na galeria e volta ao sair */}
       <MusicPlayer 
-        url="https://youtu.be/tQz93eTCpSA?si=mIj6Xyy5SmfHLI2L" 
+        url="https://youtu.be/Bag1gUxuU0g?si=lStPItZRe1EhCcpt" 
         playing={isPlaying && stage !== 'gallery'} 
       />
 

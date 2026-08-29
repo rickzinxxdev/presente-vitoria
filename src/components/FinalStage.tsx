@@ -22,35 +22,35 @@ const extraPhrases: TimedPhrase[] = [
     timeSeconds: 15,
     timeLabel: "Após 15 segundos",
     title: "Minha Certeza Absoluta",
-    text: "Cada segundo ao seu lado me faz ter certeza de que encontrei o amor da minha vida. Você é meu lar e minha paz."
+    text: "Cada segundo ao seu lado me faz ter certeza de que encontrei o amor da minha vida. Você é meu lar, meu porto seguro e minha paz."
   },
   {
     id: 2,
     timeSeconds: 35,
     timeLabel: "Após 35 segundos",
-    title: "Nosso Primeiro Mês de Muitos",
-    text: "Esse primeiro mês juntos é apenas o lindo prólogo de uma história infinita que continuaremos escrevendo lado a lado."
+    title: "Nossos 2 Meses de Muitos",
+    text: "Esses 2 meses juntos são apenas o lindo prólogo de uma história infinita que continuaremos escrevendo lado a lado."
   },
   {
     id: 3,
     timeSeconds: 60,
     timeLabel: "Após 1 minuto de sintonia",
-    title: "Amor por Tecnologia & Vida",
-    text: "Obrigado por apoiar meus sonhos e por compartilhar essa nossa sintonia tão única em tudo, até na nossa paixão por TI."
+    title: "Reconstruiu o Meu Mundo",
+    text: "Você chegou e reconstruiu o meu mundo inteiro. Eu descobri o verdadeiro significado de ter paz e frio na barriga ao mesmo tempo."
   },
   {
     id: 4,
     timeSeconds: 95,
     timeLabel: "Após 1 min e 35s",
-    title: "Seu Sorriso e Cachos",
-    text: "Seus cachos e seu sorriso iluminam qualquer lugar do mundo. Nunca se esqueça do poder incrível que você tem de transformar meu dia."
+    title: "Seu Sorriso, Cachos e Olhos Azuis",
+    text: "Seus cachos, seus olhos azuis e seu sorriso iluminam qualquer lugar do mundo. Amo cada detalhe minúsculo que te faz ser exatamente quem você é."
   },
   {
     id: 5,
     timeSeconds: 140,
     timeLabel: "Após 2 minutos e 20s",
-    title: "Para Sempre Dia 29",
-    text: "Que venham muitos dias 29, infinitas conversas, muitos cinemas juntos e um amor que só cresce. Eu te amo mais que tudo, Vitória! ❤️"
+    title: "Para Sempre Nosso Amor",
+    text: "Que venham infinitos dias 29, uma vida inteira juntos e a certeza mais bonita: eu quero casar com você. Eu te amo mais que tudo, Vitória! ❤️"
   }
 ];
 
@@ -101,7 +101,7 @@ export default function FinalStage({ onGoToGallery }: FinalStageProps) {
           className="space-y-4"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/20 text-red-300 text-xs font-bold uppercase tracking-widest border border-red-500/30 shadow-lg shadow-red-950/50">
-            <Heart className="w-3.5 h-3.5 fill-red-500" /> Vitória & Henrique • 1 Mês de Nós
+            <Heart className="w-3.5 h-3.5 fill-red-500" /> Vitória & Henrique (Rick) • 2 Meses de Nós • 29 de Agosto
           </div>
 
           <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl italic tracking-tighter leading-tight drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">
@@ -128,19 +128,61 @@ export default function FinalStage({ onGoToGallery }: FinalStageProps) {
 
           <div className="space-y-4 text-sm sm:text-base text-white/90 leading-relaxed font-sans border-l-2 border-red-500/60 pl-4 sm:pl-6 my-4">
             <p>
-              Dizem que algumas conexões não acontecem por acaso — elas são escritas, alinhadas pelas estrelas e preparadas nos mínimos detalhes. Desde o dia 29, quando nossos caminhos se cruzaram, minha vida mudou. Em apenas um mês, sinto como se te conhecesse de outras vidas, e a cada conversa nossa confirmo o quanto combinamos em tudo, inclusive na nossa paixão por tecnologia e TI.
+              Dizem que o destino às vezes coloca as pessoas certas na nossa vida para consertar o que estava quebrado, mas com a gente foi diferente: você chegou e reconstruiu o meu mundo inteiro. Já faz 2 meses que os nossos caminhos se cruzaram e que eu descobri o verdadeiro significado de ter paz e frio na barriga ao mesmo tempo.
             </p>
             <p>
-              Queria que você pudesse se olhar através dos meus olhos, nem que fosse por um segundo. Você veria a mulher mais incrível e linda do mundo. Seu sorriso tem o poder de transformar o meu dia, seu cabelo cacheado é lindo de um jeito único, e cada gesto seu me fascina de uma forma que nem sei explicar.
+              Se você pudesse enxergar através dos meus olhos por um único segundo, veria o tamanho da loucura que é o meu amor por você. Eu sou capaz de ir até o fim do mundo, cruzar qualquer barreira e enfrentar qualquer tempestade só para garantir que esse teu sorriso continue iluminando os meus dias. Eu sei que nem tudo na vida é fácil; eu trago na memória cada momento difícil que já enfrentamos, como aquele dia em que eu larguei tudo na minha cidade e viajei só para estar ao seu lado no meio da dor, segurar sua mão, ser o seu suporte e tentar te fazer respirar aliviada. Quero que você saiba que, aconteça o que acontecer, eu estou e sempre estarei disponível para você, para ser o seu abrigo eterno.
             </p>
             <p>
-              Nosso primeiro beijo foi mágico — o tempo parou e o mundo em volta simplesmente desapareceu. E é por tudo isso que quero te dizer, com todo o meu coração: você não precisa ter medo de se entregar. Eu sou mais que apaixonado por você.
+              Enquanto o teu passado te machucou com alguém imenso em frieza e vazio — um ex que foi um completo otário e não soube valorizar o tesouro que tinha nas mãos —, eu faço questão de te provar todos os dias o que é o amor de verdade. No começo, sei que você custava a acreditar, porque eu faço coisas por você, cuido de ti e te priorizo de um jeito que você nunca tinha vivido antes. Mas é porque você merece o universo inteiro e muito mais. Hoje, você tem ao seu lado um homem de verdade, que coloca a sua felicidade acima de tudo, porque ver você sorrir é a única métrica que importa para a minha própria paz.
             </p>
             <p>
-              <strong className="text-red-400 font-bold">Quero namorar com você.</strong> Quero que você seja a minha mulher, minha companheira e meu amor para toda a vida. Com a música da <strong className="text-red-400 font-bold">Lana Del Rey</strong> tocando ao fundo, quero construir a nossa história juntos, passo a passo.
+              Eu amo absolutamente tudo em você. Amo a melodia da sua risada, amo me perder na imensidão desses teus olhos azuis, amo a textura única do teu cabelo cacheado e amo cada detalhe minúsculo que te faz ser exatamente quem você é. Sou louco por cada centímetro da tua pele e pela forma como a nossa intimidade me consome e me vicia. E mesmo quando eu fico chateado com alguma bobagem ou passo por dias cinzas, isso nunca diminui nem uma vírgula do que sinto; pelo contrário, meu amor transborda de um jeito gigante, que chega a apertar o peito.
             </p>
             <p>
-              Fiz este site para eternizar o quanto você é especial pra mim. E amanhã, assistindo Homem-Aranha juntos, celebraremos o início do capítulo mais lindo das nossas vidas.
+              Lembrando daquela música do Luan Santana, parece que o destino sussurrou que era você desde o primeiro instante, e eu andaria quilômetros e quilômetros só para te encontrar de novo. Eu me pego constantemente planejando os nossos próximos passos, sonhando com a nossa rotina juntos, imaginando a nossa casa e tendo a certeza absoluta dentro de mim: <strong className="text-red-400 font-bold">eu quero casar com você.</strong> Quero fazer de você a mulher mais completa e feliz de todo o universo, construindo uma história que seja inteiramente nossa.
+            </p>
+            <p>
+              Assim que você abrir os olhos e ler isso, quero que saiba que eu passei a noite em claro com o pensamento em você, escrevendo cada palavra com a alma transbordando, só para garantir que o meu sentimento chegasse intacto até o seu coração. Nem todas as palavras do mundo conseguiriam traduzir o tamanho do meu amor por ti, mas eu vou passar o resto da vida tentando te mostrar na prática.
+            </p>
+
+            {/* Acróstico VITÓRIA */}
+            <div className="my-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-950/60 via-red-900/30 to-black/60 border border-red-500/30 space-y-2 text-rose-100">
+              <p className="text-xs uppercase font-bold tracking-widest text-red-400 mb-3">
+                Para a garota que virou meu avesso e meu eixo, meu presente e meu plano de futuro:
+              </p>
+              <p className="flex items-start gap-2">
+                <strong className="text-red-400 font-black text-base w-4 shrink-0">V</strong>
+                <span>Você é a calmaria e a tempestade boa que bagunçou meu peito,</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <strong className="text-red-400 font-black text-base w-4 shrink-0">I</strong>
+                <span>Igual a ninguém, dona de um brilho único que me cega de paixão,</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <strong className="text-red-400 font-black text-base w-4 shrink-0">T</strong>
+                <span>Tudo o que eu mais quero na vida é te fazer a mulher mais feliz do mundo,</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <strong className="text-red-400 font-black text-base w-4 shrink-0">Ó</strong>
+                <span>O meu porto seguro nos dias ruins e a razão dos meus melhores sorrisos,</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <strong className="text-red-400 font-black text-base w-4 shrink-0">R</strong>
+                <span>Razão pela qual eu cruzaria qualquer distância de olhos fechados,</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <strong className="text-red-400 font-black text-base w-4 shrink-0">I</strong>
+                <span>Inicial do meu futuro, do meu casamento e dos meus sonhos mais profundos,</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <strong className="text-red-400 font-black text-base w-4 shrink-0">A</strong>
+                <span>A certeza mais bonita que a vida já me deu.</span>
+              </p>
+            </div>
+
+            <p className="font-semibold text-white pt-2">
+              Eu te amo mais do que tudo nessa vida, Vitória. Com todo o meu coração,
             </p>
           </div>
 
@@ -150,7 +192,7 @@ export default function FinalStage({ onGoToGallery }: FinalStageProps) {
                 Com todo o meu amor e carinho,
               </p>
               <p className="text-2xl font-black italic font-heading text-red-500 mt-1">
-                Henrique
+                Rick (Henrique)
               </p>
             </div>
 
@@ -160,28 +202,11 @@ export default function FinalStage({ onGoToGallery }: FinalStageProps) {
           </div>
         </motion.div>
 
-        {/* Spider-Man Cinema Announcement Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.9, duration: 1 }}
-          className="p-6 rounded-2xl bg-gradient-to-r from-red-950/40 via-black/80 to-red-950/40 border border-white/15 backdrop-blur-md text-left sm:text-center shadow-xl"
-        >
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-red-400 font-bold text-xs uppercase tracking-wider mb-2">
-            <span className="flex items-center gap-1.5"><Film className="w-4 h-4" /> Encontro Amanhã</span>
-            <span className="hidden sm:inline">•</span>
-            <span>Homem-Aranha - Um Novo Dia 🍿</span>
-          </div>
-          <p className="text-sm text-white/80 font-sans italic">
-            "Desde o dia 29, quando nossos caminhos se cruzaram, nada mais foi igual... Que a gente continue descobrindo o mundo juntos."
-          </p>
-        </motion.div>
-
         {/* All Romantic Declarations visible directly on this screen */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1, duration: 1 }}
+          transition={{ delay: 0.9, duration: 1 }}
           className="space-y-4 pt-2"
         >
           <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-red-400">

@@ -119,6 +119,16 @@ export default function MusicPlayer({ url, playing }: MusicPlayerProps) {
 
     return () => {
       isMounted = false;
+      if (playerRef.current) {
+        try {
+          if (typeof playerRef.current.stopVideo === 'function') {
+            playerRef.current.stopVideo();
+          }
+          if (typeof playerRef.current.destroy === 'function') {
+            playerRef.current.destroy();
+          }
+        } catch (e) {}
+      }
     };
   }, [videoId]);
 
@@ -138,9 +148,9 @@ export default function MusicPlayer({ url, playing }: MusicPlayerProps) {
         }
         if ('mediaSession' in navigator) {
           navigator.mediaSession.metadata = new MediaMetadata({
-            title: 'Young and Beautiful',
-            artist: 'Lana Del Rey • Henrique & Vitória',
-            album: '1 Mês de Nós • Desde o Dia 29',
+            title: 'Dia, Lugar e Hora',
+            artist: 'Luan Santana • Henrique (Rick) & Vitória',
+            album: '2 Meses de Nós • Desde o Dia 29',
             artwork: [
               {
                 src: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,

@@ -15,57 +15,51 @@ interface BirthdayLetterProps {
 const letterSegments = [
   {
     head: "VITÓRIA, MEU AMOR",
-    text: "CONEXÕES ESCRITAS PELAS ESTRELAS",
-    body: "Dizem que algumas conexões não acontecem por acaso — elas são escritas, alinhadas pelas estrelas e preparadas nos mínimos detalhes.",
-    delay: 20000
-  },
-  {
-    head: "DESDE O DIA 29",
-    text: "UM MÊS QUE VALE POR OUTRAS VIDAS",
-    body: "Desde o dia 29, quando nossos caminhos se cruzaram, nada mais foi igual. Em apenas um mês, sinto como se te conhecesse de outras vidas.",
-    delay: 20000
-  },
-  {
-    head: "SINTONIA EM TUDO",
-    text: "CONECTADOS ATÉ NO AMOR POR TI",
-    body: "A cada conversa nossa, confirmo o quanto combinamos em tudo, inclusive na nossa paixão por tecnologia e TI. Nossas ideias se encaixam em uma sintonia perfeita.",
-    delay: 20000
+    text: "O UNIVERSO CORRIGINDO ROTAS",
+    body: "Existem encontros que não são acasos do destino, mas sim o universo corrigindo rotas. Há dois meses, no dia 29, a minha vida mudou de uma forma tão silenciosa quanto avassaladora. Eu não estava procurando por nada, mas quando te vi, descobri que você era tudo o que eu nem sabia que precisava.",
+    delay: 22000
   },
   {
     head: "ATRAVÉS DOS MEUS OLHOS",
-    text: "A COISA MAIS LINDA QUE JÁ ME ACONTECEU",
-    body: "Queria que você pudesse se olhar através dos meus olhos, nem que fosse por um segundo. Você veria a mulher mais incrível e linda do mundo.",
-    delay: 20000
+    text: "VOCÊ É UM MILAGRE",
+    body: "Hoje, eu não trocaria o teu cheiro, a tua voz rouca de manhã ou a forma como você sorri — a coisa mais bonita que meus olhos já viram — por nada neste mundo. Se eu pudesse te emprestar os meus olhos, você entenderia a mulher incrível que é. Seu cabelo cacheado, a profundidade dos seus olhos azuis... cada detalhe seu me fascina, me vicia e me faz ter a certeza de que você é um milagre.",
+    delay: 24000
   },
   {
-    head: "JEITINHO QUE FASCINA",
-    text: "SEU CABELO CACHEADO É PERFEITO",
-    body: "Seu cabelo cacheado é perfeito de um jeito único, e a forma como você fala e me olha me encanta. Cada detalhe simples em você me fascina completamente.",
-    delay: 20000
+    head: "O ARTISTA DA SUA VIDA",
+    text: "A TUA PAZ É MINHA MAIOR CONQUISTA",
+    body: "Eu sei que você carrega marcas de um passado onde te fizeram sentir pequena, com frieza e imaturidade. Enquanto o ex foi um capítulo sombrio que te deixou cicatrizes, eu vejo o meu propósito como o artista que vai colorir toda a sua vida de novo. Eu faço questão de te priorizar, de te proteger e de te amar com a intensidade que você merece, porque o meu esforço diário é te ver transbordar de felicidade.",
+    delay: 24000
   },
   {
-    head: "PRIMEIRO BEIJO",
-    text: "O MUNDO EM VOLTA DESAPARECEU",
-    body: "Nosso primeiro beijo foi mágico. Sabe quando o tempo parece parar e o mundo em volta simplesmente desaparece? Foi exatamente assim, inesquecível.",
-    delay: 20000
+    head: "SEU SUPORTE E ÂNCORA",
+    text: "EU VOU ATÉ O FIM DO MUNDO POR VOCÊ",
+    body: "Lembro de cada momento. Quando tudo parecia desabar lá fora, a única certeza que eu tive foi de pegar um carro na minha cidade e ir para a sua, no momento mais difícil que você viveu. Não foi um sacrifício, foi a escolha mais fácil que fiz: estar ao seu lado, ser o seu suporte, sua âncora e seu conforto. Eu sou capaz de ir até o fim do mundo por você, Vitória, só para segurar sua mão e te dizer que você não está sozinha.",
+    delay: 24000
   },
   {
-    head: "SEM MEDO DE SE ENTREGAR",
-    text: "SOU MAIS QUE APAIXONADO POR VOCÊ",
-    body: "Você não precisa ter medo de se entregar, meu amor. Sou mais que apaixonado por você, cuido do seu coração e quero estar sempre ao seu lado.",
-    delay: 20000
+    head: "LOUCO APAIXONADO",
+    text: "NOSSA CONEXÃO VISCERAL E ÚNICA",
+    body: "Confesso que sou completamente louco apaixonado por você. Tenho ciúmes do ar que te toca se você não estiver comigo. Mesmo quando eu fico emburrado ou chateado, isso dura segundos, porque o meu amor por você é um oceano tão vasto que engole qualquer mágoa. E nos momentos em que nossos corpos se encontram, quando nos tornamos um só, eu sinto uma conexão tão visceral que tenho a certeza absoluta do que quero.",
+    delay: 24000
   },
   {
-    head: "O MEU PEDIDO",
-    text: "QUERO NAMORAR COM VOCÊ E QUE SEJA MINHA MULHER",
-    body: "Quero namorar com você, quero que você seja a minha mulher, minha companheira e meu grande amor para toda a vida.",
-    delay: 20000
+    head: "O MEU PLANO DE VIDA",
+    text: "EU QUERO CASAR COM VOCÊ",
+    body: "Como diz aquela música do Luan Santana, 'o nosso amor bateu na nossa porta' e mudou tudo. Mas eu quero escrever um capítulo final bem diferente pro nosso livro. Eu quero casar com você. Eu quero construir um futuro, assistir a muitos filmes juntos, acordar todos os dias ao seu lado e fazer de você a mulher mais feliz e completa do universo inteiro. Eu não vejo a hora de poder te chamar de minha esposa.",
+    delay: 24000
   },
   {
-    head: "AMANHÃ NO CINEMA",
-    text: "HOMEM-ARANHA: UM NOVO DIA JUNTOS",
-    body: "Fiz este site para eternizar tudo o que sinto por você. Amanhã, no cinema assistindo Homem-Aranha, celebraremos nosso primeiro mês de muitos. Com todo meu amor, Henrique.",
-    delay: 25000
+    head: "MEU ACRÓSTICO",
+    text: "V • I • T • Ó • R • I • A",
+    body: "Você é a calmaria que chegou para bagunçar meu coração de um jeito bom;\nIgual a ninguém, um ser de luz que me fascina e me paralisa de amor;\nTudo o que eu sinto por você é um amor que transborda, que vicia e que me faz acordar melhor;\nO meu porto seguro e a razão de todos os meus planos para o futuro;\nRazão pela qual eu enfrentaria o mundo inteiro só para te ver feliz;\nInicial de uma vida inteira que eu quero passar ao seu lado;\nA certeza mais linda que a vida já me deu.",
+    delay: 24000
+  },
+  {
+    head: "ESCRITO COM A ALMA",
+    text: "EU TE AMO COM TODO O MEU CORAÇÃO",
+    body: "Hoje de madrugada, fiquei acordado com os meus pensamentos em você, escrevendo cada linha, sorrindo para a tela do celular, só para garantir que você acordasse sabendo o quanto é amada.\n\nPara você, que não é apenas o meu presente, mas a certeza do meu para-tudo:\nEu te amo, Vitória. Com todo o meu coração,\nRick (Henrique).",
+    delay: 26000
   }
 ];
 

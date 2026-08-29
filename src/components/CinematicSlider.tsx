@@ -10,10 +10,10 @@ interface CinematicSliderProps {
 const messages = [
   {
     title: "CONEXÕES ESCRITAS PELAS ESTRELAS",
-    subtitle: "Desde o dia 29, nada mais foi igual.",
+    subtitle: "Você chegou e reconstruiu o meu mundo inteiro.",
     delay: 9000,
     icon: Calendar,
-    tag: "NOSSO INÍCIO"
+    tag: "2 MESES DE NÓS"
   },
   {
     title: "SINTONIA EM TUDO",
@@ -27,21 +27,21 @@ const messages = [
     subtitle: "A mulher mais incrível e linda do mundo.",
     delay: 9000,
     icon: Heart,
-    tag: "TRILHA: LANA DEL REY"
+    tag: "MEU TUDO"
   },
   {
-    title: "SEM MEDO DE SE ENTREGAR",
-    subtitle: "Quero namorar com você e que seja minha mulher.",
+    title: "SEU ABRIGO ETERNO",
+    subtitle: "Sempre estarei ao seu lado em qualquer tempestade.",
     delay: 9500,
     icon: Sparkles,
-    tag: "O MEU PEDIDO"
+    tag: "AMOR DE VERDADE"
   },
   {
-    title: "AMANHÃ NO CINEMA",
-    subtitle: "Homem-Aranha: Um Novo Dia juntos.",
-    delay: 8500,
-    icon: Film,
-    tag: "PRESENTE DE 1 MÊS"
+    title: "O MEU PLANO DE VIDA",
+    subtitle: "Eu quero casar com você e construir nossa história.",
+    delay: 9500,
+    icon: Heart,
+    tag: "PARA SEMPRE"
   }
 ];
 
