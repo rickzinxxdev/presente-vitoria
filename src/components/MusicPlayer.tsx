@@ -150,7 +150,7 @@ export default function MusicPlayer({ url, playing }: MusicPlayerProps) {
           navigator.mediaSession.metadata = new MediaMetadata({
             title: 'Dia, Lugar e Hora',
             artist: 'Luan Santana • Henrique (Rick) & Vitória',
-            album: '2 Meses de Nós • Desde o Dia 29',
+            album: '3 Meses de Nós • Desde o Dia 29',
             artwork: [
               {
                 src: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,

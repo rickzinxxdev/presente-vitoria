@@ -478,17 +478,17 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
     setImportProgress({ current: 0, total: files.length, stage: "Iniciando otimização..." });
 
     const romanticCaptions = [
-      "2 Meses de Nós! A cada dia que passa tenho mais certeza de que você é o amor da minha vida ❤️",
+      "3 Meses de Nós! A cada dia que passa tenho mais certeza de que você é o amor da minha vida ❤️",
       "O seu sorriso tem o poder inexplicável de iluminar tudo e transformar o meu dia.",
       "Nosso amor começou no dia 29 e é a melhor coisa que já me aconteceu!",
       "Seus cachos, seu olhar e esse seu jeitinho lindo me encantam por completo.",
       "Nossa sintonia é perfeita em tudo, desde as conversas até o nosso amor por TI!",
       "Quero viver todos os momentos ao seu lado. Te amo demais, Vitória!",
       "Nosso primeiro beijo foi mágico, e cada segundo contigo é inesquecível.",
-      "Hoje comemoramos 2 meses de puro amor, risadas e carinho."
+      "Hoje comemoramos 3 meses de puro amor, risadas e carinho."
     ];
 
-    const tagsPool = ["2 Meses 🎉", "Nosso Amor ❤️", "Encontros", "Cinema 🍿", "Momentos Fofos", "Favoritas ⭐"];
+    const tagsPool = ["3 Meses 🎉", "Nosso Amor ❤️", "Encontros", "Cinema 🍿", "Momentos Fofos", "Favoritas ⭐"];
     const importedPhotos: PhotoItem[] = [];
 
     for (let i = 0; i < files.length; i++) {
@@ -506,7 +506,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           src: compressed.src,
           caption: romanticCaptions[(photos.length + i) % romanticCaptions.length],
           tag: tagsPool[(photos.length + i) % tagsPool.length],
-          date: "29 de Agosto (2 Meses)",
+          date: "29 de Setembro (3 Meses)",
           isCustom: true,
           likes: 1,
           liked: true
@@ -693,7 +693,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="relative min-h-screen w-full bg-[#0a0b0e] text-white p-4 sm:p-8 lg:p-12 overflow-y-auto selection:bg-rose-500/30 font-sans"
+      className="relative min-h-screen w-full vr-gallery-shell text-white p-4 sm:p-8 lg:p-12 overflow-y-auto selection:bg-rose-500/30 font-sans"
     >
       {/* Hidden File Inputs */}
       <input
@@ -752,10 +752,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           <div>
             <div className="flex items-center justify-center sm:justify-start gap-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-300">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              HOJE É O NOSSO DIA! • 29 DE AGOSTO
+              HOJE É O NOSSO DIA! • 29 DE SETEMBRO
             </div>
             <p className="text-base sm:text-xl font-black font-heading text-white">
-              Parabéns pra nós pelos <span className="text-amber-300 underline decoration-rose-500">2 MESES JUNTOS</span>! 💖
+              Parabéns pra nós pelos <span className="text-amber-300 underline decoration-rose-500">3 MESES JUNTOS</span>! 💖
             </p>
           </div>
         </div>
@@ -783,7 +783,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           </button>
           <div>
             <div className="flex items-center gap-2 text-xs text-rose-400 font-bold uppercase tracking-widest mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-rose-400 animate-spin" /> 2 Meses de Amor • Henrique (Rick) & Vitória
+              <Sparkles className="w-3.5 h-3.5 text-rose-400 animate-spin" /> 3 Meses de Amor • Henrique (Rick) & Vitória
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight flex items-center gap-3">
               Galeria de Momentos <Heart className="w-7 h-7 sm:w-8 sm:h-8 text-rose-500 fill-rose-500 animate-pulse shrink-0" />
@@ -860,7 +860,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           </div>
           <div>
             <p className="text-[10px] uppercase font-bold text-white/50 tracking-wider">Tempo Juntos</p>
-            <p className="text-lg font-black text-amber-300">2 Meses ❤️</p>
+            <p className="text-lg font-black text-amber-300">3 Meses ❤️</p>
           </div>
         </div>
 
@@ -947,7 +947,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
               <div className="space-y-3 max-w-2xl">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-bold tracking-widest uppercase border border-rose-500/30">
                   <Disc className={`w-4 h-4 text-rose-400 ${isPlayingSong ? "animate-spin" : ""}`} /> 
-                  Trilha Sonora do Casal • 2 Meses de Amor
+                  Trilha Sonora do Casal • 3 Meses de Amor
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
                   Músicas que Me Lembram Você 🎶
@@ -1335,7 +1335,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                     : "Nenhuma foto adicionada ainda ❤️"}
                 </h3>
                 <p className="text-sm text-white/70 max-w-md">
-                  Sua galeria com a Vitória está pronta! Clique no botão abaixo para puxar as fotos do dispositivo dela ou do seu e celebrar os 2 meses juntos!
+                  Sua galeria com a Vitória está pronta! Clique no botão abaixo para puxar as fotos do dispositivo dela ou do seu e celebrar os 3 meses juntos!
                 </p>
                 <button
                   onClick={() => setShowGalleryPermissionModal(true)}
@@ -1429,7 +1429,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                           <span className="flex items-center gap-1 text-rose-400">
                             <Heart className="w-3 h-3 fill-rose-500 text-rose-500" /> {photo.likes || 1}
                           </span>
-                          <span>{photo.date || "2 Meses"}</span>
+                          <span>{photo.date || "3 Meses"}</span>
                         </div>
                       </div>
                     </motion.div>
@@ -1449,7 +1449,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           onClick={onNext}
           className="flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-white via-rose-50 to-white text-black hover:bg-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-2xl shadow-white/10 cursor-pointer"
         >
-          Ir para Declaração & Carta de 2 Meses <Sparkles className="w-5 h-5 text-rose-600 shrink-0 animate-pulse" />
+          Ir para Declaração & Carta de 3 Meses <Sparkles className="w-5 h-5 text-rose-600 shrink-0 animate-pulse" />
         </motion.button>
       </div>
 
@@ -1689,7 +1689,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                     <span className="flex items-center gap-1.5 text-rose-400 font-bold">
                       <Heart className="w-4 h-4 fill-rose-500 text-rose-500" /> Henrique & Vitória
                     </span>
-                    <span>{selectedPhoto.date || "2 Meses"}</span>
+                    <span>{selectedPhoto.date || "3 Meses"}</span>
                   </div>
 
                   <div className="flex items-center gap-2">

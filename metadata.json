@@ -1,6 +1,6 @@
 {
   "name": "Remix Brenda's Birthday Invitation",
-  "description": "App de casal especial de Henrique (Rick) e Vitória celebrando 2 meses de namoro e sintonia desde o dia 29, com importação completa de galeria, player de música, encontros e declaração.",
+  "description": "App de casal especial de Henrique (Rick) e Vitória celebrando 3 meses de namoro e sintonia desde o dia 29, com importação completa de galeria, player de música, encontros e declaração.",
   "requestFramePermissions": ["camera"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -28,8 +28,8 @@ const extraPhrases: TimedPhrase[] = [
     id: 2,
     timeSeconds: 35,
     timeLabel: "Após 35 segundos",
-    title: "Nossos 2 Meses de Muitos",
-    text: "Esses 2 meses juntos são apenas o lindo prólogo de uma história infinita que continuaremos escrevendo lado a lado."
+    title: "Nossos 3 meses, e tudo que vem",
+    text: "Esses três meses juntos são o primeiro capítulo de uma história que já tem casa, trilha sonora e muitos outros dias 29 esperando por nós."
   },
   {
     id: 3,
@@ -101,7 +101,7 @@ export default function FinalStage({ onGoToGallery }: FinalStageProps) {
           className="space-y-4"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/20 text-red-300 text-xs font-bold uppercase tracking-widest border border-red-500/30 shadow-lg shadow-red-950/50">
-            <Heart className="w-3.5 h-3.5 fill-red-500" /> Vitória & Henrique (Rick) • 2 Meses de Nós • 29 de Agosto
+            <Heart className="w-3.5 h-3.5 fill-red-500" /> Vitória & Henrique (Rick) • 3 Meses de Nós • 29 de Setembro
           </div>
 
           <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl italic tracking-tighter leading-tight drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">
@@ -128,7 +128,7 @@ export default function FinalStage({ onGoToGallery }: FinalStageProps) {
 
           <div className="space-y-4 text-sm sm:text-base text-white/90 leading-relaxed font-sans border-l-2 border-red-500/60 pl-4 sm:pl-6 my-4">
             <p>
-              Dizem que o destino às vezes coloca as pessoas certas na nossa vida para consertar o que estava quebrado, mas com a gente foi diferente: você chegou e reconstruiu o meu mundo inteiro. Já faz 2 meses que os nossos caminhos se cruzaram e que eu descobri o verdadeiro significado de ter paz e frio na barriga ao mesmo tempo.
+              Dizem que o destino às vezes coloca as pessoas certas na nossa vida para consertar o que estava quebrado, mas com a gente foi diferente: você chegou e reconstruiu o meu mundo inteiro. Já faz três meses que os nossos caminhos se cruzaram e eu descobri que paz e frio na barriga podem morar no mesmo abraço.
             </p>
             <p>
               Se você pudesse enxergar através dos meus olhos por um único segundo, veria o tamanho da loucura que é o meu amor por você. Eu sou capaz de ir até o fim do mundo, cruzar qualquer barreira e enfrentar qualquer tempestade só para garantir que esse teu sorriso continue iluminando os meus dias. Eu sei que nem tudo na vida é fácil; eu trago na memória cada momento difícil que já enfrentamos, como aquele dia em que eu larguei tudo na minha cidade e viajei só para estar ao seu lado no meio da dor, segurar sua mão, ser o seu suporte e tentar te fazer respirar aliviada. Quero que você saiba que, aconteça o que acontecer, eu estou e sempre estarei disponível para você, para ser o seu abrigo eterno.
@@ -273,4 +273,3 @@ export default function FinalStage({ onGoToGallery }: FinalStageProps) {
     </div>
   );
 }
-

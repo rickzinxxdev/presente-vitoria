@@ -15,14 +15,14 @@ interface BirthdayLetterProps {
 const letterSegments = [
   {
     head: "VITÓRIA, MEU AMOR",
-    text: "O UNIVERSO CORRIGINDO ROTAS",
-    body: "Existem encontros que não são acasos do destino, mas sim o universo corrigindo rotas. Há dois meses, no dia 29, a minha vida mudou de uma forma tão silenciosa quanto avassaladora. Eu não estava procurando por nada, mas quando te vi, descobri que você era tudo o que eu nem sabia que precisava.",
+    text: "TRÊS MESES, E AINDA PARECE O COMEÇO",
+    body: "Existem encontros que não são acasos do destino, mas sim o universo corrigindo rotas. Há três meses, no dia 29, a minha vida mudou de uma forma tão silenciosa quanto avassaladora. Desde então, cada conversa, cada cuidado e cada detalhe seu transformaram uma novidade bonita em um lugar onde eu quero morar.",
     delay: 22000
   },
   {
     head: "ATRAVÉS DOS MEUS OLHOS",
     text: "VOCÊ É UM MILAGRE",
-    body: "Hoje, eu não trocaria o teu cheiro, a tua voz rouca de manhã ou a forma como você sorri — a coisa mais bonita que meus olhos já viram — por nada neste mundo. Se eu pudesse te emprestar os meus olhos, você entenderia a mulher incrível que é. Seu cabelo cacheado, a profundidade dos seus olhos azuis... cada detalhe seu me fascina, me vicia e me faz ter a certeza de que você é um milagre.",
+    body: "Depois de três meses, eu ainda descubro jeitos novos de admirar você. Não trocaria o teu cheiro, a tua voz, a forma como você sorri ou o jeito que seus olhos mudam quando está feliz por nada neste mundo. Se eu pudesse te emprestar os meus olhos, você entenderia a mulher incrível que é — e o quanto cada detalhe seu me faz agradecer por nós.",
     delay: 24000
   },
   {
@@ -163,4 +163,3 @@ export default function BirthdayLetter({ onBack, isPlaying, onToggleMusic, onCom
     </motion.div>
   )
 }
-

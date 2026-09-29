@@ -70,7 +70,7 @@ const sweetQuotes = [
   "O seu abraço é o único lugar no mundo onde tudo fica em silêncio e em paz.",
   "Com você, descobri que o amor de verdade não aperta, liberta e acolhe.",
   "Meu plano favorito para o resto da vida: fazer você a mulher mais feliz do mundo.",
-  "2 meses de nós é só a introdução do livro lindo que vamos escrever juntos."
+  "3 meses de nós é só a introdução do livro lindo que vamos escrever juntos."
 ];
 
 export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps) {

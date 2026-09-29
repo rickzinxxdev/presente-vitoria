@@ -44,7 +44,7 @@ export default function LetterOpeningCeremony({ onProceed, onOpenFullLetter }: L
             Uma Mensagem Especial do Rick para a Vitória
           </div>
           <h2 className="text-2xl sm:text-4xl font-heading font-black italic text-white tracking-tight mt-2 drop-shadow-md">
-            {isOpen ? "Nossa Carta Aberta • 2 Meses de Amor" : "Você recebeu uma carta de amor..."}
+            {isOpen ? "Nossa Carta Aberta • 3 Meses de Amor" : "Você recebeu uma carta de amor..."}
           </h2>
           <p className="text-xs sm:text-sm text-rose-200/80 font-sans mt-1">
             {isOpen ? "Escrita com a alma e o coração transbordando" : "Toque no selo de cera real para romper o lacre e ler"}
@@ -79,7 +79,7 @@ export default function LetterOpeningCeremony({ onProceed, onOpenFullLetter }: L
                     Rick & Vitória
                   </div>
                   <span className="text-[10px] uppercase font-bold tracking-widest text-amber-200/60">
-                    29 de Agosto
+                    29 de Setembro
                   </span>
                 </div>
 
@@ -130,7 +130,7 @@ export default function LetterOpeningCeremony({ onProceed, onOpenFullLetter }: L
                         Carta do Rick para Vitória
                       </p>
                       <p className="text-xs text-gray-600 font-semibold">
-                        2 Meses de Nós • 29 de Agosto
+                        3 Meses de Nós • 29 de Setembro
                       </p>
                     </div>
                   </div>
@@ -145,7 +145,7 @@ export default function LetterOpeningCeremony({ onProceed, onOpenFullLetter }: L
                     Vitória,
                   </p>
                   <p>
-                    Existem encontros que não são acasos do destino, mas sim o universo corrigindo rotas. Há dois meses, no dia 29, a minha vida mudou de uma forma tão silenciosa quanto avassaladora. Eu não estava procurando por nada, mas quando te vi, descobri que você era tudo o que eu nem sabia que precisava.
+                    Existem encontros que não são acasos do destino, mas sim o universo corrigindo rotas. Há três meses, no dia 29, a minha vida mudou de uma forma tão silenciosa quanto avassaladora. O que começou como uma surpresa virou o nosso lugar seguro, cheio de conversa, cuidado e planos que já parecem ter sido escritos para nós.
                   </p>
                   <p>
                     Hoje, eu não trocaria o teu cheiro, a tua voz rouca de manhã ou a forma como você sorri por nada neste mundo. O seu cabelo cacheado, a profundidade dos seus olhos azuis... cada detalhe seu me fascina, me vicia e me faz ter a certeza de que você é um milagre.

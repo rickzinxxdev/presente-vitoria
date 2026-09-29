@@ -13,7 +13,7 @@ const messages = [
     subtitle: "Você chegou e reconstruiu o meu mundo inteiro.",
     delay: 9000,
     icon: Calendar,
-    tag: "2 MESES DE NÓS"
+    tag: "3 MESES DE NÓS"
   },
   {
     title: "SINTONIA EM TUDO",

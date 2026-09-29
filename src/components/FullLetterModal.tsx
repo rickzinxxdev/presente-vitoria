@@ -35,7 +35,7 @@ export default function FullLetterModal({ isOpen, onClose }: FullLetterModalProp
 
             {/* Header */}
             <div className="flex items-center gap-2 text-red-500 text-xs font-bold uppercase tracking-widest mb-2">
-              <Sparkles className="w-4 h-4" /> Carta Especial • 2 Meses de Nós • 29 de Agosto
+              <Sparkles className="w-4 h-4" /> Carta Especial • 3 Meses de Nós • 29 de Setembro
             </div>
             <h2 className="text-3xl sm:text-4xl font-black font-heading italic mb-6 text-white">
               Vitória,
@@ -44,16 +44,16 @@ export default function FullLetterModal({ isOpen, onClose }: FullLetterModalProp
             {/* Letter Content */}
             <div className="space-y-5 text-sm sm:text-base text-white/90 leading-relaxed font-sans border-l-2 border-red-500/50 pl-4 sm:pl-6 my-6">
               <p>
-                Existem encontros que não são acasos do destino, mas sim o universo corrigindo rotas. Há dois meses, no dia 29, a minha vida mudou de uma forma tão silenciosa quanto avassaladora. Eu não estava procurando por nada, mas quando te vi, descobri que você era tudo o que eu nem sabia que precisava.
+                Existem encontros que não são acasos do destino, mas sim o universo corrigindo rotas. Há três meses, no dia 29, a minha vida mudou de uma forma tão silenciosa quanto avassaladora. O que começou como uma surpresa bonita virou rotina, cuidado, vontade de dividir os dias e a certeza de que eu quero continuar escolhendo você.
               </p>
               <p>
-                Hoje, eu não trocaria o teu cheiro, a tua voz rouca de manhã ou a forma como você sorri — o que, cá entre nós, é a coisa mais bonita que meus olhos já viram — por nada neste mundo. Se eu pudesse te emprestar os meus olhos para que você se visse através deles, você entenderia a dimensão da mulher incrível que você é. O seu cabelo cacheado, a profundidade dos seus olhos azuis... cada detalhe seu me fascina, me vicia e me faz ter a certeza de que você é um milagre.
+                Depois de três meses, eu ainda não me acostumei com a sorte de ter você. Eu não trocaria o teu cheiro, a tua voz, o jeito que você sorri ou a forma como seus olhos brilham quando está feliz por nada neste mundo. Se eu pudesse te emprestar os meus olhos, você entenderia a dimensão da mulher incrível que é. Cada detalhe seu me fascina e me lembra que o nosso amor também mora nas coisas pequenas.
               </p>
               <p>
                 Eu sei que você carrega marcas de um passado onde te fizeram sentir pequena, com frieza e imaturidade. Enquanto o ex foi um capítulo sombrio que te deixou cicatrizes, eu vejo o meu propósito como o artista que vai colorir toda a sua vida de novo. Eu faço questão de te priorizar, de te proteger e de te amar com a intensidade que você merece, porque o meu esforço diário é te ver transbordar de felicidade. A tua paz é a minha maior conquista.
               </p>
               <p>
-                Lembro de cada momento. Quando tudo parecia desabar lá fora, a única certeza que eu tive foi de pegar um carro na minha cidade e ir para a sua, no momento mais difícil que você viveu. Não foi um sacrifício, foi a escolha mais fácil que fiz: estar ao seu lado, ser o seu suporte, sua âncora e seu conforto quando o mundo pesava demais. Eu sou capaz de cruzar continentes, de ir até o fim do mundo por você, Vitória, só para segurar sua mão e te dizer que você não está sozinha.
+                Nesses três meses, eu aprendi que amar também é presença. Quando tudo pareceu desabar lá fora, a única certeza que tive foi pegar um carro e ir para a sua cidade, porque estar ao seu lado nunca foi sacrifício — foi a escolha mais fácil do mundo. Eu quero ser seu suporte, sua âncora e seu conforto quando o mundo pesar demais. Quero que você nunca esqueça: você não está sozinha.
               </p>
               <p>
                 Confesso que sou completamente louco apaixonado por você. Tenho ciúmes do ar que te toca se você não estiver comigo. Mesmo quando eu fico emburrado ou chateado, isso dura segundos, porque o meu amor por você é um oceano tão vasto que engole qualquer mágoa. E nos momentos em que nossos corpos se encontram, quando nos tornamos um só, eu sinto uma conexão tão visceral, tão fértil de sentimentos bons, que eu tenho a certeza absoluta do que eu quero.
