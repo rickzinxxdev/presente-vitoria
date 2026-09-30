@@ -16,7 +16,7 @@ const letterSegments = [
   { head: "PARA VOCÊ, VITÓRIA", text: "SE UM DIA VOCÊ DUVIDAR, LEIA ISTO", body: "Você é amada. Você é admirada. Você é escolhida. Eu olho para você e penso que tive muita sorte de encontrar alguém tão especial. Não precisa ser perfeita para ser tudo para mim — basta continuar sendo você.", delay: 24000 },
   { head: "ESCRITO PELO RICK", text: "EU TE AMO. E ESTE É SÓ O COMEÇO.", body: "Vitória, eu amo você com calma, com vontade, com cuidado e com o coração inteiro. Obrigado por ser a minha pessoa. Que venham mais músicas, mais fotos, mais planos e mais capítulos da nossa história.\n\nCom todo o meu amor,\nRick (Henrique).", delay: 26000 },
 ]
-const photoPaths = ["/romantic-photos/photo-01.png","/romantic-photos/photo-02.png","/romantic-photos/photo-03.png","/romantic-photos/photo-06.png","/romantic-photos/photo-08.png","/romantic-photos/photo-10.png"];
+const photoPaths = ["/romantic-photos/photo-01.jpg","/romantic-photos/photo-02.jpg","/romantic-photos/photo-03.jpg","/romantic-photos/photo-06.jpg","/romantic-photos/photo-08.jpg","/romantic-photos/photo-10.jpg"];
 
 export default function BirthdayLetter({ onBack, isPlaying, onToggleMusic, onComplete, onGallery }: BirthdayLetterProps) {
   const [currentIndex, setCurrentIndex] = useState(0); const [isModalOpen, setIsModalOpen] = useState(false);
