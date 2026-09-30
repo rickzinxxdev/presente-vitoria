@@ -49,6 +49,7 @@ import {
 } from "../lib/firebase";
 import CoupleDatesTab, { DatePlanItem } from "./CoupleDatesTab";
 import LoveSurprisesHub from "./LoveSurprisesHub";
+import CoupleHub from "./CoupleHub";
 import { compressImageFile, pickDevicePhotos } from "../utils/imageCompressor";
 
 export interface PhotoItem {
@@ -174,7 +175,7 @@ interface VitoriaGalleryProps {
 }
 
 export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) {
-  const [activeTab, setActiveTab] = useState<"photos" | "dates" | "surprises">("photos");
+  const [activeTab, setActiveTab] = useState<"photos" | "dates" | "surprises" | "couple">("photos");
   const [photos, setPhotos] = useState<PhotoItem[]>(defaultPhotos);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -923,9 +924,23 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           <Sparkles className="w-4 h-4 text-pink-300" /> 
           Surpresas & Motivos do Rick ✨
         </button>
+
+        <button
+          onClick={() => setActiveTab("couple")}
+          className={`flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer relative ${
+            activeTab === "couple"
+              ? "bg-gradient-to-r from-fuchsia-600 via-rose-600 to-amber-500 text-white shadow-lg shadow-rose-950/50 scale-[1.02]"
+              : "bg-white/5 hover:bg-white/10 text-white/70 border border-white/10"
+          }`}
+        >
+          <Heart className="w-4 h-4 text-amber-300 fill-amber-300" />
+          Espaço do Casal
+        </button>
       </div>
 
-      {activeTab === "surprises" ? (
+      {activeTab === "couple" ? (
+        <CoupleHub />
+      ) : activeTab === "surprises" ? (
         <LoveSurprisesHub onOpenLetter={onNext} />
       ) : activeTab === "dates" ? (
         <CoupleDatesTab
