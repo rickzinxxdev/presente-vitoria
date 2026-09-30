@@ -27,7 +27,7 @@ export default function App() {
       {/* Trilha Sonora do Casal (Luan Santana - Dia, Lugar e Hora): Pausa ao entrar na galeria e volta ao sair */}
       <MusicPlayer 
         url="https://youtu.be/Bag1gUxuU0g?si=lStPItZRe1EhCcpt" 
-        playing={isPlaying && stage !== 'gallery'} 
+        playing={isPlaying && stage !== 'gallery' && stage !== 'romanticVideo' && stage !== 'letter'}
       />
 
       <AnimatePresence mode="wait">
