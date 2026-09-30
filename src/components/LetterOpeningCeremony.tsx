@@ -8,7 +8,7 @@ interface LetterOpeningCeremonyProps {
 }
 
 export default function LetterOpeningCeremony({ onProceed, onOpenFullLetter }: LetterOpeningCeremonyProps) {
-  const [showVideo, setShowVideo] = useState(true);
+  const [showVideo, setShowVideo] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -43,7 +43,7 @@ export default function LetterOpeningCeremony({ onProceed, onOpenFullLetter }: L
         <div className="relative w-full max-w-2xl mx-auto flex flex-col items-center justify-center my-auto py-6">
           <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-6 z-20">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-red-500/20 via-rose-500/20 to-amber-500/20 border border-red-500/30 text-rose-200 text-xs font-black uppercase tracking-widest"><Sparkles className="w-3.5 h-3.5 text-amber-400" /> Uma Mensagem Especial do Rick para a Vitória</div>
-            <h2 className="text-2xl sm:text-4xl font-black italic text-white tracking-tight mt-2">{isOpen ? "Agora, leia o que eu sinto" : "Depois do filme, uma carta para você..."}</h2>
+            <h2 className="text-2xl sm:text-4xl font-black italic text-white tracking-tight mt-2">{isOpen ? "Agora, leia o que eu sinto" : "Você recebeu uma carta para você..."}</h2>
             <p className="text-xs sm:text-sm text-rose-200/80 mt-1">{isOpen ? "Sem pressa. Cada linha foi escrita pensando em nós." : "Toque no selo para abrir as minhas palavras"}</p>
           </motion.div>
 

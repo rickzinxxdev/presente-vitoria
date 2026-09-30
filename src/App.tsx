@@ -7,8 +7,9 @@ import MusicPlayer from "@/components/MusicPlayer"
 import CinematicSlider from "@/components/CinematicSlider"
 import FinalStage from "@/components/FinalStage"
 import VitoriaGallery from "@/components/VitoriaGallery"
+import RomanticVideoStage from "@/components/RomanticVideoStage"
 
-type AppStage = 'invitation' | 'cinematic' | 'gallery' | 'letter' | 'final';
+type AppStage = 'invitation' | 'cinematic' | 'gallery' | 'romanticVideo' | 'letter' | 'final';
 
 export default function App() {
   const [stage, setStage] = useState<AppStage>('invitation');
@@ -64,7 +65,22 @@ export default function App() {
           >
             <VitoriaGallery 
               onBack={() => setStage('invitation')} 
-              onNext={() => setStage('letter')} 
+              onNext={() => setStage('romanticVideo')}
+            />
+          </motion.div>
+        )}
+
+        {stage === 'romanticVideo' && (
+          <motion.div
+            key="romanticVideo"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <RomanticVideoStage
+              onBack={() => setStage('gallery')}
+              onProceed={() => setStage('letter')}
             />
           </motion.div>
         )}
