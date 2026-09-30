@@ -29,10 +29,10 @@ export default function LetterOpeningCeremony({ onProceed, onOpenFullLetter }: L
             <p className="mt-1 text-xs sm:text-sm text-rose-100/70">Assista com calma. Depois, as minhas palavras estarão esperando por você.</p>
           </div>
           <div className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-rose-200/20 bg-black shadow-[0_25px_100px_rgba(244,63,94,.25)]">
-            <video className="block w-full aspect-video object-cover" src="/romantic-declaration-vitoria-rick.mp4" controls autoPlay playsInline onEnded={finishVideo}>
+            <video className="block w-full aspect-video object-cover" src="/romantic-declaration-vitoria-rick.mp4" poster="/romantic-photos/photo-01.png" controls autoPlay muted preload="auto" playsInline onEnded={finishVideo}>
               Seu navegador não consegue reproduzir este vídeo.
             </video>
-            <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-black/55 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white/80 backdrop-blur-md"><Volume2 className="h-3.5 w-3.5 text-amber-300" /> trilha original</div>
+            <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-black/55 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white/80 backdrop-blur-md"><Volume2 className="h-3.5 w-3.5 text-amber-300" /> dê play e ative o som nos controles</div>
           </div>
           <div className="flex w-full max-w-2xl flex-col gap-3 sm:flex-row sm:justify-center">
             <button onClick={finishVideo} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-xs font-black uppercase tracking-widest text-white hover:bg-white/20"><Play className="h-4 w-4" /> Pular para a carta</button>
