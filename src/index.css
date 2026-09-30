@@ -468,3 +468,18 @@
 .romantic-video-stage__lead{margin-bottom:17px!important;font-size:12px!important}
 .romantic-video-frame{border-radius:18px!important}
 @media(max-width:600px){.romantic-video-stage{padding:64px 12px 24px!important}.romantic-video-stage__controls>*{width:100%}}
+
+/* Ajustes finais para celular */
+@media(max-width:600px){
+  .romantic-video-stage__content{padding-top:4px!important}
+  .romantic-video-stage h1{font-size:clamp(34px,11vw,46px)!important;line-height:1.02!important}
+  .romantic-video-stage__eyebrow{font-size:8px!important;letter-spacing:.12em!important}
+  .romantic-video-stage__lead{max-width:320px!important;font-size:11px!important;line-height:1.4!important}
+  .romantic-video-frame{width:100%!important;border-radius:14px!important}
+  .romantic-video-frame video{min-height:190px;object-fit:contain}
+  .romantic-video-frame__tag{max-width:calc(100% - 16px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:8px!important}
+  .romantic-video-stage__back{top:12px!important;left:12px!important;padding:8px 10px!important;font-size:8px!important}
+  .romantic-video-stage__controls{gap:8px!important;margin-top:10px!important}
+  .romantic-video-stage__sound,.romantic-video-stage__continue{min-height:42px!important;padding:11px 13px!important;font-size:9px!important}
+}
+@media(max-height:700px) and (orientation:landscape){.romantic-video-stage{padding-top:58px!important}.romantic-video-stage__content{max-width:760px!important}.romantic-video-stage h1{font-size:34px!important}.romantic-video-stage__lead{margin-bottom:8px!important}.romantic-video-stage__controls{margin-top:7px!important}}
