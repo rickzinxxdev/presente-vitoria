@@ -5,7 +5,7 @@ import {
   Crown, Star, Coffee, Film, Music, Check, Compass, Smile, Eye, 
   Infinity as InfinityIcon, Shield, Send
 } from "lucide-react"
-import { getCoupleInfo, drawLoveMotive } from "../lib/couple"
+import { COUPLE_START, getCoupleInfo, drawLoveMotive } from "../lib/couple"
 const couple = getCoupleInfo()
 
 interface LoveSurprisesHubProps {
@@ -97,7 +97,7 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
   });
 
   useEffect(() => {
-    const startMs = new Date(2026, 5, 29).getTime(); // 29 de Junho
+    const startMs = COUPLE_START.getTime();
     const updateStats = () => {
       const diffMs = Math.max(0, Date.now() - startMs);
       const totalSec = Math.floor(diffMs / 1000);

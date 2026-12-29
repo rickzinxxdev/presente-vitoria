@@ -5,7 +5,7 @@ import { doc, setDoc, onSnapshot } from "firebase/firestore"
 import { db } from "../lib/firebase"
 import LetterOpeningCeremony from "./LetterOpeningCeremony"
 import FullLetterModal from "./FullLetterModal"
-import { getDailyNote } from "../lib/couple"
+import { getCoupleInfo, getDailyNote } from "../lib/couple"
 
 interface InvitationUIProps { onConfirm: () => void }
 
@@ -17,24 +17,6 @@ const formatForInput = (ms: number) => {
   const d = new Date(ms); const pad = (n: number) => String(n).padStart(2, "0")
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
-const formatForDateInput = (ms: number) => {
-  const d = new Date(ms); const pad = (n: number) => String(n).padStart(2, "0")
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
-}
-const monthNamesPt = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
-
-export function getAnniversaryInfo(startDateMs: number = new Date(2026, 5, 29).getTime()) {
-  const now = new Date(); const start = new Date(startDateMs); const dayOfAnniversary = start.getDate() || 29
-  let totalMonths = (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth()
-  const isAnniversaryToday = now.getDate() === dayOfAnniversary
-  if (now.getDate() < dayOfAnniversary) totalMonths -= 1
-  const currentMonthsCompleted = Math.max(0, totalMonths); const nextMilestoneMonths = currentMonthsCompleted + 1
-  let nextYear = now.getFullYear(); let nextMonth = now.getMonth()
-  if (now.getDate() >= dayOfAnniversary) { nextMonth += 1; if (nextMonth > 11) { nextMonth = 0; nextYear += 1 } }
-  const nextAnniversaryDate = new Date(nextYear, nextMonth, dayOfAnniversary, 0, 0, 0)
-  const daysTogether = Math.max(0, Math.floor((now.getTime() - start.getTime()) / 86400000))
-  return { currentMonthsCompleted, nextMilestoneMonths, nextAnniversaryDate, dayOfAnniversary, isAnniversaryToday, daysTogether, targetMonthName: monthNamesPt[nextAnniversaryDate.getMonth()], formattedTargetDate: `${dayOfAnniversary} de ${monthNamesPt[nextAnniversaryDate.getMonth()]}` }
-}
 
 export default function InvitationUI({ onConfirm }: InvitationUIProps) {
   const [passwordInput, setPasswordInput] = useState("")
@@ -44,12 +26,10 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
   const [errorMsg, setErrorMsg] = useState("")
   const [showCeremony, setShowCeremony] = useState(false)
   const [showFullLetter, setShowFullLetter] = useState(false)
-  const [relationshipStartMs, setRelationshipStartMs] = useState<number>(new Date(2026, 5, 29).getTime())
   const [timerMode, setTimerMode] = useState<'anniversary' | 'meeting'>('anniversary')
   const [targetMeetingTime, setTargetMeetingTime] = useState<number>(getDefaultTomorrow14h())
   const [showTimeModal, setShowTimeModal] = useState(false)
   const [timeInput, setTimeInput] = useState("")
-  const [startDateInput, setStartDateInput] = useState("")
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, expired: false })
   const [installPrompt, setInstallPrompt] = useState<any>(null)
   useEffect(() => {
@@ -60,36 +40,39 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
 
   useEffect(() => {
     try { const savedPwd = localStorage.getItem("vitoria_site_password"); if (savedPwd) setConfiguredPassword(savedPwd) } catch {}
-    try { const savedStart = localStorage.getItem("vitoria_rel_start"); if (savedStart && !isNaN(Number(savedStart))) setRelationshipStartMs(Number(savedStart)) } catch {}
+    // Data de início é fixa (29/06/2026, src/lib/couple.ts). Remove qualquer
+    // override antigo salvo que fazia a tela inicial mostrar meses a menos.
+    try { localStorage.removeItem("vitoria_rel_start") } catch {}
     try { const savedTime = localStorage.getItem("vitoria_meeting_time"); if (savedTime && !isNaN(Number(savedTime))) setTargetMeetingTime(Number(savedTime)) } catch {}
     const unsubscribePwd = onSnapshot(doc(db, "settings", "security"), (snap) => {
       if (snap.exists() && snap.data().password) { const val = String(snap.data().password); setConfiguredPassword(val); try { localStorage.setItem("vitoria_site_password", val) } catch {} }
       else setDoc(doc(db, "settings", "security"), { password: "eu te amo rick" }).catch(() => {})
     }, () => {})
     const unsubscribeTime = onSnapshot(doc(db, "settings", "meeting"), (snap) => { if (snap.exists() && snap.data().timestamp) setTargetMeetingTime(Number(snap.data().timestamp)) }, () => {})
+    // Só o modo do contador sincroniza; startMs salvo é ignorado de propósito.
     const unsubscribeRel = onSnapshot(doc(db, "settings", "relationship"), (snap) => {
-      if (snap.exists() && snap.data().startMs) { const val = Number(snap.data().startMs); setRelationshipStartMs(val); try { localStorage.setItem("vitoria_rel_start", String(val)) } catch {} }
       if (snap.exists() && snap.data().timerMode) setTimerMode(snap.data().timerMode)
     }, () => {})
     return () => { unsubscribePwd(); unsubscribeTime(); unsubscribeRel() }
   }, [])
 
-  const annivInfo = getAnniversaryInfo(relationshipStartMs)
+  const couple = getCoupleInfo()
+  const annivInfo = { currentMonthsCompleted: couple.months, nextMilestoneMonths: couple.nextMilestoneMonths, nextAnniversaryDate: couple.nextAnniversaryDate, dayOfAnniversary: couple.anniversaryDay, isAnniversaryToday: couple.isAnniversaryToday, daysTogether: couple.daysTogether }
   useEffect(() => {
     const updateCountdown = () => {
-      const target = timerMode === 'anniversary' ? getAnniversaryInfo(relationshipStartMs).nextAnniversaryDate.getTime() : targetMeetingTime
+      const target = timerMode === 'anniversary' ? getCoupleInfo().nextAnniversaryDate.getTime() : targetMeetingTime
       const diff = Math.max(0, target - Date.now())
       setTimeLeft({ days: Math.floor(diff / 86400000), hours: Math.floor((diff % 86400000) / 3600000), minutes: Math.floor((diff % 3600000) / 60000), seconds: Math.floor((diff % 60000) / 1000), expired: diff <= 0 })
     }
     updateCountdown(); const interval = setInterval(updateCountdown, 1000); return () => clearInterval(interval)
-  }, [targetMeetingTime, timerMode, relationshipStartMs])
+  }, [targetMeetingTime, timerMode])
 
   const handleEnter = () => {
     const cleanInput = passwordInput.trim().toLowerCase(); const cleanConfigured = configuredPassword.trim().toLowerCase()
     if (cleanInput === cleanConfigured || cleanInput === "eu te amo rick" || cleanInput === "rick") setShowCeremony(true)
     else setErrorMsg("Essa não é a nossa frase secreta. Tenta de novo, amor.")
   }
-  const openTimeModal = () => { setTimeInput(formatForInput(targetMeetingTime)); setStartDateInput(formatForDateInput(relationshipStartMs)); setShowTimeModal(true) }
+  const openTimeModal = () => { setTimeInput(formatForInput(targetMeetingTime)); setShowTimeModal(true) }
   const handleSavePassword = async () => {
     const val = newPasswordInput.trim() || "eu te amo rick"; setConfiguredPassword(val)
     try { localStorage.setItem("vitoria_site_password", val); await setDoc(doc(db, "settings", "security"), { password: val }) } catch {}
@@ -98,7 +81,6 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
   const handleSaveTime = async () => {
     const parsedMeeting = new Date(timeInput).getTime()
     if (!isNaN(parsedMeeting)) { setTargetMeetingTime(parsedMeeting); try { localStorage.setItem("vitoria_meeting_time", String(parsedMeeting)); await setDoc(doc(db, "settings", "meeting"), { timestamp: parsedMeeting }) } catch {} }
-    if (startDateInput) { const parsedStart = new Date(`${startDateInput}T00:00:00`).getTime(); if (!isNaN(parsedStart)) { setRelationshipStartMs(parsedStart); try { localStorage.setItem("vitoria_rel_start", String(parsedStart)); await setDoc(doc(db, "settings", "relationship"), { startMs: parsedStart, timerMode }, { merge: true }) } catch {} } }
     setShowTimeModal(false)
   }
   const handleToggleTimerMode = async (mode: 'anniversary' | 'meeting') => { setTimerMode(mode); try { await setDoc(doc(db, "settings", "relationship"), { timerMode: mode }, { merge: true }) } catch {} }
@@ -152,7 +134,7 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
     <footer className="invitation-footer"><span>VITÓRIA & RICK</span><span>feito com cuidado para celebrar a gente</span><span>desde {annivInfo.dayOfAnniversary} · {annivInfo.currentMonthsCompleted} meses</span></footer>
 
     {showSetPasswordModal && <div className="invitation-modal-backdrop"><motion.div initial={{ scale: .94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="invitation-modal"><button className="invitation-modal-close" onClick={() => setShowSetPasswordModal(false)}><X size={18} /></button><div className="invitation-eyebrow"><Key size={13} /> CONFIGURAÇÃO</div><h3>Senha do casal</h3><p>Defina a frase que a Vitória deverá digitar para entrar. Ela é sincronizada com o app.</p><input type="text" value={newPasswordInput} onChange={e => setNewPasswordInput(e.target.value)} /><div className="invitation-modal-actions"><button onClick={() => setShowSetPasswordModal(false)}>cancelar</button><button className="invitation-primary" onClick={handleSavePassword}><Check size={14} /> salvar senha</button></div></motion.div></div>}
-    {showTimeModal && <div className="invitation-modal-backdrop"><motion.div initial={{ scale: .94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="invitation-modal"><button className="invitation-modal-close" onClick={() => setShowTimeModal(false)}><X size={18} /></button><div className="invitation-eyebrow"><Clock size={13} /> CONTAGEM DO CASAL</div><h3>Ajustar as nossas datas</h3><p>O app recalcula os meses e o próximo encontro a partir dessas datas.</p><label>começamos em<input type="date" value={startDateInput} onChange={e => setStartDateInput(e.target.value)} /></label><label>próximo encontro<input type="datetime-local" value={timeInput} onChange={e => setTimeInput(e.target.value)} /></label><div className="invitation-modal-actions"><button onClick={() => setShowTimeModal(false)}>cancelar</button><button className="invitation-primary" onClick={handleSaveTime}><Check size={14} /> atualizar contagem</button></div></motion.div></div>}
+    {showTimeModal && <div className="invitation-modal-backdrop"><motion.div initial={{ scale: .94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="invitation-modal"><button className="invitation-modal-close" onClick={() => setShowTimeModal(false)}><X size={18} /></button><div className="invitation-eyebrow"><Clock size={13} /> CONTAGEM DO CASAL</div><h3>Ajustar as nossas datas</h3><p>Os meses são contados desde 29 de junho de 2026. Aqui você ajusta só o próximo encontro.</p><label>começamos em<input type="date" value="2026-06-29" disabled /></label><label>próximo encontro<input type="datetime-local" value={timeInput} onChange={e => setTimeInput(e.target.value)} /></label><div className="invitation-modal-actions"><button onClick={() => setShowTimeModal(false)}>cancelar</button><button className="invitation-primary" onClick={handleSaveTime}><Check size={14} /> atualizar contagem</button></div></motion.div></div>}
     {showCeremony && <LetterOpeningCeremony onProceed={() => { setShowCeremony(false); onConfirm() }} onOpenFullLetter={() => setShowFullLetter(true)} />}
     <FullLetterModal isOpen={showFullLetter} onClose={() => setShowFullLetter(false)} />
   </div>
