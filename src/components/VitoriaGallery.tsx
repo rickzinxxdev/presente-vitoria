@@ -36,11 +36,12 @@ import {
   Layers,
   RotateCw
 } from "lucide-react";
-import { onSnapshot, doc, deleteDoc } from "firebase/firestore";
+import { onSnapshot, doc, deleteDoc, waitForPendingWrites } from "firebase/firestore";
 import { getCoupleInfo } from "../lib/couple";
 const couple = getCoupleInfo();
-import { 
-  photosCollection, 
+import {
+  db,
+  photosCollection,
   playlistCollection, 
   datesCollection,
   savePhotoToFirestore, 
@@ -207,8 +208,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
   const [editPhotoCaption, setEditPhotoCaption] = useState("");
   const [editPhotoTag, setEditPhotoTag] = useState("");
 
-  // Gallery Device Pull & Permission Modal States
-  const [showGalleryPermissionModal, setShowGalleryPermissionModal] = useState(false);
+  // Gallery Device Pull States
   const [isImporting, setIsImporting] = useState(false);
   const [importProgress, setImportProgress] = useState<{ current: number; total: number; stage: string }>({ current: 0, total: 0, stage: "" });
   const [isDraggingOver, setIsDraggingOver] = useState(false);
@@ -493,6 +493,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
     const tagsPool = [`${couple.monthsLabel} 🎉`, "Nosso Amor", "Encontros", "Cinema", "Momentos Fofos", "Favoritas ⭐"];
     const importedPhotos: PhotoItem[] = [];
+    let failedCount = 0;
 
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
@@ -516,6 +517,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
         };
         importedPhotos.push(newPhoto);
       } catch (err) {
+        failedCount += 1;
         console.error("Erro ao processar imagem:", file.name, err);
       }
     }
@@ -529,19 +531,47 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
         return updated;
       });
 
-      // Salvar no Firestore
-      for (const p of importedPhotos) {
-        await savePhotoToFirestore(p);
-      }
+      // Sincroniza com o outro celular em segundo plano: a foto já entrou
+      // neste aparelho e a tela não pode ficar presa esperando o servidor
+      // (com internet fraca o setDoc demora a confirmar). Se não confirmar
+      // em 20s, avisa em vez de fingir que sincronizou.
+      void (async () => {
+        let syncFailedCount = 0;
+        for (const p of importedPhotos) {
+          const saved = await Promise.race([
+            savePhotoToFirestore(p),
+            new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 20000)),
+          ]);
+          if (!saved) syncFailedCount += 1;
+        }
+        if (syncFailedCount === 0) {
+          const confirmed = await Promise.race([
+            waitForPendingWrites(db).then(() => true).catch(() => false),
+            new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 20000)),
+          ]);
+          if (!confirmed) syncFailedCount = importedPhotos.length;
+        }
+        if (syncFailedCount > 0) {
+          alert(
+            "As fotos entraram neste celular, mas a sincronização ainda não confirmou. Com internet boa elas sobem sozinhas e aparecem no outro celular."
+          );
+        }
+      })();
+    }
+
+    if (failedCount > 0) {
+      alert(
+        failedCount === files.length
+          ? "Não consegui ler essas fotos neste navegador. Se forem fotos em formato HEIC/HEIF, salve como JPG na galeria e tente de novo."
+          : `${failedCount} foto(s) não puderam ser lidas neste navegador e ficaram de fora.`
+      );
     }
 
     setIsImporting(false);
-    setShowGalleryPermissionModal(false);
   };
 
-  // Puxar fotos da galeria com consentimento nativo
+  // Abre direto a galeria de fotos do celular (seletor nativo de fotos)
   const handlePuxarFotosGaleria = async () => {
-    setShowGalleryPermissionModal(false);
     try {
       const files = await pickDevicePhotos();
       if (files.length > 0) {
@@ -761,7 +791,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
         <div className="w-full sm:w-auto">
           <button
-            onClick={() => setShowGalleryPermissionModal(true)}
+            onClick={handlePuxarFotosGaleria}
             className="flex w-full sm:w-auto justify-center items-center gap-2 px-4 py-3 min-h-[44px] rounded-full bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] font-medium text-[13px] tracking-normal transition-all shadow-[0_12px_32px_rgba(74,52,40,0.12)] cursor-pointer"
           >
             <FolderOpen className="w-4 h-4 text-[#B08A4F]" />
@@ -819,7 +849,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
           {/* Pull Photos from Gallery Button */}
           <button
-            onClick={() => setShowGalleryPermissionModal(true)}
+            onClick={handlePuxarFotosGaleria}
             className="flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] font-medium text-[13px] tracking-normal transition-all shadow-[0_12px_32px_rgba(74,52,40,0.12)] cursor-pointer"
           >
             <Upload className="w-4 h-4 shrink-0" />
@@ -1350,7 +1380,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                   Sua galeria com a Vitória está pronta! Clique no botão abaixo para puxar as fotos do dispositivo dela ou do seu e celebrar os {couple.monthsLabel} juntos!
                 </p>
                 <button
-                  onClick={() => setShowGalleryPermissionModal(true)}
+                  onClick={handlePuxarFotosGaleria}
                   className="cursor-pointer mt-2 flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] font-medium text-[13px] tracking-normal transition-all shadow-[0_12px_32px_rgba(74,52,40,0.12)]"
                 >
                   <FolderOpen className="w-4 h-4 text-[#B08A4F]" />
@@ -1463,61 +1493,6 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           Ir para a declaração & carta de {couple.monthsLabel}
         </motion.button>
       </div>
-
-      {/* MODAL: Puxar fotos da galeria da Vitória com Permissão e Multi-Seleção */}
-      {showGalleryPermissionModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#221A17]/70">
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="bg-[#FFFDF9] border border-[#DDD2C4] p-6 sm:p-8 rounded-[20px] max-w-lg w-full max-h-[92dvh] overflow-y-auto text-[#221A17] shadow-[0_18px_44px_rgba(74,52,40,0.14)] relative"
-          >
-            <button
-              onClick={() => setShowGalleryPermissionModal(false)}
-              className="absolute top-4 right-4 text-[#7A6A62] hover:text-[#221A17] min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full hover:bg-[#EFE7DA]"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-2 text-[#7A2438] font-medium text-[11px] uppercase tracking-[0.18em] mb-2 pr-12 leading-relaxed">
-              <FolderOpen className="w-4 h-4 text-[#7A2438]" /> Acesso à Galeria da Vitória
-            </div>
-
-            <h3 className="font-serif text-2xl sm:text-[28px] font-medium tracking-normal mb-3">
-              Importar fotos do dispositivo
-            </h3>
-
-            <p className="text-[13px] sm:text-sm text-[#7A6A62] mb-6 leading-relaxed">
-              Deseja permitir que o app acesse suas fotos para adicionar à galeria de vocês? Você pode selecionar <span className="text-[#221A17] font-medium underline decoration-[#B08A4F]">todas as fotos de uma vez só</span>! O sistema comprime e sincroniza tudo na nuvem do casal.
-            </p>
-
-            <div className="space-y-3 mb-6">
-              <button
-                onClick={handlePuxarFotosGaleria}
-                className="w-full flex items-center justify-center gap-3 py-3.5 min-h-[52px] px-4 rounded-[18px] bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] font-medium text-[13px] tracking-normal transition-all shadow-[0_12px_32px_rgba(74,52,40,0.12)] cursor-pointer"
-              >
-                <FolderOpen className="w-4 h-4 text-[#F7F2EA]" />
-                Permitir e selecionar todas as fotos
-              </button>
-
-              <button
-                onClick={() => {
-                  setShowGalleryPermissionModal(false);
-                  cameraInputRef.current?.click();
-                }}
-                className="w-full flex items-center justify-center gap-2 py-3 min-h-[44px] px-4 rounded-[18px] bg-[#FFFDF9] hover:bg-[#EFE7DA] border border-[#DDD2C4] text-[#221A17] font-medium text-[13px] tracking-normal transition-all cursor-pointer"
-              >
-                <Camera className="w-4 h-4 text-[#7A2438]" />
-                Tirar foto agora com a câmera
-              </button>
-            </div>
-
-            <p className="text-[11px] text-[#7A6A62] text-center italic">
-              Dica: No celular ou computador, você pode marcar várias fotos segurando o dedo ou apertando Ctrl/Shift + A para selecionar todas!
-            </p>
-          </motion.div>
-        </div>
-      )}
 
       {/* IMPORTING PROGRESS MODAL */}
       {isImporting && (

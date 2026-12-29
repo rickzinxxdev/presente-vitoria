@@ -65,12 +65,14 @@ function handleFirestoreError(error: unknown, operationType: OperationType, path
   return errInfo;
 }
 
-export async function savePhotoToFirestore(photo: any) {
+export async function savePhotoToFirestore(photo: any): Promise<boolean> {
   try {
     const photoRef = doc(photosCollection, photo.id);
     await setDoc(photoRef, photo);
+    return true;
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, `photos/${photo.id}`);
+    return false;
   }
 }
 
