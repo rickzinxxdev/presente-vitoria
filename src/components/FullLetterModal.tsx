@@ -1,6 +1,43 @@
-import React from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Heart, X, Sparkles, Music, Image as ImageIcon } from "lucide-react";
-interface FullLetterModalProps { isOpen: boolean; onClose: () => void; }
-const photos = ["/romantic-photos/photo-01.jpg","/romantic-photos/photo-02.jpg","/romantic-photos/photo-03.jpg","/romantic-photos/photo-06.jpg","/romantic-photos/photo-08.jpg","/romantic-photos/photo-10.jpg"];
-export default function FullLetterModal({ isOpen, onClose }: FullLetterModalProps) { return <AnimatePresence>{isOpen && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 overflow-y-auto"><motion.div initial={{ scale: .9, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: .9, opacity: 0, y: 20 }} onClick={(e) => e.stopPropagation()} className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto bg-gradient-to-b from-[#211625] to-[#0f0c14] border border-rose-300/30 rounded-3xl p-6 sm:p-10 text-white shadow-2xl"><button onClick={onClose} className="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"><X className="w-5 h-5" /></button><div className="flex items-center gap-2 text-rose-300 text-xs font-bold uppercase tracking-widest mb-2"><Sparkles className="w-4 h-4" /> Declaração nova · 3 meses de nós</div><h2 className="text-3xl sm:text-5xl font-black italic mb-3 text-white">Vitória, meu amor.</h2><p className="text-sm text-rose-100/70 mb-7">Leia como quem escuta a minha voz dizendo cada palavra.</p><div className="letter-modal-photos">{photos.map((photo, index) => <img src={photo} alt={`Memória do casal ${index + 1}`} key={photo} />)}</div><div className="space-y-5 text-sm sm:text-base text-white/90 leading-relaxed font-sans border-l-2 border-rose-300/50 pl-4 sm:pl-6 my-7"><p>Eu queria começar sem rodeios: eu amo você. Amo a pessoa que você é quando ninguém está olhando, amo a sua risada, o seu coração enorme e o jeito como a sua presença muda o clima de qualquer lugar.</p><p>O vídeo que você acabou de assistir foi a minha tentativa de colocar imagens onde às vezes faltam palavras. Cada foto guarda um pedacinho de você que eu admiro e um pedacinho de nós que eu quero levar comigo. Quando eu olho para essas lembranças, não vejo apenas momentos bonitos — vejo a sorte de poder viver uma história com você.</p><p>Eu vejo a sua beleza, mas vejo também a sua coragem, a sua sensibilidade, as suas ideias, os seus sonhos e a forma como você continua sendo doce mesmo depois de dias difíceis. É essa pessoa inteira, verdadeira e única que eu escolho amar.</p><p className="p-4 rounded-2xl bg-rose-950/50 border border-rose-300/20 text-rose-50 font-serif text-lg">Você não é apenas uma lembrança bonita. Você é a pessoa que eu escolho continuar conhecendo, cuidando e amando.</p><p>Eu não quero prometer apenas dias perfeitos. Quero estar presente nos dias leves e nos dias confusos, ouvir você com atenção, comemorar suas vitórias e ser um lugar seguro quando o mundo parecer barulhento demais.</p><p>Quero mais músicas que tenham o nosso nome, mais fotos espontâneas, mais conversas longas, mais planos simples e muitos outros dias 29. Três meses são uma celebração, mas para mim também são o começo de tudo o que ainda podemos viver.</p><p>Obrigado por me deixar chegar perto, por dividir sua vida comigo e por me ensinar que amor pode ser cuidado, amizade, parceria e paz ao mesmo tempo. Eu sou grato por cada conversa, cada abraço e cada lembrança que tem o nosso nome.</p><p>Se algum dia você duvidar, volte para estas linhas: você é amada, admirada e escolhida. Você não precisa ser perfeita para ser tudo para mim — basta continuar sendo você.</p><p>Vitória, eu amo você com calma, com vontade, com cuidado e com o coração inteiro. Que venham mais capítulos, mais histórias e mais motivos para agradecer por nós.</p><p className="font-semibold text-white">Eu te amo. Com todo o meu coração.</p></div><div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div><p className="text-sm uppercase tracking-widest text-white/50 font-bold">Com todo o meu amor,</p><p className="text-2xl font-black italic text-rose-300 mt-1">Rick (Henrique)</p></div><div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-white/70"><Music className="w-3.5 h-3.5 text-amber-400" /> trilha original do nosso filme</div></div></motion.div></motion.div>}</AnimatePresence> }
+import { motion, AnimatePresence } from "motion/react"
+import { X, Music } from "lucide-react"
+import { getCoupleInfo, letterParagraphs } from "../lib/couple"
+
+interface FullLetterModalProps { isOpen: boolean; onClose: () => void }
+const couple = getCoupleInfo()
+const photos = ["/romantic-photos/photo-01.jpg", "/romantic-photos/photo-02.jpg", "/romantic-photos/photo-03.jpg", "/romantic-photos/photo-06.jpg"]
+
+export default function FullLetterModal({ isOpen, onClose }: FullLetterModalProps) {
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-[#221A17]/60 p-4 sm:p-6">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }} onClick={(e) => e.stopPropagation()} className="relative my-auto max-h-[92vh] w-full max-w-[720px] overflow-y-auto rounded-[16px] border border-[#DDD2C4] bg-[#FFFDF9] p-6 text-[#221A17] shadow-[0_30px_80px_-30px_rgba(34,26,23,0.55)] sm:p-12">
+            <button onClick={onClose} aria-label="Fechar carta" className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#DDD2C4] bg-[#FFFDF9] transition-colors hover:bg-[#EFE7DA] sm:right-6 sm:top-6"><X className="h-4 w-4" /></button>
+            <p className="pr-12 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7A2438]">Declaração · {couple.monthsLabel} de nós</p>
+            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-[2.75rem] sm:leading-[1.1]">Vitória, meu amor.</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#7A6A62]">Leia como quem escuta a minha voz dizendo cada palavra.</p>
+
+            <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {photos.map((photo, index) => (
+                <img loading="lazy" decoding="async" src={photo} alt={`Memória do casal ${index + 1}`} key={photo} className="aspect-[4/5] w-full rounded-[12px] border border-[#DDD2C4] object-cover" />
+              ))}
+            </div>
+
+            <div className="mt-9 max-w-[62ch] space-y-5 font-serif text-[17px] leading-[1.75] sm:text-[18px]">
+              {letterParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              <p className="italic text-[#7A2438]">Eu te amo. Com todo o meu coração.</p>
+            </div>
+
+            <div className="mt-10 flex flex-col gap-4 border-t border-[#DDD2C4] pt-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7A6A62]">Com todo o meu amor,</p>
+                <p className="mt-1.5 font-serif text-2xl italic text-[#7A2438]">Rick (Henrique)</p>
+              </div>
+              <p className="flex items-center gap-2 text-[13px] text-[#7A6A62]"><Music className="h-3.5 w-3.5" /> Trilha original do nosso filme</p>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}

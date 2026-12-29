@@ -9,7 +9,7 @@ import {
   Minimize2,
   X, 
   Music, 
-  Sparkles, 
+  
   Calendar, 
   Camera,
   Play,
@@ -37,6 +37,8 @@ import {
   RotateCw
 } from "lucide-react";
 import { onSnapshot, doc, deleteDoc } from "firebase/firestore";
+import { getCoupleInfo } from "../lib/couple";
+const couple = getCoupleInfo();
 import { 
   photosCollection, 
   playlistCollection, 
@@ -113,7 +115,7 @@ function extractYouTubeId(url: string): string {
 const defaultDatePlans: DatePlanItem[] = [
   {
     id: "date-1",
-    title: "Homem-Aranha no Cinema 🍿",
+    title: "Homem-Aranha no Cinema",
     category: "Cinema & Filmes",
     description: "Assistir Homem-Aranha - Um Novo Dia juntinhos com pipoca e refri grande!",
     dateOrPeriod: "Amanhã",
@@ -122,7 +124,7 @@ const defaultDatePlans: DatePlanItem[] = [
   },
   {
     id: "date-2",
-    title: "Piquenique no Pôr do Sol 🧺🌅",
+    title: "Piquenique no Pôr do Sol",
     category: "Ao Ar Livre",
     description: "Levar comidinhas, suco e uma toalha pra ver o pôr do sol bem abraçadinhos.",
     dateOrPeriod: "Próximo Fim de Semana",
@@ -131,7 +133,7 @@ const defaultDatePlans: DatePlanItem[] = [
   },
   {
     id: "date-3",
-    title: "Noite de Pizzas & Jogos de Tabuleiro 🍕🎲",
+    title: "Noite de Pizzas & Jogos de Tabuleiro",
     category: "Em Casa",
     description: "Pedir pizza de calabresa e chocolate, jogar Uno e dar risadas até tarde.",
     dateOrPeriod: "Sexta à Noite",
@@ -140,7 +142,7 @@ const defaultDatePlans: DatePlanItem[] = [
   },
   {
     id: "date-4",
-    title: "Jantar Romântico a Quatro Mãos 🍝🍷",
+    title: "Jantar Romântico a Quatro Mãos",
     category: "Culinária & Jantar",
     description: "Cozinhar um macarrão especial juntas(os), colocar velas e música suave.",
     dateOrPeriod: "Em Breve",
@@ -149,7 +151,7 @@ const defaultDatePlans: DatePlanItem[] = [
   },
   {
     id: "date-5",
-    title: "Dia de Praia & Coco Gelado 🌊🥥",
+    title: "Dia de Praia & Coco Gelado",
     category: "Viagem & Passeio",
     description: "Caminhar na beira da praia, tirar mil fotos polaroid e tomar água de coco.",
     dateOrPeriod: "Fim de Semana",
@@ -158,7 +160,7 @@ const defaultDatePlans: DatePlanItem[] = [
   },
   {
     id: "date-6",
-    title: "Sessão de Fotos com Sorvete 🍦📸",
+    title: "Sessão de Fotos com Sorvete",
     category: "Romântico",
     description: "Nosso passeio icônico tomando sorvete e tirando fotos engraçadas no espelho.",
     dateOrPeriod: "Dia 29",
@@ -479,17 +481,17 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
     setImportProgress({ current: 0, total: files.length, stage: "Iniciando otimização..." });
 
     const romanticCaptions = [
-      "3 Meses de Nós! A cada dia que passa tenho mais certeza de que você é o amor da minha vida ❤️",
+      `${couple.monthsLabel} de Nós! A cada dia que passa tenho mais certeza de que você é o amor da minha vida ❤️`,
       "O seu sorriso tem o poder inexplicável de iluminar tudo e transformar o meu dia.",
       "Nosso amor começou no dia 29 e é a melhor coisa que já me aconteceu!",
       "Seus cachos, seu olhar e esse seu jeitinho lindo me encantam por completo.",
       "Nossa sintonia é perfeita em tudo, desde as conversas até o nosso amor por TI!",
       "Quero viver todos os momentos ao seu lado. Te amo demais, Vitória!",
       "Nosso primeiro beijo foi mágico, e cada segundo contigo é inesquecível.",
-      "Hoje comemoramos 3 meses de puro amor, risadas e carinho."
+      `Comemoramos ${couple.monthsLabel} de puro amor, risadas e carinho.`
     ];
 
-    const tagsPool = ["3 Meses 🎉", "Nosso Amor ❤️", "Encontros", "Cinema 🍿", "Momentos Fofos", "Favoritas ⭐"];
+    const tagsPool = [`${couple.monthsLabel} 🎉`, "Nosso Amor", "Encontros", "Cinema", "Momentos Fofos", "Favoritas ⭐"];
     const importedPhotos: PhotoItem[] = [];
 
     for (let i = 0; i < files.length; i++) {
@@ -507,7 +509,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           src: compressed.src,
           caption: romanticCaptions[(photos.length + i) % romanticCaptions.length],
           tag: tagsPool[(photos.length + i) % tagsPool.length],
-          date: "29 de Setembro (3 Meses)",
+          date: `${couple.todayLabel} (${couple.monthsLabel})`,
           isCustom: true,
           likes: 1,
           liked: true
@@ -694,7 +696,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="relative min-h-screen w-full vr-gallery-shell text-white p-4 sm:p-8 lg:p-12 overflow-y-auto selection:bg-rose-500/30 font-sans"
+      className="relative min-h-screen w-full bg-[#F7F2EA] text-[#221A17] px-4 py-6 sm:p-8 lg:p-12 overflow-x-hidden overflow-y-auto selection:bg-[#7A2438]/15 font-sans antialiased [&_svg]:[stroke-width:1.5]"
     >
       {/* Hidden File Inputs */}
       <input
@@ -721,73 +723,69 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl border-4 border-dashed border-rose-500 flex flex-col items-center justify-center p-6 text-center"
+            className="fixed inset-0 z-50 bg-[#F7F2EA]/95 border border-dashed border-[#B08A4F] flex flex-col items-center justify-center p-6 text-center"
           >
-            <div className="w-24 h-24 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-500 mb-4 animate-bounce">
-              <Heart className="w-12 h-12 fill-current" />
+            <div className="w-20 h-20 rounded-full bg-[#EFE7DA] border border-[#DDD2C4] flex items-center justify-center text-[#7A2438] mb-4">
+              <Heart className="w-10 h-10" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black font-heading text-white mb-2">
-              Solte as fotos da Vitória aqui ❤️
+            <h2 className="font-serif text-[28px] leading-tight sm:text-[34px] font-medium tracking-normal mb-2">
+              Solte as fotos da Vitória aqui
             </h2>
-            <p className="text-sm text-rose-200">
+            <p className="text-sm text-[#7A6A62]">
               O app vai otimizar e adicionar instantaneamente à galeria de vocês!
             </p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Background Decorative Glow Spots */}
-      <div className="fixed top-0 right-0 w-[600px] h-[600px] bg-rose-600/15 rounded-full blur-[180px] pointer-events-none z-0" />
-      <div className="fixed bottom-0 left-0 w-[600px] h-[600px] bg-purple-600/15 rounded-full blur-[180px] pointer-events-none z-0" />
 
       {/* 2 MONTHS ANNIVERSARY CELEBRATION TOP RIBBON */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative z-20 max-w-7xl mx-auto mb-6 p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-rose-950/80 via-amber-950/70 to-purple-950/80 border border-amber-500/40 shadow-2xl backdrop-blur-2xl flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
+        className="relative z-20 max-w-7xl mx-auto mb-6 p-4 sm:p-5 rounded-[20px] bg-[#FFFDF9] border border-[#DDD2C4] shadow-[0_12px_32px_rgba(74,52,40,0.10)] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
       >
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 flex items-center justify-center text-black font-black text-xl shadow-lg shadow-amber-900/40 shrink-0">
-            🎉
+          <div className="w-11 h-11 rounded-full bg-[#EFE7DA] flex items-center justify-center text-[#7A2438] shrink-0">
+            <Heart className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center justify-center sm:justify-start gap-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-300">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              HOJE É O NOSSO DIA! • 29 DE SETEMBRO
+            <div className="flex items-center justify-center sm:justify-start gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#7A2438] leading-relaxed">
+              {couple.isAnniversaryToday ? `HOJE É O NOSSO DIA! • ${couple.todayLabelUpper}` : `NOSSO DIA ${couple.anniversaryDay} • ${couple.monthsLabelUpper} DE NÓS`}
             </div>
-            <p className="text-base sm:text-xl font-black font-heading text-white">
-              Parabéns pra nós pelos <span className="text-amber-300 underline decoration-rose-500">3 MESES JUNTOS</span>! 💖
+            <p className="font-serif text-xl sm:text-2xl font-medium tracking-normal text-[#221A17]">
+              Parabéns pra nós pelos <span className="text-[#7A2438]">{couple.monthsLabel} juntos</span>
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="w-full sm:w-auto">
           <button
             onClick={() => setShowGalleryPermissionModal(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-xl shadow-rose-950/40 cursor-pointer"
+            className="flex w-full sm:w-auto justify-center items-center gap-2 px-4 py-3 min-h-[44px] rounded-full bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] font-medium text-[13px] tracking-normal transition-all shadow-[0_12px_32px_rgba(74,52,40,0.12)] cursor-pointer"
           >
-            <FolderOpen className="w-4 h-4 text-amber-300" />
-            Puxar Fotos da Galeria da Vitória
+            <FolderOpen className="w-4 h-4 text-[#B08A4F]" />
+            Puxar fotos da galeria da Vitória
           </button>
         </div>
       </motion.div>
 
       {/* Top Navigation & Title Header */}
-      <div className="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-white/10 pb-6 mb-8">
-        <div className="flex items-center gap-4">
+      <div className="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-[#DDD2C4] pb-6 mb-8">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <button
             onClick={onBack}
-            className="group flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 transition-all text-xs uppercase tracking-widest font-bold cursor-pointer backdrop-blur-md"
+            className="group flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] border border-[#DDD2C4] transition-all text-[13px] tracking-normal font-medium cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-rose-400" />
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#7A2438]" />
             Voltar
           </button>
           <div>
-            <div className="flex items-center gap-2 text-xs text-rose-400 font-bold uppercase tracking-widest mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-rose-400 animate-spin" /> 3 Meses de Amor • Henrique (Rick) & Vitória
+            <div className="flex items-center gap-2 text-[11px] leading-relaxed text-[#7A2438] font-medium uppercase tracking-[0.18em] mb-1.5">
+              {couple.monthsLabel} de Amor • Henrique (Rick) & Vitória
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight flex items-center gap-3">
-              Galeria de Momentos <Heart className="w-7 h-7 sm:w-8 sm:h-8 text-rose-500 fill-rose-500 animate-pulse shrink-0" />
+            <h1 className="font-serif text-[32px] leading-[1.1] sm:text-[40px] font-medium tracking-normal flex items-center gap-2.5">
+              Galeria de momentos
             </h1>
           </div>
         </div>
@@ -801,10 +799,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                 setSelectedPhotoIndex(0);
                 setIsSlideshowActive(true);
               }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer backdrop-blur-md"
+              className="flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] border border-[#DDD2C4] text-[#221A17] font-medium text-[13px] tracking-normal transition-all cursor-pointer"
               title="Modo Apresentação de Fotos"
             >
-              <Play className="w-3.5 h-3.5 text-amber-400 fill-current" />
+              <Play className="w-3.5 h-3.5 text-[#7A2438] fill-current" />
               Slideshow
             </button>
           )}
@@ -812,20 +810,20 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           {/* Direct Camera Capture */}
           <button
             onClick={() => cameraInputRef.current?.click()}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer backdrop-blur-md"
-            title="Tirar Foto com a Câmera Agora"
+            className="flex items-center gap-2 px-4 py-3 min-h-[44px] rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] border border-[#DDD2C4] text-[#221A17] font-medium text-[13px] tracking-normal transition-all cursor-pointer"
+            title="Tirar foto com a Câmera Agora"
           >
-            <Camera className="w-3.5 h-3.5 text-rose-400" />
-            Tirar Foto
+            <Camera className="w-3.5 h-3.5 text-[#7A2438]" />
+            Tirar foto
           </button>
 
           {/* Pull Photos from Gallery Button */}
           <button
             onClick={() => setShowGalleryPermissionModal(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-500 hover:to-red-500 text-white font-black text-xs uppercase tracking-wider transition-all shadow-xl shadow-rose-950/50 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] font-medium text-[13px] tracking-normal transition-all shadow-[0_12px_32px_rgba(74,52,40,0.12)] cursor-pointer"
           >
             <Upload className="w-4 h-4 shrink-0" />
-            Puxar Fotos da Galeria
+            Puxar fotos da galeria
           </button>
         </div>
       </div>
@@ -834,80 +832,80 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
       <div className="relative z-10 max-w-7xl mx-auto mb-6 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <div 
           onClick={() => setActiveTab("photos")}
-          className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 backdrop-blur-xl flex items-center gap-3 cursor-pointer transition-all group"
+          className="bg-[#FFFDF9] hover:bg-[#EFE7DA] border border-[#DDD2C4] rounded-[18px] p-4 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3 cursor-pointer transition-all group"
         >
-          <div className="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-10 h-10 rounded-[14px] bg-[#EFE7DA] border border-[#DDD2C4] flex items-center justify-center text-[#7A2438] shrink-0 group-hover:scale-105 transition-transform">
             <Camera className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] uppercase font-bold text-white/50 tracking-wider">Fotos Guardadas</p>
-            <p className="text-lg font-black">{photos.length} Fotos</p>
+            <p className="text-[10px] uppercase font-medium text-[#7A6A62] tracking-[0.14em] leading-relaxed">Fotos Guardadas</p>
+            <p className="font-serif text-xl font-medium leading-snug">{photos.length} Fotos</p>
           </div>
         </div>
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-xl flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+        <div className="bg-[#FFFDF9] border border-[#DDD2C4] rounded-[18px] p-4 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+          <div className="w-10 h-10 rounded-[14px] bg-[#EFE7DA] border border-[#DDD2C4] flex items-center justify-center text-[#7A2438] shrink-0">
             <Music className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] uppercase font-bold text-white/50 tracking-wider">Trilha Sonora</p>
-            <p className="text-lg font-black">{playlist.length} Músicas</p>
+            <p className="text-[10px] uppercase font-medium text-[#7A6A62] tracking-[0.14em] leading-relaxed">Trilha Sonora</p>
+            <p className="font-serif text-xl font-medium leading-snug">{playlist.length} Músicas</p>
           </div>
         </div>
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-xl flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+        <div className="bg-[#FFFDF9] border border-[#DDD2C4] rounded-[18px] p-4 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+          <div className="w-10 h-10 rounded-[14px] bg-[#EFE7DA] border border-[#DDD2C4] flex items-center justify-center text-[#7A2438] shrink-0">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] uppercase font-bold text-white/50 tracking-wider">Tempo Juntos</p>
-            <p className="text-lg font-black text-amber-300">3 Meses ❤️</p>
+            <p className="text-[10px] uppercase font-medium text-[#7A6A62] tracking-[0.14em] leading-relaxed">Tempo Juntos</p>
+            <p className="font-serif text-xl font-medium leading-snug text-[#7A2438]">{couple.monthsLabel}</p>
           </div>
         </div>
 
         <div 
           onClick={() => setActiveTab("dates")}
-          className="bg-amber-950/30 hover:bg-amber-950/50 border border-amber-500/30 hover:border-amber-500/60 rounded-2xl p-4 backdrop-blur-xl flex items-center gap-3 cursor-pointer transition-all group shadow-lg shadow-amber-950/20"
+          className="bg-[#FFFDF9] hover:bg-[#EFE7DA] border border-[#DDD2C4] hover:border-[#DDD2C4] rounded-[18px] p-4 flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3 cursor-pointer transition-all group shadow-[0_8px_24px_rgba(74,52,40,0.10)]"
         >
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 group-hover:scale-110 transition-transform">
+          <div className="w-10 h-10 rounded-[14px] bg-[#EFE7DA] border border-[#DDD2C4] flex items-center justify-center text-[#B08A4F] shrink-0 group-hover:scale-110 transition-transform">
             <Film className="w-5 h-5" />
           </div>
-          <div className="overflow-hidden">
-            <p className="text-[10px] uppercase font-bold text-amber-300 tracking-wider flex items-center gap-1">
-              PRÓXIMO ENCONTRO <ChevronRight className="w-3 h-3 text-amber-400 group-hover:translate-x-1 transition-transform" />
+          <div className="min-w-0 w-full">
+            <p className="text-[10px] uppercase font-medium text-[#B08A4F] tracking-[0.14em] leading-relaxed flex items-center gap-1">
+              PRÓXIMO ENCONTRO <ChevronRight className="w-3 h-3 text-[#B08A4F] group-hover:translate-x-1 transition-transform" />
             </p>
-            <p className="text-sm sm:text-lg font-black truncate text-white">
-              {currentNextDate?.title || "Cinema 🍿"}
+            <p className="font-serif text-base sm:text-lg font-medium truncate">
+              {currentNextDate?.title || "Cinema"}
             </p>
           </div>
         </div>
       </div>
 
       {/* Main Section Navigation Tabs */}
-      <div className="relative z-10 max-w-7xl mx-auto mb-8 flex flex-wrap items-center gap-3 border-b border-white/10 pb-4">
+      <div className="relative z-10 max-w-7xl mx-auto mb-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 border-b border-[#DDD2C4] pb-5">
         <button
           onClick={() => setActiveTab("photos")}
-          className={`flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${
+          className={`flex min-h-[48px] items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-full font-medium text-[13px] leading-snug text-center transition-colors cursor-pointer [&>svg]:shrink-0 ${
             activeTab === "photos"
-              ? "bg-gradient-to-r from-rose-600 to-red-600 text-white shadow-lg shadow-rose-950/50 scale-[1.02]"
-              : "bg-white/5 hover:bg-white/10 text-white/70 border border-white/10"
+              ? "bg-[#7A2438] text-[#F7F2EA] shadow-[0_8px_24px_rgba(74,52,40,0.14)]"
+              : "bg-[#FFFDF9] text-[#7A6A62] border border-[#DDD2C4] hover:text-[#221A17] hover:border-[#B08A4F]/70"
           }`}
         >
-          <Camera className="w-4 h-4" /> Galeria de Fotos ({photos.length})
+          <Camera className="w-4 h-4" /> Galeria de fotos ({photos.length})
         </button>
 
         <button
           onClick={() => setActiveTab("dates")}
-          className={`flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer relative ${
+          className={`flex min-h-[48px] items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-full font-medium text-[13px] leading-snug text-center transition-colors cursor-pointer [&>svg]:shrink-0 ${
             activeTab === "dates"
-              ? "bg-gradient-to-r from-amber-600 to-rose-600 text-white shadow-lg shadow-amber-950/50 scale-[1.02]"
-              : "bg-white/5 hover:bg-white/10 text-white/70 border border-white/10"
+              ? "bg-[#7A2438] text-[#F7F2EA] shadow-[0_8px_24px_rgba(74,52,40,0.14)]"
+              : "bg-[#FFFDF9] text-[#7A6A62] border border-[#DDD2C4] hover:text-[#221A17] hover:border-[#B08A4F]/70"
           }`}
         >
-          <Film className="w-4 h-4 text-amber-400" /> 
-          Nossos Encontros & Planos ({datePlans.length})
+          <Film className="w-4 h-4" /> 
+          Nossos encontros & planos ({datePlans.length})
           {currentNextDate && (
-            <span className="hidden sm:inline-block ml-1.5 px-2 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-black uppercase tracking-tight">
+            <span className="hidden lg:inline-block ml-1 px-2 py-0.5 rounded-full bg-[#EFE7DA] text-[#7A2438] text-[11px] font-medium">
               Próximo: {currentNextDate.title.split(" ")[0]}
             </span>
           )}
@@ -915,26 +913,25 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
         <button
           onClick={() => setActiveTab("surprises")}
-          className={`flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer relative ${
+          className={`flex min-h-[48px] items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-full font-medium text-[13px] leading-snug text-center transition-colors cursor-pointer [&>svg]:shrink-0 ${
             activeTab === "surprises"
-              ? "bg-gradient-to-r from-pink-600 via-rose-600 to-red-600 text-white shadow-lg shadow-rose-950/50 scale-[1.02]"
-              : "bg-white/5 hover:bg-white/10 text-white/70 border border-white/10"
+              ? "bg-[#7A2438] text-[#F7F2EA] shadow-[0_8px_24px_rgba(74,52,40,0.14)]"
+              : "bg-[#FFFDF9] text-[#7A6A62] border border-[#DDD2C4] hover:text-[#221A17] hover:border-[#B08A4F]/70"
           }`}
         >
-          <Sparkles className="w-4 h-4 text-pink-300" /> 
-          Surpresas & Motivos do Rick ✨
+          Surpresas & motivos do Rick
         </button>
 
         <button
           onClick={() => setActiveTab("couple")}
-          className={`flex items-center gap-2 px-5 sm:px-6 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer relative ${
+          className={`flex min-h-[48px] items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-full font-medium text-[13px] leading-snug text-center transition-colors cursor-pointer [&>svg]:shrink-0 ${
             activeTab === "couple"
-              ? "bg-gradient-to-r from-fuchsia-600 via-rose-600 to-amber-500 text-white shadow-lg shadow-rose-950/50 scale-[1.02]"
-              : "bg-white/5 hover:bg-white/10 text-white/70 border border-white/10"
+              ? "bg-[#7A2438] text-[#F7F2EA] shadow-[0_8px_24px_rgba(74,52,40,0.14)]"
+              : "bg-[#FFFDF9] text-[#7A6A62] border border-[#DDD2C4] hover:text-[#221A17] hover:border-[#B08A4F]/70"
           }`}
         >
-          <Heart className="w-4 h-4 text-amber-300 fill-amber-300" />
-          Espaço do Casal
+          <Heart className="w-4 h-4" />
+          Espaço do casal
         </button>
       </div>
 
@@ -956,19 +953,19 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="relative z-10 max-w-7xl mx-auto mb-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-rose-950/60 via-purple-950/50 to-[#12121a] border border-rose-500/30 backdrop-blur-2xl shadow-2xl space-y-6"
+            className="relative z-10 max-w-7xl mx-auto mb-10 p-5 sm:p-8 rounded-[20px] bg-[#FFFDF9] border border-[#DDD2C4] shadow-[0_18px_44px_rgba(74,52,40,0.14)] space-y-6"
           >
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-bold tracking-widest uppercase border border-rose-500/30">
-                  <Disc className={`w-4 h-4 text-rose-400 ${isPlayingSong ? "animate-spin" : ""}`} /> 
-                  Trilha Sonora do Casal • 3 Meses de Amor
+                <div className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#EFE7DA] text-[#7A2438] text-[11px] font-medium tracking-[0.18em] uppercase border border-[#DDD2C4]">
+                  <Disc className={`w-4 h-4 text-[#7A2438] ${isPlayingSong ? "animate-spin" : ""}`} /> 
+                  Trilha Sonora do Casal • {couple.monthsLabel} de Amor
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-                  Músicas que Me Lembram Você 🎶
+                <h2 className="font-serif text-[26px] leading-tight sm:text-[32px] font-medium tracking-normal">
+                  Músicas que me lembram você
                 </h2>
-                <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                  Adicione músicas do <span className="text-white font-bold underline decoration-rose-500">YouTube</span> para tocar enquanto navegamos na galeria. Quando uma música terminar, a próxima toca automaticamente!
+                <p className="text-[13px] sm:text-sm text-[#7A6A62] leading-relaxed">
+                  Adicione músicas do <span className="text-[#221A17] font-medium underline decoration-[#B08A4F]">YouTube</span> para tocar enquanto navegamos na galeria. Quando uma música terminar, a próxima toca automaticamente!
                 </p>
 
                 {/* Equalizer Playing Indicator & Playlist Controls */}
@@ -976,13 +973,13 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                   {isPlayingSong && activeSong && (
                     <div className="flex items-center gap-3">
                       <div className="flex items-end gap-1 h-4">
-                        <div className="w-1 bg-rose-500 rounded-full animate-[bounce_0.8s_infinite]" />
-                        <div className="w-1 bg-purple-500 rounded-full animate-[bounce_1.1s_infinite]" />
-                        <div className="w-1 bg-rose-400 rounded-full animate-[bounce_0.6s_infinite]" />
-                        <div className="w-1 bg-amber-400 rounded-full animate-[bounce_1s_infinite]" />
+                        <div className="w-1 h-3 bg-[#7A2438] rounded-full animate-[bounce_0.8s_infinite]" />
+                        <div className="w-1 h-4 bg-[#B08A4F] rounded-full animate-[bounce_1.1s_infinite]" />
+                        <div className="w-1 h-2.5 bg-[#7A2438] rounded-full animate-[bounce_0.6s_infinite]" />
+                        <div className="w-1 h-3.5 bg-[#7A6A62] rounded-full animate-[bounce_1s_infinite]" />
                       </div>
-                      <p className="text-xs font-bold text-rose-400 truncate max-w-xs">
-                        Tocando agora: <span className="text-white">{activeSong.title}</span>
+                      <p className="text-[13px] font-medium text-[#7A2438] truncate max-w-xs">
+                        Tocando agora: <span className="text-[#221A17]">{activeSong.title}</span>
                       </p>
                     </div>
                   )}
@@ -990,14 +987,14 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handlePrevSong}
-                      className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-2.5 min-h-[44px] rounded-[14px] bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#221A17] text-[13px] font-medium transition-all flex items-center gap-1 cursor-pointer"
                       title="Música Anterior"
                     >
                       <ChevronLeft className="w-4 h-4" /> Anterior
                     </button>
                     <button
                       onClick={handleNextSong}
-                      className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shadow-md"
+                      className="px-3.5 py-2.5 min-h-[44px] rounded-[14px] bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] text-[13px] font-medium transition-all flex items-center gap-1 cursor-pointer shadow-[0_4px_14px_rgba(74,52,40,0.10)]"
                       title="Próxima Música na Ordem"
                     >
                       Próxima <ChevronRight className="w-4 h-4" />
@@ -1007,7 +1004,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
               </div>
 
               {/* Embedded Mini YouTube Player */}
-              <div className="w-full lg:w-96 aspect-video rounded-2xl overflow-hidden bg-black border border-white/20 shadow-2xl shrink-0 relative group">
+              <div className="w-full lg:w-96 aspect-video rounded-[18px] overflow-hidden bg-[#221A17] border border-[#DDD2C4] shadow-[0_18px_44px_rgba(74,52,40,0.14)] shrink-0 relative group">
                 <iframe
                   src={`https://www.youtube.com/embed/${activeSong?.videoId || "9Sk7RQtSl5g"}?enablejsapi=1&autoplay=${isPlayingSong ? 1 : 0}&playlist=${playlist.map((s) => s.videoId).join(",")}&rel=0`}
                   title={activeSong?.title || "Playlist"}
@@ -1019,17 +1016,17 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
             </div>
 
             {/* Playlist Tracks List & Add Song Button */}
-            <div className="border-t border-white/10 pt-6 space-y-6">
+            <div className="border-t border-[#DDD2C4] pt-6 space-y-6">
               <div className="flex items-center justify-between flex-wrap gap-3">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-rose-300 flex items-center gap-2">
-                  <Volume2 className="w-4 h-4 text-emerald-400" /> Músicas da Playlist ({playlist.length})
+                <h3 className="text-[13px] font-medium uppercase tracking-[0.18em] text-[#7A2438] flex items-center gap-2">
+                  <Volume2 className="w-4 h-4 text-[#7A2438]" /> Músicas da playlist ({playlist.length})
                 </h3>
                 <button
                   onClick={() => setShowAddSong(!showAddSong)}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-all cursor-pointer backdrop-blur-md"
+                  className="flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] border border-[#DDD2C4] text-[13px] font-medium text-[#221A17] transition-all cursor-pointer"
                 >
-                  <Plus className="w-4 h-4 text-rose-400" />
-                  {showAddSong ? "Fechar Formulário" : "Adicionar do YouTube"}
+                  <Plus className="w-4 h-4 text-[#7A2438]" />
+                  {showAddSong ? "Fechar formulário" : "Adicionar do YouTube"}
                 </button>
               </div>
 
@@ -1041,7 +1038,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
                     onSubmit={handleAddSong}
-                    className="bg-black/60 p-5 rounded-2xl border border-white/15 space-y-4 overflow-hidden backdrop-blur-xl"
+                    className="bg-[#F7F2EA] p-5 rounded-[18px] border border-[#DDD2C4] space-y-4 overflow-hidden"
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
@@ -1050,7 +1047,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                         placeholder="Link do YouTube (ex: https://youtu.be/...)"
                         value={newSongUrl}
                         onChange={(e) => setNewSongUrl(e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-rose-500"
+                        className="w-full bg-[#FFFDF9] border border-[#DDD2C4] rounded-[14px] px-3.5 py-3 min-h-[48px] text-sm text-[#221A17] placeholder-[#7A6A62] focus:outline-none focus:border-[#7A2438]"
                       />
                       <input
                         type="text"
@@ -1058,30 +1055,30 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                         placeholder="Nome da música (ex: Pupila - ANAVITÓRIA)"
                         value={newSongTitle}
                         onChange={(e) => setNewSongTitle(e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-rose-500"
+                        className="w-full bg-[#FFFDF9] border border-[#DDD2C4] rounded-[14px] px-3.5 py-3 min-h-[48px] text-sm text-[#221A17] placeholder-[#7A6A62] focus:outline-none focus:border-[#7A2438]"
                       />
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
-                      <div className="flex items-center gap-4 text-xs">
-                        <span className="text-white/60 font-bold uppercase tracking-wider text-[11px]">Selecionar Playlist:</span>
-                        <label className="flex items-center gap-1.5 cursor-pointer text-white">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#DDD2C4]">
+                      <div className="flex items-center gap-4 text-[13px]">
+                        <span className="text-[#7A6A62] font-medium uppercase tracking-[0.18em] text-[11px]">Selecionar Playlist:</span>
+                        <label className="flex min-h-[44px] items-center gap-2 cursor-pointer text-[#221A17]">
                           <input
                             type="radio"
                             name="playlistCategory"
                             checked={newSongCategory === "rick"}
                             onChange={() => setNewSongCategory("rick")}
-                            className="accent-rose-500"
+                            className="accent-[#7A2438]"
                           />
                           <span>Playlist do Rick</span>
                         </label>
-                        <label className="flex items-center gap-1.5 cursor-pointer text-white">
+                        <label className="flex min-h-[44px] items-center gap-2 cursor-pointer text-[#221A17]">
                           <input
                             type="radio"
                             name="playlistCategory"
                             checked={newSongCategory === "vitoria"}
                             onChange={() => setNewSongCategory("vitoria")}
-                            className="accent-purple-500"
+                            className="accent-[#7A2438]"
                           />
                           <span>Playlist da Vitória</span>
                         </label>
@@ -1089,9 +1086,9 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
                       <button
                         type="submit"
-                        className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg cursor-pointer"
+                        className="px-5 py-3 min-h-[44px] rounded-[14px] bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] font-medium text-[13px] tracking-normal transition-all shadow-[0_8px_24px_rgba(74,52,40,0.10)] cursor-pointer"
                       >
-                        Adicionar e Tocar Agora
+                        Adicionar e tocar agora
                       </button>
                     </div>
                   </motion.form>
@@ -1101,10 +1098,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
               {/* TWO PLAYLIST SECTIONS */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* 1. Playlist do Rick */}
-                <div className="space-y-3 bg-black/40 p-5 rounded-2xl border border-white/10 backdrop-blur-xl">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <h4 className="text-xs sm:text-sm font-black tracking-tight text-rose-400 flex items-center gap-2">
-                      <ListMusic className="w-4 h-4 text-rose-500" />
+                <div className="space-y-3 bg-[#F7F2EA] p-4 sm:p-5 rounded-[18px] border border-[#DDD2C4]">
+                  <div className="flex items-center justify-between border-b border-[#DDD2C4] pb-3">
+                    <h4 className="font-serif text-base sm:text-lg font-medium tracking-normal text-[#221A17] flex items-center gap-2">
+                      <ListMusic className="w-4 h-4 text-[#7A2438]" />
                       Playlist que Rick quer que você escute ({rickSongs.length})
                     </h4>
                   </div>
@@ -1119,27 +1116,27 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                             setActiveSong(song);
                             setIsPlayingSong(true);
                           }}
-                          className={`group relative flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${
+                          className={`group relative flex items-center justify-between p-3 rounded-[14px] border transition-all cursor-pointer ${
                             isCurrent
-                              ? "bg-rose-950/60 border-rose-500 shadow-lg shadow-rose-950/30"
-                              : "bg-black/30 border-white/5 hover:bg-white/5 hover:border-white/15"
+                              ? "bg-[#EFE7DA] border-[#7A2438] shadow-[0_8px_24px_rgba(74,52,40,0.10)]"
+                              : "bg-[#FFFDF9] border-[#DDD2C4] hover:border-[#B08A4F]/70"
                           }`}
                         >
                           <div className="flex items-center gap-3 overflow-hidden">
                             <div
-                              className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold text-xs transition-colors ${
+                              className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-medium text-[13px] transition-colors ${
                                 isCurrent
-                                  ? "bg-rose-600 text-white animate-pulse"
-                                  : "bg-white/10 text-white/70 group-hover:bg-rose-500/20 group-hover:text-rose-400"
+                                  ? "bg-[#7A2438] text-[#F7F2EA]"
+                                  : "bg-[#EFE7DA] text-[#7A6A62] group-hover:bg-[#EFE7DA] group-hover:text-[#7A2438]"
                               }`}
                             >
                               <Play className="w-3.5 h-3.5 fill-current" />
                             </div>
                             <div className="overflow-hidden text-left">
-                              <p className={`text-xs font-bold truncate ${isCurrent ? "text-white" : "text-white/90"}`}>
+                              <p className={`text-[13px] font-medium truncate ${isCurrent ? "text-[#221A17]" : "text-[#221A17]"}`}>
                                 {song.title}
                               </p>
-                              <p className="text-[10px] text-white/50 truncate">
+                              <p className="text-[11px] text-[#7A6A62] truncate mt-0.5">
                                 {song.artist}
                               </p>
                             </div>
@@ -1147,20 +1144,20 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
                           <div className="flex items-center gap-1.5 shrink-0">
                             {isCurrent && (
-                              <span className="text-[10px] uppercase font-bold text-rose-400 bg-rose-500/20 px-2 py-0.5 rounded-full mr-1">
+                              <span className="text-[10px] uppercase tracking-[0.1em] font-medium text-[#7A2438] bg-[#EFE7DA] px-2 py-1 rounded-full mr-1">
                                 Tocando
                               </span>
                             )}
                             <button
                               onClick={(e) => handleEditSong(song, e)}
-                              className="p-1.5 rounded-full hover:bg-white/10 text-white/50 hover:text-white transition-colors cursor-pointer"
+                              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full hover:bg-[#EFE7DA] text-[#7A6A62] hover:text-[#221A17] transition-colors cursor-pointer"
                               title="Editar música"
                             >
                               <Edit2 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={(e) => handleDeleteSong(song.id, e)}
-                              className="p-1.5 rounded-full hover:bg-rose-600/30 text-white/50 hover:text-rose-400 transition-colors cursor-pointer"
+                              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full hover:bg-[#EFE7DA] text-[#7A6A62] hover:text-[#7A2438] transition-colors cursor-pointer"
                               title="Remover da playlist"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1170,7 +1167,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                       );
                     })}
                     {rickSongs.length === 0 && (
-                      <p className="text-xs text-white/40 italic py-4 text-center">
+                      <p className="text-[13px] text-[#7A6A62] italic py-4 text-center">
                         Nenhuma música adicionada ainda a esta playlist.
                       </p>
                     )}
@@ -1178,10 +1175,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                 </div>
 
                 {/* 2. Playlist da Vitória */}
-                <div className="space-y-3 bg-black/40 p-5 rounded-2xl border border-white/10 backdrop-blur-xl">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <h4 className="text-xs sm:text-sm font-black tracking-tight text-purple-300 flex items-center gap-2">
-                      <ListMusic className="w-4 h-4 text-purple-400" />
+                <div className="space-y-3 bg-[#F7F2EA] p-4 sm:p-5 rounded-[18px] border border-[#DDD2C4]">
+                  <div className="flex items-center justify-between border-b border-[#DDD2C4] pb-3">
+                    <h4 className="font-serif text-base sm:text-lg font-medium tracking-normal text-[#221A17] flex items-center gap-2">
+                      <ListMusic className="w-4 h-4 text-[#7A2438]" />
                       Playlist que Vitória quer que você escute ({vitoriaSongs.length})
                     </h4>
                   </div>
@@ -1196,27 +1193,27 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                             setActiveSong(song);
                             setIsPlayingSong(true);
                           }}
-                          className={`group relative flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${
+                          className={`group relative flex items-center justify-between p-3 rounded-[14px] border transition-all cursor-pointer ${
                             isCurrent
-                              ? "bg-purple-950/60 border-purple-500 shadow-lg shadow-purple-950/30"
-                              : "bg-black/30 border-white/5 hover:bg-white/5 hover:border-white/15"
+                              ? "bg-[#EFE7DA] border-[#7A2438] shadow-[0_8px_24px_rgba(74,52,40,0.10)]"
+                              : "bg-[#FFFDF9] border-[#DDD2C4] hover:border-[#B08A4F]/70"
                           }`}
                         >
                           <div className="flex items-center gap-3 overflow-hidden">
                             <div
-                              className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold text-xs transition-colors ${
+                              className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-medium text-[13px] transition-colors ${
                                 isCurrent
-                                  ? "bg-purple-600 text-white animate-pulse"
-                                  : "bg-white/10 text-white/70 group-hover:bg-purple-500/20 group-hover:text-purple-300"
+                                  ? "bg-[#7A2438] text-[#F7F2EA]"
+                                  : "bg-[#EFE7DA] text-[#7A6A62] group-hover:bg-[#EFE7DA] group-hover:text-[#7A2438]"
                               }`}
                             >
                               <Play className="w-3.5 h-3.5 fill-current" />
                             </div>
                             <div className="overflow-hidden text-left">
-                              <p className={`text-xs font-bold truncate ${isCurrent ? "text-white" : "text-white/90"}`}>
+                              <p className={`text-[13px] font-medium truncate ${isCurrent ? "text-[#221A17]" : "text-[#221A17]"}`}>
                                 {song.title}
                               </p>
-                              <p className="text-[10px] text-white/50 truncate">
+                              <p className="text-[11px] text-[#7A6A62] truncate mt-0.5">
                                 {song.artist}
                               </p>
                             </div>
@@ -1224,20 +1221,20 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
                           <div className="flex items-center gap-1.5 shrink-0">
                             {isCurrent && (
-                              <span className="text-[10px] uppercase font-bold text-purple-300 bg-purple-500/20 px-2 py-0.5 rounded-full mr-1">
+                              <span className="text-[10px] uppercase tracking-[0.1em] font-medium text-[#7A2438] bg-[#EFE7DA] px-2 py-1 rounded-full mr-1">
                                 Tocando
                               </span>
                             )}
                             <button
                               onClick={(e) => handleEditSong(song, e)}
-                              className="p-1.5 rounded-full hover:bg-white/10 text-white/50 hover:text-white transition-colors cursor-pointer"
+                              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full hover:bg-[#EFE7DA] text-[#7A6A62] hover:text-[#221A17] transition-colors cursor-pointer"
                               title="Editar música"
                             >
                               <Edit2 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={(e) => handleDeleteSong(song.id, e)}
-                              className="p-1.5 rounded-full hover:bg-rose-600/30 text-white/50 hover:text-rose-400 transition-colors cursor-pointer"
+                              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full hover:bg-[#EFE7DA] text-[#7A6A62] hover:text-[#7A2438] transition-colors cursor-pointer"
                               title="Remover da playlist"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1247,7 +1244,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                       );
                     })}
                     {vitoriaSongs.length === 0 && (
-                      <p className="text-xs text-white/40 italic py-4 text-center">
+                      <p className="text-[13px] text-[#7A6A62] italic py-4 text-center">
                         Nenhuma música adicionada ainda a esta playlist.
                       </p>
                     )}
@@ -1261,18 +1258,18 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
           <div className="relative z-10 max-w-7xl mx-auto mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
+              <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#7A6A62]" />
               <input
                 type="text"
                 placeholder="Pesquisar foto, data ou legenda..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-rose-500/60 backdrop-blur-md transition-all"
+                className="w-full bg-[#FFFDF9] border border-[#DDD2C4] rounded-full pl-11 pr-11 py-3 min-h-[48px] text-sm text-[#221A17] placeholder-[#7A6A62] focus:outline-none focus:border-[#7A2438] transition-all"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white text-xs"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center text-[#7A6A62] hover:text-[#221A17]"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -1283,10 +1280,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
             <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
               <button
                 onClick={() => setSelectedTagFilter("todos")}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-2.5 min-h-[44px] rounded-full text-[13px] font-medium transition-all whitespace-nowrap cursor-pointer ${
                   selectedTagFilter === "todos"
-                    ? "bg-rose-600 text-white shadow-lg shadow-rose-950/40"
-                    : "bg-white/5 hover:bg-white/10 text-white/70 border border-white/10"
+                    ? "bg-[#7A2438] text-[#F7F2EA] shadow-[0_8px_24px_rgba(74,52,40,0.10)]"
+                    : "bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#7A6A62] border border-[#DDD2C4]"
                 }`}
               >
                 Todas ({photos.length})
@@ -1294,13 +1291,13 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
               <button
                 onClick={() => setSelectedTagFilter("favoritas")}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1 ${
+                className={`px-4 py-2.5 min-h-[44px] rounded-full text-[13px] font-medium transition-all whitespace-nowrap cursor-pointer flex items-center gap-1 ${
                   selectedTagFilter === "favoritas"
-                    ? "bg-rose-600 text-white shadow-lg shadow-rose-950/40"
-                    : "bg-white/5 hover:bg-white/10 text-rose-300 border border-white/10"
+                    ? "bg-[#7A2438] text-[#F7F2EA] shadow-[0_8px_24px_rgba(74,52,40,0.10)]"
+                    : "bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#7A2438] border border-[#DDD2C4]"
                 }`}
               >
-                <Heart className="w-3 h-3 fill-rose-500 text-rose-500" /> Favoritas
+                <Heart className="w-3 h-3 fill-[#7A2438] text-[#7A2438]" /> Favoritas
               </button>
 
               {availableTags.map((tag) => {
@@ -1310,10 +1307,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                   <button
                     key={tag}
                     onClick={() => setSelectedTagFilter(tag)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                    className={`px-4 py-2.5 min-h-[44px] rounded-full text-[13px] font-medium transition-all whitespace-nowrap cursor-pointer ${
                       isSelected
-                        ? "bg-rose-600 text-white shadow-lg shadow-rose-950/40"
-                        : "bg-white/5 hover:bg-white/10 text-white/70 border border-white/10"
+                        ? "bg-[#7A2438] text-[#F7F2EA] shadow-[0_8px_24px_rgba(74,52,40,0.10)]"
+                        : "bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#7A6A62] border border-[#DDD2C4]"
                     }`}
                   >
                     {tag} ({count})
@@ -1321,11 +1318,11 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                 );
               })}
 
-              <div className="h-5 w-px bg-white/10 mx-1 hidden sm:block" />
+              <div className="h-5 w-px bg-[#EFE7DA] mx-1 hidden sm:block" />
 
               <button
                 onClick={() => setGridCols(gridCols === "standard" ? "compact" : "standard")}
-                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white transition-all cursor-pointer hidden sm:flex items-center gap-1 text-xs"
+                className="min-h-[44px] min-w-[44px] items-center justify-center p-2.5 rounded-[14px] bg-[#FFFDF9] hover:bg-[#EFE7DA] border border-[#DDD2C4] text-[#7A6A62] hover:text-[#221A17] transition-all cursor-pointer hidden sm:flex"
                 title="Alternar tamanho das fotos"
               >
                 <Grid className="w-4 h-4" />
@@ -1339,25 +1336,25 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="p-12 rounded-3xl border-2 border-dashed border-rose-500/40 bg-white/5 backdrop-blur-2xl text-center flex flex-col items-center justify-center gap-4 my-8"
+                className="p-8 sm:p-12 rounded-[20px] border border-dashed border-[#DDD2C4] bg-[#FFFDF9] text-center flex flex-col items-center justify-center gap-4 my-8"
               >
-                <div className="w-16 h-16 rounded-full bg-rose-600/20 border border-rose-500/30 flex items-center justify-center text-rose-500 mb-2">
-                  <Camera className="w-8 h-8 animate-bounce" />
+                <div className="w-16 h-16 rounded-full bg-[#EFE7DA] border border-[#DDD2C4] flex items-center justify-center text-[#7A2438] mb-2">
+                  <Camera className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black">
+                <h3 className="font-serif text-2xl sm:text-[28px] font-medium tracking-normal">
                   {searchQuery || selectedTagFilter !== "todos" 
                     ? "Nenhuma foto encontrada para esses filtros"
-                    : "Nenhuma foto adicionada ainda ❤️"}
+                    : "Nenhuma foto adicionada ainda"}
                 </h3>
-                <p className="text-sm text-white/70 max-w-md">
-                  Sua galeria com a Vitória está pronta! Clique no botão abaixo para puxar as fotos do dispositivo dela ou do seu e celebrar os 3 meses juntos!
+                <p className="text-sm text-[#7A6A62] max-w-md">
+                  Sua galeria com a Vitória está pronta! Clique no botão abaixo para puxar as fotos do dispositivo dela ou do seu e celebrar os {couple.monthsLabel} juntos!
                 </p>
                 <button
                   onClick={() => setShowGalleryPermissionModal(true)}
-                  className="cursor-pointer mt-2 flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-xl shadow-rose-900/30"
+                  className="cursor-pointer mt-2 flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] font-medium text-[13px] tracking-normal transition-all shadow-[0_12px_32px_rgba(74,52,40,0.12)]"
                 >
-                  <FolderOpen className="w-4 h-4 text-amber-300" />
-                  Puxar Fotos da Galeria da Vitória
+                  <FolderOpen className="w-4 h-4 text-[#B08A4F]" />
+                  Puxar fotos da galeria da Vitória
                 </button>
               </motion.div>
             ) : (
@@ -1374,15 +1371,15 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.8 }}
                       transition={{ delay: index * 0.04 }}
-                      whileHover={{ y: -6, rotate: (index % 2 === 0 ? 1 : -1) }}
+                      whileHover={{ y: -4 }}
                       onClick={() => {
                         setSelectedPhotoIndex(index);
                         setZoomLevel(1);
                       }}
-                      className="group relative bg-[#15161c]/90 hover:bg-[#1e1f28] border border-white/10 hover:border-rose-500/40 rounded-2xl p-2.5 sm:p-3.5 shadow-xl hover:shadow-2xl hover:shadow-rose-950/40 transition-all cursor-pointer flex flex-col justify-between backdrop-blur-md"
+                      className={`group relative bg-[#FFFDF9] border border-[#DDD2C4] hover:border-[#B08A4F]/70 rounded-[18px] p-2.5 sm:p-3 shadow-[0_8px_24px_rgba(74,52,40,0.08)] hover:shadow-[0_14px_36px_rgba(74,52,40,0.13)] transition-all cursor-pointer flex flex-col justify-between ${index === 0 ? "col-span-2" : ""}`}
                     >
                       {/* Photo Image Frame */}
-                      <div className="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-black/50 mb-3">
+                      <div className={`relative w-full rounded-[14px] overflow-hidden bg-[#EFE7DA] mb-3 ${index === 0 ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[3/4]"}`}>
                         <img
                           src={photo.src}
                           alt={photo.caption}
@@ -1391,61 +1388,60 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                         />
 
                         {/* Tag Badge */}
-                        <div className="absolute top-2 left-2 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-bold text-amber-300 uppercase tracking-wider border border-amber-500/30">
+                        <div className="absolute top-2 left-2 bg-[#FFFDF9] px-2.5 py-1 rounded-full text-[10px] font-medium text-[#7A2438] uppercase tracking-[0.12em] border border-[#DDD2C4] max-w-[calc(100%-16px)] truncate">
                           {photo.tag}
                         </div>
 
-                        {/* Top Right Action Tools */}
-                        <div className="absolute top-2 right-2 flex items-center gap-1 z-10 opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity">
-                          <button
-                            onClick={(e) => handleToggleLike(photo.id, e)}
-                            className={`p-1.5 rounded-full transition-all cursor-pointer ${
-                              photo.liked
-                                ? "bg-rose-600 text-white shadow-md shadow-rose-900/50"
-                                : "bg-black/70 hover:bg-white/20 text-white"
-                            }`}
-                            title="Curtir foto"
-                          >
-                            <Heart className={`w-3.5 h-3.5 ${photo.liked ? "fill-current" : ""}`} />
-                          </button>
-
-                          <button
-                            onClick={(e) => handleEditPhoto(photo, e)}
-                            className="p-1.5 rounded-full bg-black/70 hover:bg-white/20 text-white transition-colors cursor-pointer"
-                            title="Editar legenda"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                          </button>
-
-                          <button
-                            onClick={(e) => handleDelete(photo.id, e)}
-                            className="p-1.5 rounded-full bg-rose-600/80 hover:bg-rose-600 text-white transition-colors cursor-pointer"
-                            title="Remover foto"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-
                         {/* Hover Lightbox Indicator */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3 pointer-events-none">
-                          <span className="text-[10px] font-bold text-white uppercase tracking-wider flex items-center gap-1">
-                            <Eye className="w-3.5 h-3.5 text-rose-400" /> Ampliar
+                        <div className="absolute inset-0 bg-[#221A17]/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3 pointer-events-none">
+                          <span className="text-[11px] font-medium text-[#F7F2EA] uppercase tracking-[0.14em] flex items-center gap-1">
+                            <Eye className="w-3.5 h-3.5" /> Ampliar
                           </span>
-                          <Maximize2 className="w-4 h-4 text-white drop-shadow-md" />
+                          <Maximize2 className="w-4 h-4 text-[#F7F2EA]" />
                         </div>
                       </div>
 
                       {/* Caption & Date Footer */}
                       <div className="px-1 pb-1">
-                        <p className="text-[11px] sm:text-xs text-white/90 line-clamp-2 leading-relaxed font-sans">
-                          "{photo.caption}"
+                        <p className={`text-[#221A17] line-clamp-2 leading-relaxed ${index === 0 ? "font-serif text-base sm:text-lg" : "text-[13px]"}`}>
+                          {photo.caption}
                         </p>
-                        <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5 text-[9px] sm:text-[10px] text-white/50 font-bold uppercase tracking-wider">
-                          <span className="flex items-center gap-1 text-rose-400">
-                            <Heart className="w-3 h-3 fill-rose-500 text-rose-500" /> {photo.likes || 1}
+                        <div className="flex items-center justify-between gap-2 mt-2 text-[11px] text-[#7A6A62] font-medium tracking-[0.04em]">
+                          <span className="flex items-center gap-1 text-[#7A2438]">
+                            <Heart className="w-3 h-3 fill-[#7A2438] text-[#7A2438]" /> {photo.likes || 1}
                           </span>
-                          <span>{photo.date || "3 Meses"}</span>
+                          <span>{photo.date || couple.monthsLabel}</span>
                         </div>
+                      </div>
+                      {/* Photo Actions */}
+                      <div className="flex items-center gap-1.5 mt-2.5 pt-2.5 border-t border-[#DDD2C4]">
+                        <button
+                          onClick={(e) => handleToggleLike(photo.id, e)}
+                          className={`min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full transition-all cursor-pointer ${
+                            photo.liked
+                              ? "bg-[#7A2438] text-[#F7F2EA] shadow-[0_4px_14px_rgba(74,52,40,0.10)]"
+                              : "bg-[#F7F2EA] border border-[#DDD2C4] hover:border-[#B08A4F]/70 text-[#7A6A62]"
+                          }`}
+                          title="Curtir foto"
+                        >
+                          <Heart className={`w-3.5 h-3.5 ${photo.liked ? "fill-current" : ""}`} />
+                        </button>
+
+                        <button
+                          onClick={(e) => handleEditPhoto(photo, e)}
+                          className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full bg-[#F7F2EA] border border-[#DDD2C4] hover:border-[#B08A4F]/70 text-[#7A6A62] hover:text-[#221A17] transition-colors cursor-pointer"
+                          title="Editar legenda"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" />
+                        </button>
+
+                        <button
+                          onClick={(e) => handleDelete(photo.id, e)}
+                          className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full bg-[#F7F2EA] border border-[#DDD2C4] hover:bg-[#7A2438] hover:text-[#F7F2EA] text-[#7A2438] transition-colors cursor-pointer"
+                          title="Remover foto"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
                       </div>
                     </motion.div>
                   ))}
@@ -1459,49 +1455,49 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
       {/* Footer Navigation Button to Declaration Letter */}
       <div className="relative z-10 max-w-7xl mx-auto mt-10 flex justify-center pb-12">
         <motion.button
-          whileHover={{ scale: 1.04 }}
+          whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={onNext}
-          className="flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-white via-rose-50 to-white text-black hover:bg-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-2xl shadow-white/10 cursor-pointer"
+          className="flex min-h-[52px] items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#221A17] text-[#F7F2EA] hover:bg-[#7A2438] font-medium text-sm transition-colors shadow-[0_12px_32px_rgba(74,52,40,0.16)] cursor-pointer"
         >
-          Ir para Declaração & Carta de 3 Meses <Sparkles className="w-5 h-5 text-rose-600 shrink-0 animate-pulse" />
+          Ir para a declaração & carta de {couple.monthsLabel}
         </motion.button>
       </div>
 
-      {/* MODAL: Puxar Fotos da Galeria da Vitória com Permissão e Multi-Seleção */}
+      {/* MODAL: Puxar fotos da galeria da Vitória com Permissão e Multi-Seleção */}
       {showGalleryPermissionModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#221A17]/70">
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-gradient-to-b from-[#1c1d26] to-[#12131a] border border-rose-500/30 p-6 sm:p-8 rounded-3xl max-w-lg w-full text-white shadow-2xl relative"
+            className="bg-[#FFFDF9] border border-[#DDD2C4] p-6 sm:p-8 rounded-[20px] max-w-lg w-full max-h-[92dvh] overflow-y-auto text-[#221A17] shadow-[0_18px_44px_rgba(74,52,40,0.14)] relative"
           >
             <button
               onClick={() => setShowGalleryPermissionModal(false)}
-              className="absolute top-4 right-4 text-white/50 hover:text-white p-2 rounded-full hover:bg-white/10"
+              className="absolute top-4 right-4 text-[#7A6A62] hover:text-[#221A17] min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full hover:bg-[#EFE7DA]"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-2 text-rose-400 font-bold text-xs uppercase tracking-widest mb-2">
-              <FolderOpen className="w-4 h-4 text-amber-400" /> Acesso à Galeria da Vitória
+            <div className="flex items-center gap-2 text-[#7A2438] font-medium text-[11px] uppercase tracking-[0.18em] mb-2 pr-12 leading-relaxed">
+              <FolderOpen className="w-4 h-4 text-[#7A2438]" /> Acesso à Galeria da Vitória
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-black font-heading text-white mb-3">
-              Importar Fotos do Dispositivo 📸
+            <h3 className="font-serif text-2xl sm:text-[28px] font-medium tracking-normal mb-3">
+              Importar fotos do dispositivo
             </h3>
 
-            <p className="text-xs sm:text-sm text-white/70 mb-6 leading-relaxed">
-              Deseja permitir que o app acesse suas fotos para adicionar à galeria de vocês? Você pode selecionar <span className="text-white font-bold underline decoration-rose-500">todas as fotos de uma vez só</span>! O sistema comprime e sincroniza tudo na nuvem do casal.
+            <p className="text-[13px] sm:text-sm text-[#7A6A62] mb-6 leading-relaxed">
+              Deseja permitir que o app acesse suas fotos para adicionar à galeria de vocês? Você pode selecionar <span className="text-[#221A17] font-medium underline decoration-[#B08A4F]">todas as fotos de uma vez só</span>! O sistema comprime e sincroniza tudo na nuvem do casal.
             </p>
 
             <div className="space-y-3 mb-6">
               <button
                 onClick={handlePuxarFotosGaleria}
-                className="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-xl shadow-rose-950/50 cursor-pointer"
+                className="w-full flex items-center justify-center gap-3 py-3.5 min-h-[52px] px-4 rounded-[18px] bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] font-medium text-[13px] tracking-normal transition-all shadow-[0_12px_32px_rgba(74,52,40,0.12)] cursor-pointer"
               >
-                <FolderOpen className="w-4 h-4 text-amber-200" />
-                Permitir e Selecionar Todas as Fotos
+                <FolderOpen className="w-4 h-4 text-[#F7F2EA]" />
+                Permitir e selecionar todas as fotos
               </button>
 
               <button
@@ -1509,15 +1505,15 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                   setShowGalleryPermissionModal(false);
                   cameraInputRef.current?.click();
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-3 min-h-[44px] px-4 rounded-[18px] bg-[#FFFDF9] hover:bg-[#EFE7DA] border border-[#DDD2C4] text-[#221A17] font-medium text-[13px] tracking-normal transition-all cursor-pointer"
               >
-                <Camera className="w-4 h-4 text-rose-400" />
-                Tirar Foto Agora com a Câmera
+                <Camera className="w-4 h-4 text-[#7A2438]" />
+                Tirar foto agora com a câmera
               </button>
             </div>
 
-            <p className="text-[11px] text-white/50 text-center italic">
-              💡 Dica: No celular ou computador, você pode marcar várias fotos segurando o dedo ou apertando Ctrl/Shift + A para selecionar todas!
+            <p className="text-[11px] text-[#7A6A62] text-center italic">
+              Dica: No celular ou computador, você pode marcar várias fotos segurando o dedo ou apertando Ctrl/Shift + A para selecionar todas!
             </p>
           </motion.div>
         </div>
@@ -1525,28 +1521,28 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
       {/* IMPORTING PROGRESS MODAL */}
       {isImporting && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#221A17]/70">
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-[#181922] border border-rose-500/40 p-8 rounded-3xl max-w-sm w-full text-center text-white shadow-2xl"
+            className="bg-[#FFFDF9] border border-[#DDD2C4] p-8 rounded-[20px] max-w-sm w-full text-center text-[#221A17] shadow-[0_18px_44px_rgba(74,52,40,0.14)]"
           >
-            <div className="w-16 h-16 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-500 mx-auto mb-4 animate-spin">
-              <RotateCw className="w-8 h-8" />
+            <div className="w-16 h-16 rounded-full bg-[#EFE7DA] border border-[#DDD2C4] flex items-center justify-center text-[#7A2438] mx-auto mb-4">
+              <RotateCw className="w-7 h-7 animate-spin" />
             </div>
-            <h3 className="text-lg font-black font-heading mb-1">
-              Importando Fotos da Vitória...
+            <h3 className="font-serif text-xl font-medium tracking-normal mb-1">
+              Importando fotos da Vitória...
             </h3>
-            <p className="text-xs text-rose-300 font-bold mb-4">
+            <p className="text-[13px] text-[#7A2438] font-medium mb-4">
               {importProgress.stage}
             </p>
-            <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden mb-2">
+            <div className="w-full h-2 bg-[#EFE7DA] rounded-full overflow-hidden mb-2">
               <div 
-                className="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300"
+                className="h-full bg-[#7A2438] transition-all duration-300"
                 style={{ width: `${importProgress.total > 0 ? (importProgress.current / importProgress.total) * 100 : 0}%` }}
               />
             </div>
-            <p className="text-[10px] text-white/50">
+            <p className="text-[11px] text-[#7A6A62]">
               {importProgress.current} de {importProgress.total} fotos processadas
             </p>
           </motion.div>
@@ -1563,10 +1559,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
             onClick={() => {
               if (!isSlideshowActive) setSelectedPhotoIndex(null);
             }}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#221A17]/95 flex items-center justify-center p-4 sm:p-8"
           >
             {/* Top Toolbar in Lightbox */}
-            <div className="absolute top-4 left-4 sm:left-8 right-4 sm:right-8 z-30 flex items-center justify-between pointer-events-auto">
+            <div className="absolute top-3 left-3 sm:left-8 right-3 sm:right-8 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
               <div className="flex items-center gap-2">
                 {isSlideshowActive ? (
                   <button
@@ -1574,10 +1570,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                       e.stopPropagation();
                       setSlideshowPaused(!slideshowPaused);
                     }}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-600 text-white font-bold text-xs uppercase tracking-wider shadow-lg cursor-pointer"
+                    className="flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-full bg-[#7A2438] text-[#F7F2EA] font-medium text-[13px] tracking-normal shadow-[0_8px_24px_rgba(74,52,40,0.10)] cursor-pointer"
                   >
                     {slideshowPaused ? <Play className="w-3.5 h-3.5 fill-current" /> : <Pause className="w-3.5 h-3.5 fill-current" />}
-                    {slideshowPaused ? "Continuar" : "Pausar Slideshow"}
+                    {slideshowPaused ? "Continuar" : "Pausar slideshow"}
                   </button>
                 ) : (
                   <button
@@ -1586,10 +1582,10 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                       setIsSlideshowActive(true);
                       setSlideshowPaused(false);
                     }}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider border border-white/15 cursor-pointer backdrop-blur-md"
+                    className="flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#221A17] font-medium text-[13px] tracking-normal border border-[#DDD2C4] cursor-pointer"
                   >
-                    <Play className="w-3.5 h-3.5 text-amber-400 fill-current" />
-                    Iniciar Slideshow
+                    <Play className="w-3.5 h-3.5 text-[#7A2438] fill-current" />
+                    Iniciar slideshow
                   </button>
                 )}
               </div>
@@ -1600,7 +1596,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                     e.stopPropagation();
                     setZoomLevel((z) => Math.min(2.5, z + 0.25));
                   }}
-                  className="p-2 rounded-full bg-black/70 hover:bg-white/20 text-white border border-white/15 cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#221A17] border border-[#DDD2C4] cursor-pointer"
                   title="Zoom In"
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -1611,7 +1607,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                     e.stopPropagation();
                     setZoomLevel((z) => Math.max(1, z - 0.25));
                   }}
-                  className="p-2 rounded-full bg-black/70 hover:bg-white/20 text-white border border-white/15 cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#221A17] border border-[#DDD2C4] cursor-pointer"
                   title="Zoom Out"
                 >
                   <ZoomOut className="w-4 h-4" />
@@ -1622,7 +1618,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                     e.stopPropagation();
                     handleDownloadPhoto(selectedPhoto);
                   }}
-                  className="p-2 rounded-full bg-black/70 hover:bg-white/20 text-white border border-white/15 cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#221A17] border border-[#DDD2C4] cursor-pointer"
                   title="Baixar Foto"
                 >
                   <Download className="w-4 h-4" />
@@ -1633,7 +1629,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                     setSelectedPhotoIndex(null);
                     setIsSlideshowActive(false);
                   }}
-                  className="p-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white border border-white/20 cursor-pointer shadow-lg"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] border border-[#DDD2C4] cursor-pointer shadow-[0_8px_24px_rgba(74,52,40,0.10)]"
                   title="Fechar"
                 >
                   <X className="w-5 h-5" />
@@ -1647,7 +1643,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                 e.stopPropagation();
                 handlePrevPhoto();
               }}
-              className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all cursor-pointer"
+              className="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#221A17] border border-[#DDD2C4] transition-all cursor-pointer"
               title="Foto anterior"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -1659,7 +1655,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                 e.stopPropagation();
                 handleNextPhoto();
               }}
-              className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all cursor-pointer"
+              className="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#221A17] border border-[#DDD2C4] transition-all cursor-pointer"
               title="Próxima foto"
             >
               <ChevronRight className="w-6 h-6" />
@@ -1671,9 +1667,9 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full bg-[#14151c] border border-white/15 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row mt-12 sm:mt-0"
+              className="relative max-w-4xl w-full max-h-[92dvh] overflow-y-auto bg-[#FFFDF9] text-[#221A17] border border-[#DDD2C4] rounded-[20px] overflow-x-hidden shadow-[0_18px_44px_rgba(74,52,40,0.18)] flex flex-col md:flex-row mt-14 sm:mt-0"
             >
-              <div className="w-full md:w-3/5 bg-black flex items-center justify-center relative min-h-[300px] max-h-[65vh] md:max-h-[80vh] overflow-hidden">
+              <div className="w-full md:w-3/5 bg-[#221A17] flex items-center justify-center relative min-h-[300px] max-h-[65vh] md:max-h-[80vh] overflow-hidden">
                 <img
                   src={selectedPhoto.src}
                   alt={selectedPhoto.caption}
@@ -1686,38 +1682,38 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
               <div className="w-full md:w-2/5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-400 text-[10px] uppercase font-bold tracking-widest">
+                    <span className="px-3 py-1 rounded-full bg-[#EFE7DA] border border-[#DDD2C4] text-[#7A2438] text-[10px] uppercase font-medium tracking-[0.14em] max-w-[75%] truncate">
                       {selectedPhoto.tag}
                     </span>
-                    <span className="text-xs text-white/50 font-bold">
+                    <span className="text-[13px] text-[#7A6A62] font-medium">
                       {(selectedPhotoIndex ?? 0) + 1} / {filteredPhotos.length}
                     </span>
                   </div>
 
-                  <p className="text-sm sm:text-base text-white/90 leading-relaxed font-sans italic border-l-2 border-rose-500 pl-4 py-1">
-                    "{selectedPhoto.caption}"
+                  <p className="font-serif text-base sm:text-lg leading-relaxed text-[#221A17] border-l border-[#B08A4F] pl-4 py-1">
+                    {selectedPhoto.caption}
                   </p>
                 </div>
 
-                <div className="space-y-4 pt-4 border-t border-white/10">
-                  <div className="flex items-center justify-between text-xs text-white/60">
-                    <span className="flex items-center gap-1.5 text-rose-400 font-bold">
-                      <Heart className="w-4 h-4 fill-rose-500 text-rose-500" /> Henrique & Vitória
+                <div className="space-y-4 pt-4 border-t border-[#DDD2C4]">
+                  <div className="flex items-center justify-between text-[13px] text-[#7A6A62]">
+                    <span className="flex items-center gap-1.5 text-[#7A2438] font-medium">
+                      <Heart className="w-4 h-4 fill-[#7A2438] text-[#7A2438]" /> Henrique & Vitória
                     </span>
-                    <span>{selectedPhoto.date || "3 Meses"}</span>
+                    <span>{selectedPhoto.date || couple.monthsLabel}</span>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <button
                       onClick={(e) => handleToggleLike(selectedPhoto.id, e)}
-                      className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      className={`flex-1 flex items-center justify-center gap-2 py-3 min-h-[48px] rounded-[14px] text-[13px] font-medium transition-all cursor-pointer ${
                         selectedPhoto.liked
-                          ? "bg-rose-600 text-white shadow-lg shadow-rose-950/40"
-                          : "bg-white/10 hover:bg-white/20 text-white border border-white/10"
+                          ? "bg-[#7A2438] text-[#F7F2EA] shadow-[0_8px_24px_rgba(74,52,40,0.10)]"
+                          : "bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#221A17] border border-[#DDD2C4]"
                       }`}
                     >
                       <Heart className={`w-4 h-4 ${selectedPhoto.liked ? "fill-current" : ""}`} />
-                      {selectedPhoto.liked ? "Curtido com Amor" : "Curtir Foto"}
+                      {selectedPhoto.liked ? "Curtido com amor" : "Curtir foto"}
                     </button>
 
                     <button
@@ -1725,7 +1721,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                         setSelectedPhotoIndex(null);
                         handleEditPhoto(selectedPhoto, e);
                       }}
-                      className="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/10 transition-colors cursor-pointer"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-[14px] bg-[#FFFDF9] hover:bg-[#EFE7DA] text-[#221A17] border border-[#DDD2C4] transition-colors cursor-pointer"
                       title="Editar legenda"
                     >
                       <Edit2 className="w-4 h-4" />
@@ -1740,27 +1736,27 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
       {/* Edit Photo Caption Modal */}
       {editingPhoto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#221A17]/60">
           <motion.form
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             onSubmit={handleEditPhotoSave}
-            className="bg-gray-900 border border-white/10 p-6 rounded-3xl max-w-sm w-full text-white shadow-2xl relative space-y-4"
+            className="bg-[#FFFDF9] border border-[#DDD2C4] p-6 rounded-[20px] max-w-sm w-full text-[#221A17] shadow-[0_18px_44px_rgba(74,52,40,0.14)] relative space-y-4"
           >
             <button
               type="button"
               onClick={() => setEditingPhoto(null)}
-              className="absolute top-4 right-4 text-white/50 hover:text-white"
+              className="absolute top-2.5 right-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full hover:bg-[#EFE7DA] text-[#7A6A62] hover:text-[#221A17] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-2 text-rose-400 font-bold text-sm uppercase tracking-wider">
-              <Edit2 className="w-4 h-4" /> Editar Foto
+            <div className="flex items-center gap-2 font-serif text-xl font-medium tracking-normal text-[#221A17] pr-12">
+              <Edit2 className="w-4 h-4" /> Editar foto
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-bold text-gray-400 mb-1">
+              <label className="block text-[11px] uppercase tracking-[0.14em] font-medium text-[#7A6A62] mb-1.5">
                 Legenda Romântica
               </label>
               <textarea
@@ -1768,19 +1764,19 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                 rows={3}
                 value={editPhotoCaption}
                 onChange={(e) => setEditPhotoCaption(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-rose-500"
+                className="w-full bg-[#F7F2EA] border border-[#DDD2C4] rounded-[14px] p-3.5 text-sm leading-relaxed text-[#221A17] focus:outline-none focus:border-[#7A2438]"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-bold text-gray-400 mb-1">
+              <label className="block text-[11px] uppercase tracking-[0.14em] font-medium text-[#7A6A62] mb-1.5">
                 Categoria / Tag
               </label>
               <input
                 type="text"
                 value={editPhotoTag}
                 onChange={(e) => setEditPhotoTag(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500"
+                className="w-full bg-[#F7F2EA] border border-[#DDD2C4] rounded-[14px] px-3.5 py-3 min-h-[48px] text-sm text-[#221A17] focus:outline-none focus:border-[#7A2438]"
               />
             </div>
 
@@ -1788,15 +1784,15 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
               <button
                 type="button"
                 onClick={() => setEditingPhoto(null)}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-gray-400 hover:text-white cursor-pointer"
+                className="px-4 py-2.5 min-h-[44px] rounded-[14px] text-[13px] font-medium text-[#7A6A62] hover:text-[#221A17] cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white flex items-center gap-1.5 shadow-lg shadow-rose-600/30 cursor-pointer"
+                className="px-5 py-3 min-h-[44px] rounded-[14px] text-[13px] font-medium bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] flex items-center gap-1.5 shadow-[0_8px_24px_rgba(74,52,40,0.10)] cursor-pointer"
               >
-                <Check className="w-4 h-4" /> Salvar Alterações
+                <Check className="w-4 h-4" /> Salvar alterações
               </button>
             </div>
           </motion.form>
@@ -1805,27 +1801,27 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
 
       {/* Edit Song Modal */}
       {editingSong && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#221A17]/60">
           <motion.form
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             onSubmit={handleEditSongSave}
-            className="bg-gray-900 border border-white/10 p-6 rounded-3xl max-w-sm w-full text-white shadow-2xl relative space-y-4"
+            className="bg-[#FFFDF9] border border-[#DDD2C4] p-6 rounded-[20px] max-w-sm w-full text-[#221A17] shadow-[0_18px_44px_rgba(74,52,40,0.14)] relative space-y-4"
           >
             <button
               type="button"
               onClick={() => setEditingSong(null)}
-              className="absolute top-4 right-4 text-white/50 hover:text-white"
+              className="absolute top-2.5 right-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full hover:bg-[#EFE7DA] text-[#7A6A62] hover:text-[#221A17] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-2 text-rose-400 font-bold text-sm uppercase tracking-wider">
-              <Edit2 className="w-4 h-4" /> Editar Música
+            <div className="flex items-center gap-2 font-serif text-xl font-medium tracking-normal text-[#221A17] pr-12">
+              <Edit2 className="w-4 h-4" /> Editar música
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-bold text-gray-400 mb-1">
+              <label className="block text-[11px] uppercase tracking-[0.14em] font-medium text-[#7A6A62] mb-1.5">
                 Nome da Música
               </label>
               <input
@@ -1833,24 +1829,24 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                 required
                 value={editSongTitle}
                 onChange={(e) => setEditSongTitle(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500"
+                className="w-full bg-[#F7F2EA] border border-[#DDD2C4] rounded-[14px] px-3.5 py-3 min-h-[48px] text-sm text-[#221A17] focus:outline-none focus:border-[#7A2438]"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-bold text-gray-400 mb-1">
+              <label className="block text-[11px] uppercase tracking-[0.14em] font-medium text-[#7A6A62] mb-1.5">
                 Artista / Cantor
               </label>
               <input
                 type="text"
                 value={editSongArtist}
                 onChange={(e) => setEditSongArtist(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500"
+                className="w-full bg-[#F7F2EA] border border-[#DDD2C4] rounded-[14px] px-3.5 py-3 min-h-[48px] text-sm text-[#221A17] focus:outline-none focus:border-[#7A2438]"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase font-bold text-gray-400 mb-1">
+              <label className="block text-[11px] uppercase tracking-[0.14em] font-medium text-[#7A6A62] mb-1.5">
                 Link do YouTube
               </label>
               <input
@@ -1858,7 +1854,7 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
                 required
                 value={editSongUrl}
                 onChange={(e) => setEditSongUrl(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500"
+                className="w-full bg-[#F7F2EA] border border-[#DDD2C4] rounded-[14px] px-3.5 py-3 min-h-[48px] text-sm text-[#221A17] focus:outline-none focus:border-[#7A2438]"
               />
             </div>
 
@@ -1866,15 +1862,15 @@ export default function VitoriaGallery({ onBack, onNext }: VitoriaGalleryProps) 
               <button
                 type="button"
                 onClick={() => setEditingSong(null)}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-gray-400 hover:text-white cursor-pointer"
+                className="px-4 py-2.5 min-h-[44px] rounded-[14px] text-[13px] font-medium text-[#7A6A62] hover:text-[#221A17] cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white flex items-center gap-1.5 shadow-lg shadow-rose-600/30 cursor-pointer"
+                className="px-5 py-3 min-h-[44px] rounded-[14px] text-[13px] font-medium bg-[#7A2438] hover:bg-[#5F1B2C] text-[#F7F2EA] flex items-center gap-1.5 shadow-[0_8px_24px_rgba(74,52,40,0.10)] cursor-pointer"
               >
-                <Check className="w-4 h-4" /> Salvar Alterações
+                <Check className="w-4 h-4" /> Salvar alterações
               </button>
             </div>
           </motion.form>

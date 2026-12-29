@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
 @keyframes fadeInUp {
@@ -294,9 +294,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: "Anton", sans-serif;
+    --font-heading: "Fraunces", Georgia, serif;
+    --font-serif: "Fraunces", Georgia, serif;
     --font-sans: "Inter", sans-serif;
-    --color-primary: #B91C1C;
+    --color-primary: #7A2438;
     --color-primary-foreground: #FFFFFF;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -339,13 +340,13 @@
 }
 
 :root {
-    --background: #B91C1C;
-    --foreground: #FFFFFF;
+    --background: #F7F2EA;
+    --foreground: #221A17;
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: #B91C1C;
+    --primary: #7A2438;
     --primary-foreground: #FFFFFF;
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
@@ -412,7 +413,7 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground overflow-x-hidden p-0 m-0 min-h-screen selection:bg-white selection:text-red-700;
+    @apply bg-background text-foreground overflow-x-hidden p-0 m-0 min-h-screen selection:bg-[#EAD9D2] selection:text-[#7A2438];
     }
   html {
     @apply font-sans h-full w-full;
@@ -483,3 +484,208 @@
   .romantic-video-stage__sound,.romantic-video-stage__continue{min-height:42px!important;padding:11px 13px!important;font-size:9px!important}
 }
 @media(max-height:700px) and (orientation:landscape){.romantic-video-stage{padding-top:58px!important}.romantic-video-stage__content{max-width:760px!important}.romantic-video-stage h1{font-size:34px!important}.romantic-video-stage__lead{margin-bottom:8px!important}.romantic-video-stage__controls{margin-top:7px!important}}
+
+/* ============================================================
+   REDESIGN EDITORIAL — Vitória & Rick
+   Creme quente + tinta + bordô. Sem gradiente, sem glow.
+   ============================================================ */
+:root{
+  --paper:#F7F2EA; --paper-2:#EFE7DA; --surface:#FFFDF9;
+  --ink:#221A17; --ink-2:#4A3B34; --muted:#7A6A62;
+  --line:#DDD2C4; --accent:#7A2438; --accent-soft:#EAD9D2; --gold:#B08A4F;
+}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.font-serif{font-family:"Fraunces",Georgia,serif}
+button{cursor:pointer}
+button:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Entrada ---------- */
+.invitation-v2{background:var(--paper);color:var(--ink);padding:26px clamp(20px,5vw,72px) 30px}
+.invitation-v2__grain{display:none}
+.invitation-brand>span{color:var(--accent);font-family:"Fraunces",Georgia,serif}
+.invitation-brand b{letter-spacing:.22em;font-weight:600}
+.invitation-brand i{color:var(--accent);font-family:"Fraunces",Georgia,serif}
+.invitation-brand small{color:var(--muted);letter-spacing:.22em}
+.invitation-live{color:var(--muted);letter-spacing:.18em}
+.invitation-live span{background:var(--accent);box-shadow:none}
+.invitation-main{padding-top:clamp(40px,7vh,84px)}
+.invitation-kicker{color:var(--accent);letter-spacing:.22em;font-weight:600;font-size:11px}
+.invitation-hero h1{font-family:"Fraunces",Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:.98}
+.invitation-hero h1 em{color:var(--accent);font-style:italic;font-weight:500}
+.invitation-lead{color:var(--ink-2);font-size:16px;line-height:1.75}
+.invitation-meta>div{border-left:1px solid var(--line)}
+.invitation-meta strong{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink);font-size:34px}
+.invitation-meta span{color:var(--muted);letter-spacing:.18em}
+.invitation-photo{margin:0}
+.invitation-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:20px;display:block;box-shadow:0 24px 60px rgba(74,44,32,.18)}
+.invitation-photo figcaption{margin-top:12px;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between}
+.invitation-count-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 48px rgba(74,44,32,.10);transform:none!important}
+.invitation-count-card:after{display:none}
+.invitation-star{display:none}
+.invitation-count-label{color:var(--accent);letter-spacing:.22em;font-weight:600}
+.invitation-count-label>span{background:var(--accent)}
+.invitation-count-card h2{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.invitation-count-card h2 strong{color:var(--accent);font-weight:560}
+.invitation-count-card h2 small{color:var(--muted)}
+.invitation-timer-unit{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.invitation-timer-unit b{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.invitation-timer-unit span{color:var(--muted);letter-spacing:.18em}
+.invitation-timer-separator{color:var(--muted)}
+.invitation-count-actions button{color:var(--accent);letter-spacing:.14em;font-weight:600;min-height:44px}
+.invitation-count-actions .invitation-outline{border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:10px 16px;background:transparent}
+.invitation-bottom{margin-top:clamp(52px,8vh,96px)}
+.invitation-note{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;transform:none;box-shadow:0 18px 48px rgba(74,44,32,.08)}
+.invitation-tape{display:none}
+.invitation-eyebrow{color:var(--accent);letter-spacing:.22em;font-weight:600}
+.invitation-note p{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:24px;line-height:1.35}
+.invitation-note small{color:var(--muted)}
+.invitation-access{background:var(--ink);color:var(--paper);border-radius:20px;box-shadow:0 24px 60px rgba(34,26,23,.25)}
+.invitation-access .invitation-eyebrow{color:var(--accent-soft)}
+.invitation-access-top span{color:var(--accent-soft);font-family:"Fraunces",Georgia,serif}
+.invitation-access h2{font-family:"Fraunces",Georgia,serif;font-weight:500}
+.invitation-access>p{color:#C9B8AC}
+.invitation-password-row{border-bottom:1px solid rgba(247,242,234,.28)}
+.invitation-password-row svg{color:var(--accent-soft)}
+.invitation-password-row input{color:var(--paper);font-size:15px;min-height:44px}
+.invitation-password-row input::placeholder{color:#9A887B}
+.invitation-password-row button{background:var(--paper);color:var(--ink);width:44px;height:44px}
+.invitation-hint{color:#9A887B}
+.invitation-error{color:#E8A7B8}
+.invitation-admin-link{color:#B7A294;letter-spacing:.14em;min-height:44px}
+.invitation-admin-link:hover{color:var(--paper)}
+.invitation-footer{color:var(--muted);border-top:1px solid var(--line);padding-top:22px;letter-spacing:.16em}
+.invitation-footer span:first-child{color:var(--ink)}
+.invitation-modal-backdrop{background:rgba(34,26,23,.55)}
+.invitation-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px}
+.invitation-modal-close{color:var(--muted)}
+.invitation-modal h3{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.invitation-modal p{color:var(--muted)}
+.invitation-modal label{color:var(--muted);letter-spacing:.14em}
+.invitation-modal input{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);min-height:44px}
+.invitation-modal-actions>button{color:var(--muted);letter-spacing:.12em;min-height:44px}
+.invitation-modal-actions .invitation-primary{background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 18px}
+
+/* ---------- Galeria / casca interna ---------- */
+.vr-gallery-shell{background:var(--paper);color:var(--ink)}
+.vr-gallery-shell:before{display:none}
+.vr-gallery-shell h1,.vr-gallery-shell h2,.vr-gallery-shell h3{font-family:"Fraunces",Georgia,serif;font-weight:500;letter-spacing:-.015em}
+
+/* ---------- Espaço do casal ---------- */
+.couple-hub{color:var(--ink)}
+.couple-hub__glow{display:none}
+.couple-hub__header{border-bottom:1px solid var(--line)}
+.couple-eyebrow{color:var(--accent);letter-spacing:.22em;font-weight:600}
+.couple-hub__header h2{font-family:"Fraunces",Georgia,serif;font-weight:500}
+.couple-hub__header h2 span{color:var(--accent)}
+.couple-hub__header p{color:var(--muted)}
+.couple-profile{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px}
+.couple-profile svg{color:var(--accent)}
+.couple-profile select{color:var(--ink)}
+.couple-profile option{background:var(--surface);color:var(--ink)}
+.couple-hub__nav button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;letter-spacing:.12em;min-height:44px}
+.couple-hub__nav button:hover,.couple-hub__nav button.active{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.couple-hub__nav button b{background:var(--accent);color:var(--paper)}
+.flame-card,.couple-actions-card,.activities-card,.letters-section,.missions-section{border:1px solid var(--line);border-radius:20px;background:var(--surface);backdrop-filter:none}
+.flame-card{background:var(--surface)}
+.flame-orbit{border:1px solid var(--line);background:var(--paper-2);box-shadow:none;animation:none}
+.flame-orbit span{filter:none;color:var(--accent)}
+.flame-card h3{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.flame-card p{color:var(--muted)}
+.flame-progress{background:var(--paper-2)}
+.flame-progress i{box-shadow:none;background:var(--accent)!important}
+.flame-card small{color:var(--muted)}
+.couple-card-heading>svg{color:var(--accent)}
+.couple-card-heading span{color:var(--accent);letter-spacing:.22em;font-weight:600}
+.couple-card-heading h3{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.couple-actions-card>p{color:var(--muted)}
+.couple-actions-card button,.mission-card button,.challenge-card button{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);letter-spacing:.1em;min-height:44px}
+.couple-actions-card button:hover,.mission-card button:hover,.challenge-card button:hover{background:var(--paper-2);transform:none}
+.couple-actions-card button.enabled{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.activities-card .couple-card-heading select{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px}
+.activities-card .couple-card-heading option{background:var(--surface)}
+.activity-row{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.activity-icon{color:var(--accent);background:var(--accent-soft);border-radius:999px}
+.activity-icon--letter{color:var(--accent);background:var(--accent-soft)}
+.activity-icon--progress{color:var(--gold);background:var(--paper-2)}
+.activity-row p{color:var(--ink)}
+.activity-row small{color:var(--muted)}
+.empty-state{color:var(--muted)}
+.section-intro h3{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.section-intro p{color:var(--muted)}
+.couple-primary{background:var(--ink);color:var(--paper);border-radius:999px;box-shadow:none;letter-spacing:.12em;min-height:44px}
+.couple-primary:hover{filter:none;background:var(--accent);transform:none}
+.letter-card{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink)}
+.letter-card--received{border-color:var(--accent);background:var(--surface)}
+.letter-card__stamp{color:var(--accent);letter-spacing:.18em}
+.letter-card>svg{color:var(--accent)}
+.letter-card h4{font-family:"Fraunces",Georgia,serif;font-weight:500}
+.letter-card p{color:var(--ink-2)}
+.letter-card small{color:var(--muted)}
+.empty-letter{color:var(--muted)}
+.empty-letter svg{color:var(--accent)}
+.empty-letter h4{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.game-score{color:var(--accent);letter-spacing:.12em}
+.challenge-card{border:1px solid var(--line);border-radius:16px;background:var(--paper-2)}
+.challenge-card span{color:var(--accent);letter-spacing:.2em}
+.challenge-card h4{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.challenge-card button{color:var(--ink);border-color:var(--line);background:var(--surface)}
+.mission-card{border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.mission-card__top span{color:var(--accent);letter-spacing:.16em}
+.mission-card__top b{color:var(--gold)}
+.mission-card h4{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.mission-card p{color:var(--muted)}
+.mission-card button{color:var(--ink);border-color:var(--line);background:var(--surface)}
+.mission-card.done{border-color:var(--accent-soft)}
+.mission-card.done button{color:var(--accent);border-color:var(--accent-soft);background:var(--accent-soft)}
+.mission-card--conexão .mission-card__top span,.mission-card--diversão .mission-card__top span,.mission-card--coragem .mission-card__top span{color:var(--accent)}
+.couple-toast{border:1px solid var(--line);border-radius:16px;background:var(--ink);color:var(--paper);box-shadow:0 18px 48px rgba(34,26,23,.25)}
+.couple-toast svg{color:var(--accent-soft)}
+.couple-toast button{color:#B7A294}
+.couple-modal-backdrop{background:rgba(34,26,23,.55)}
+.couple-modal{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink)}
+.couple-modal-close{color:var(--muted)}
+.couple-modal h3{font-family:"Fraunces",Georgia,serif;font-weight:500;color:var(--ink)}
+.couple-modal>input,.couple-modal>textarea,.couple-modal label input{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.couple-modal label{color:var(--accent);letter-spacing:.16em}
+.couple-modal-hint{color:var(--muted)}
+.opened-letter{color:var(--ink);font-family:"Fraunces",Georgia,serif;font-weight:450}
+.couple-modal--letter small{color:var(--accent)}
+
+/* ---------- Carta / fotos ---------- */
+.letter-photo-strip{border:1px solid var(--line);border-radius:16px;background:rgba(255,253,249,.92);box-shadow:0 18px 48px rgba(74,44,32,.14)}
+.letter-photo-strip img{border-radius:10px;opacity:.85;filter:none}
+.letter-modal-photos img{border-radius:12px;border:1px solid var(--line);filter:none}
+
+/* ---------- Vídeo ---------- */
+.romantic-video-stage{background:var(--ink)!important;color:var(--paper)}
+.romantic-video-stage__aurora{display:none}
+.romantic-video-stage__back{color:var(--paper);background:transparent;border:1px solid rgba(247,242,234,.3);letter-spacing:.14em;min-height:44px}
+.romantic-video-stage__eyebrow{color:var(--accent-soft);letter-spacing:.22em;font-weight:600}
+.romantic-video-stage h1{font-family:"Fraunces",Georgia,serif;font-weight:500;letter-spacing:-.02em}
+.romantic-video-stage__lead{color:#C9B8AC}
+.romantic-video-frame{border:1px solid rgba(247,242,234,.18);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.romantic-video-frame__tag{border:1px solid rgba(247,242,234,.2);background:rgba(34,26,23,.82);color:var(--paper);letter-spacing:.14em}
+.romantic-video-frame__tag svg{color:var(--accent-soft)}
+.romantic-video-stage__sound{border:1px solid rgba(247,242,234,.3);background:transparent;color:var(--paper);border-radius:999px;letter-spacing:.12em;min-height:44px}
+.romantic-video-stage__continue{background:var(--paper);color:var(--ink);border-radius:999px;box-shadow:none;letter-spacing:.12em;min-height:44px}
+.romantic-video-stage__sound:hover,.romantic-video-stage__continue:hover{transform:none;filter:none;background:var(--accent-soft);color:var(--ink)}
+
+@media(max-width:560px){
+  .invitation-photo img{aspect-ratio:4/4.4}
+  .invitation-hero h1{font-size:54px}
+  .invitation-meta strong{font-size:28px}
+}
+
+/* Refinos pós-print */
+button{text-transform:none!important}
+.invitation-password-row button svg{color:var(--ink)}
+.romantic-animation-frame{position:relative;width:100%;overflow:hidden;border:1px solid rgba(247,242,234,.18);border-radius:18px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.45);cursor:pointer}
+.romantic-animation-frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.romantic-animation-frame__tag{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid rgba(247,242,234,.22);border-radius:999px;background:rgba(34,26,23,.82);color:var(--paper);font-size:11px;letter-spacing:.08em}
+.romantic-animation-frame__progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(247,242,234,.18)}
+.romantic-animation-frame__progress span{display:block;height:100%;background:var(--accent-soft);transition:width .6s ease}
+.romantic-animation-frame__paused{position:absolute;inset:0;display:grid;place-items:center;background:rgba(34,26,23,.45);color:var(--paper);font-family:"Fraunces",Georgia,serif;font-size:20px}
+.romantic-animation-stage__meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px;color:#C9B8AC;font-size:13px;letter-spacing:.06em}
+.romantic-video-stage__back,.romantic-video-stage__sound,.romantic-video-stage__continue{letter-spacing:.01em;font-weight:600}

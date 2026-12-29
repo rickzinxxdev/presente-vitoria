@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { getCoupleInfo } from "../lib/couple"
 
 declare global {
   interface Window {
@@ -150,7 +151,7 @@ export default function MusicPlayer({ url, playing }: MusicPlayerProps) {
           navigator.mediaSession.metadata = new MediaMetadata({
             title: 'Dia, Lugar e Hora',
             artist: 'Luan Santana • Henrique (Rick) & Vitória',
-            album: '3 Meses de Nós • Desde o Dia 29',
+            album: `${getCoupleInfo().monthsLabel} de Nós • Desde o Dia 29`,
             artwork: [
               {
                 src: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,

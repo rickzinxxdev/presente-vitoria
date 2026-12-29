@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import ShaderAnimation from './ui/shader-animation';
-import { ArrowRight, SkipForward, Heart, Music, Sparkles, Film, Code2, Calendar } from 'lucide-react';
+import { SkipForward } from 'lucide-react';
+import { getCoupleInfo } from "../lib/couple"
+const couple = getCoupleInfo()
+
 
 interface CinematicSliderProps {
   onComplete: () => void;
@@ -12,35 +14,35 @@ const messages = [
     title: "CONEXÕES ESCRITAS PELAS ESTRELAS",
     subtitle: "Você chegou e reconstruiu o meu mundo inteiro.",
     delay: 9000,
-    icon: Calendar,
-    tag: "3 MESES DE NÓS"
+    photo: "/romantic-photos/photo-01.jpg",
+    tag: `${couple.monthsLabelUpper} DE NÓS`
   },
   {
     title: "SINTONIA EM TUDO",
     subtitle: "Conectados em cada ideia e no amor por TI.",
     delay: 9000,
-    icon: Code2,
+    photo: "/romantic-photos/photo-03.jpg",
     tag: "CONEXÃO TOTAL"
   },
   {
     title: "VITÓRIA, MEU AMOR",
     subtitle: "A mulher mais incrível e linda do mundo.",
     delay: 9000,
-    icon: Heart,
+    photo: "/romantic-photos/photo-06.jpg",
     tag: "MEU TUDO"
   },
   {
     title: "SEU ABRIGO ETERNO",
     subtitle: "Sempre estarei ao seu lado em qualquer tempestade.",
     delay: 9500,
-    icon: Sparkles,
+    photo: "/romantic-photos/photo-08.jpg",
     tag: "AMOR DE VERDADE"
   },
   {
     title: "O MEU PLANO DE VIDA",
     subtitle: "Eu quero casar com você e construir nossa história.",
     delay: 9500,
-    icon: Heart,
+    photo: "/romantic-photos/photo-10.jpg",
     tag: "PARA SEMPRE"
   }
 ];
@@ -73,63 +75,71 @@ export default function CinematicSlider({ onComplete }: CinematicSliderProps) {
     return () => clearInterval(timer);
   }, [currentIndex, onComplete]);
 
+  const current = messages[currentIndex];
+
   return (
-    <div className="fixed inset-0 z-[100] bg-black overflow-hidden">
-      <ShaderAnimation>
-        <div className="relative w-full h-full flex flex-col items-center justify-center text-white px-4 sm:px-6">
-          {/* Progress Bar (Cinematic Style) */}
-          <div className="absolute bottom-12 sm:bottom-16 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-[2px] bg-white/20 z-30">
-            <motion.div 
-              className="h-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)]"
-              style={{ width: `${progress}%` }}
+    <div className="fixed inset-0 z-[100] bg-[#221A17] overflow-hidden">
+      {/* Foto em tela cheia */}
+      <AnimatePresence mode="popLayout">
+        <motion.img
+          key={current.photo}
+          src={current.photo}
+          alt=""
+          initial={{ opacity: 0, scale: 1.06 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ opacity: { duration: 1.1, ease: "easeOut" }, scale: { duration: 9.5, ease: "linear" } }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </AnimatePresence>
+
+      {/* Scrim sóbrio em preto quente, só para leitura da legenda */}
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#1A120E]/85 via-[#1A120E]/25 to-[#1A120E]/35" />
+
+      {/* Progresso fino: um segmento por cena */}
+      <div className="absolute top-5 left-5 right-5 sm:left-8 sm:right-8 z-30 flex gap-1.5" aria-hidden="true">
+        {messages.map((message, index) => (
+          <div key={message.tag} className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#F7F2EA]/30">
+            <div
+              className="h-full rounded-full bg-[#F7F2EA]"
+              style={{ width: index < currentIndex ? "100%" : index === currentIndex ? `${progress}%` : "0%" }}
             />
           </div>
+        ))}
+      </div>
 
-          {/* Messages & Photo Overlay */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 1.05, y: -20 }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-center max-w-xl flex flex-col items-center gap-4 sm:gap-6 z-10 px-2"
-            >
-              {/* Emblem badge */}
-              <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-red-500/40 bg-red-950/40 backdrop-blur-xl shadow-2xl shadow-red-900/30 flex flex-col items-center justify-center gap-1.5 sm:gap-2">
-                {React.createElement(messages[currentIndex].icon, {
-                  className: "w-9 h-9 sm:w-12 sm:h-12 text-red-500 animate-pulse"
-                })}
-                <div className="bg-black/80 backdrop-blur-md px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase text-red-300">
-                  {messages[currentIndex].tag}
-                </div>
-              </div>
-
-              <div>
-                <h2 className="text-2xl sm:text-5xl font-black italic tracking-tighter mb-2 sm:mb-3 font-heading drop-shadow-2xl text-white leading-tight">
-                  {messages[currentIndex].title}
-                </h2>
-                <p className="text-[11px] sm:text-sm font-bold tracking-[0.15em] sm:tracking-[0.3em] uppercase text-red-300">
-                  {messages[currentIndex].subtitle}
-                </p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Skip Button */}
-          <button 
-            onClick={onComplete}
-            className="absolute top-4 right-4 sm:top-auto sm:bottom-8 sm:right-8 z-40 group flex items-center gap-2 text-[10px] font-black tracking-widest uppercase opacity-80 sm:opacity-60 hover:opacity-100 transition-all bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-full"
+      {/* Legenda editorial no rodapé */}
+      <div className="relative z-10 flex h-full flex-col justify-end px-5 pb-16 sm:px-10 sm:pb-20">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentIndex}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-xl"
           >
-            Pular Introdução
-            <SkipForward className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform text-red-400" />
-          </button>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#EFE7DA]/80">
+              {current.tag}
+            </p>
+            <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-[#F7F2EA] lowercase first-letter:uppercase sm:text-6xl">
+              {current.title}
+            </h2>
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#F7F2EA]/85 sm:text-base">
+              {current.subtitle}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
-          {/* Vignette */}
-          <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_50%,transparent_0%,rgba(0,0,0,0.6)_100%)] z-10" />
-        </div>
-      </ShaderAnimation>
+      {/* Pular */}
+      <button
+        onClick={onComplete}
+        className="group absolute bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-[#F7F2EA]/40 px-4 py-2 text-[13px] font-medium text-[#F7F2EA] transition-colors hover:bg-[#F7F2EA]/10 sm:bottom-8 sm:right-10"
+      >
+        Pular introdução
+        <SkipForward className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+      </button>
     </div>
   );
 }
-

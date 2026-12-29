@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "motion/react"
-import BackgroundShaders from "@/components/ui/background-shaders"
 import InvitationUI from "@/components/InvitationUI"
 import BirthdayLetter from "@/components/BirthdayLetter"
 import MusicPlayer from "@/components/MusicPlayer"
@@ -21,8 +20,7 @@ export default function App() {
   };
 
   return (
-    <main className="relative overflow-hidden select-none selection:bg-red-500/30">
-      <BackgroundShaders />
+    <main className="relative overflow-hidden select-none selection:bg-[#EAD9D2] bg-[#F7F2EA] text-[#221A17]">
       
       {/* Trilha Sonora do Casal (Luan Santana - Dia, Lugar e Hora): Pausa ao entrar na galeria e volta ao sair */}
       <MusicPlayer 

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react"
 import { motion } from "motion/react"
-import { Calendar, Film, Heart, ArrowRight, Music, Sparkles, Clock, Lock, Key, X, Check, RefreshCw, BookOpen, Settings2 } from "lucide-react"
+import { Calendar, Film, Heart, ArrowRight, Music, Clock, Lock, Key, X, Check, RefreshCw, BookOpen, Settings2 } from "lucide-react"
 import { doc, setDoc, onSnapshot } from "firebase/firestore"
 import { db } from "../lib/firebase"
 import LetterOpeningCeremony from "./LetterOpeningCeremony"
 import FullLetterModal from "./FullLetterModal"
+import { getDailyNote } from "../lib/couple"
 
 interface InvitationUIProps { onConfirm: () => void }
 
@@ -50,6 +51,12 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
   const [timeInput, setTimeInput] = useState("")
   const [startDateInput, setStartDateInput] = useState("")
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, expired: false })
+  const [installPrompt, setInstallPrompt] = useState<any>(null)
+  useEffect(() => {
+    const handler = (e: any) => { e.preventDefault(); setInstallPrompt(e) }
+    window.addEventListener("beforeinstallprompt", handler)
+    return () => window.removeEventListener("beforeinstallprompt", handler)
+  }, [])
 
   useEffect(() => {
     try { const savedPwd = localStorage.getItem("vitoria_site_password"); if (savedPwd) setConfiguredPassword(savedPwd) } catch {}
@@ -101,7 +108,7 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
     <div className="invitation-v2__grain" />
     <header className="invitation-header">
       <div className="invitation-brand"><span>♡</span><div><b>VITÓRIA <i>&</i> RICK</b><small>nosso app de casal</small></div></div>
-      <div className="invitation-live"><span /> nosso cantinho · versão 02</div>
+      <div className="invitation-live"><span /> nosso cantinho</div>
     </header>
 
     <main className="invitation-main">
@@ -110,31 +117,39 @@ export default function InvitationUI({ onConfirm }: InvitationUIProps) {
           <div className="invitation-kicker"><span>DESDE {annivInfo.dayOfAnniversary} DE JUNHO</span><Heart size={15} fill="currentColor" /><span>{annivInfo.currentMonthsCompleted} {annivInfo.currentMonthsCompleted === 1 ? 'MÊS' : 'MESES'} DE NÓS</span></div>
           <h1>Uma história<br /><em>que continua</em><br />em cada detalhe.</h1>
           <p className="invitation-lead">Algumas conexões chegam devagar. A nossa chegou para ficar — e merece um lugar bonito para guardar tudo que ainda vamos viver.</p>
-          <div className="invitation-meta"><div><strong>{annivInfo.dayOfAnniversary}</strong><span>nosso dia</span></div><div><strong>{annivInfo.currentMonthsCompleted}</strong><span>meses juntos</span></div><div><strong>∞</strong><span>planos pela frente</span></div></div>
+          <div className="invitation-meta"><div><strong>{annivInfo.dayOfAnniversary}</strong><span>nosso dia</span></div><div><strong>{annivInfo.currentMonthsCompleted}</strong><span>meses juntos</span></div><div><strong>{annivInfo.daysTogether}</strong><span>dias juntos</span></div></div>
         </motion.div>
 
-        <motion.div className="invitation-count-card" initial={{ opacity: 0, y: 22, rotate: 3 }} animate={{ opacity: 1, y: 0, rotate: 2 }} transition={{ delay: .2, duration: .7 }}>
-          <span className="invitation-star">✳</span>
-          <div className="invitation-count-label"><span /> {timerMode === 'anniversary' ? 'PRÓXIMO CAPÍTULO' : 'PRÓXIMO ENCONTRO'}</div>
-          <h2>{timeLeft.expired ? (timerMode === 'anniversary' ? <>Hoje é o nosso dia <strong>{annivInfo.dayOfAnniversary}</strong> ♡</> : <>Chegou o nosso momento ♡</>) : timerMode === 'anniversary' ? <>Faltam <strong>{timeLeft.days}</strong> dias<br /><small>para o próximo mesversário.</small></> : <>O encontro começa<br /><strong>{timeLeft.days}</strong> dias mais perto.</>}</h2>
-          {!timeLeft.expired && <div className="invitation-timer">{counter.map(([label, value], index) => <div className="invitation-timer-unit" key={label}><b>{String(value).padStart(2, "0")}</b><span>{label}</span></div>).reduce((acc, item, index) => index === 0 ? [item] : [...acc, <i className="invitation-timer-separator" key={`s-${index}`}>:</i>, item], [])}</div>}
+        <motion.figure className="invitation-photo" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .15, duration: .7, type: "spring", bounce: .18 }}>
+          <img src="/romantic-photos/photo-06.jpg" alt="Vitória e Rick juntos" />
+          <figcaption><span>Vitória & Rick</span><span>desde 29 de junho</span></figcaption>
+        </motion.figure>
+      </section>
+
+      <section style={{ marginTop: "clamp(44px,7vh,72px)" }}>
+        <motion.div className="invitation-count-card" style={{ maxWidth: 720 }} initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2, duration: .7, type: "spring", bounce: .18 }}>
+          
+          <div className="invitation-count-label"><span /> {timerMode === 'anniversary' ? (annivInfo.isAnniversaryToday ? 'HOJE É O NOSSO DIA' : 'PRÓXIMO CAPÍTULO') : 'PRÓXIMO ENCONTRO'}</div>
+          <h2>{timerMode === 'anniversary' && annivInfo.isAnniversaryToday ? <>Hoje: <strong>{annivInfo.currentMonthsCompleted} {annivInfo.currentMonthsCompleted === 1 ? 'mês' : 'meses'}</strong> de nós<br /><small>{annivInfo.daysTogether} dias juntos, e contando.</small></> : timeLeft.expired ? (timerMode === 'anniversary' ? <>Hoje é o nosso dia <strong>{annivInfo.dayOfAnniversary}</strong></> : <>Chegou o nosso momento</>) : timerMode === 'anniversary' ? <>Faltam <strong>{timeLeft.days}</strong> dias<br /><small>para os {annivInfo.nextMilestoneMonths} meses de nós.</small></> : <>O encontro começa<br /><strong>{timeLeft.days}</strong> dias mais perto.</>}</h2>
+          {!(timerMode === 'anniversary' && annivInfo.isAnniversaryToday) && !timeLeft.expired && <div className="invitation-timer">{counter.map(([label, value], index) => <div className="invitation-timer-unit" key={label}><b>{String(value).padStart(2, "0")}</b><span>{label}</span></div>).reduce((acc, item, index) => index === 0 ? [item] : [...acc, <i className="invitation-timer-separator" key={`s-${index}`}>:</i>, item], [])}</div>}
           <div className="invitation-count-actions"><button onClick={() => handleToggleTimerMode(timerMode === 'anniversary' ? 'meeting' : 'anniversary')}><RefreshCw size={13} /> {timerMode === 'anniversary' ? 'ver encontro' : `ver ${annivInfo.nextMilestoneMonths} meses`}</button><button onClick={openTimeModal} className="invitation-outline"><Settings2 size={13} /> ajustar datas</button></div>
         </motion.div>
       </section>
 
       <section className="invitation-bottom">
-        <motion.div className="invitation-note" initial={{ opacity: 0, x: -15 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .4 }}><span className="invitation-tape" /><div className="invitation-eyebrow">UM BILHETE PARA VOCÊ</div><p>“O melhor lugar do mundo ainda é qualquer lugar quando é com você.”</p><small>— do nosso jeito, sempre</small></motion.div>
+        <motion.div className="invitation-note" initial={{ opacity: 0, x: -15 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .4 }}><span className="invitation-tape" /><div className="invitation-eyebrow">BILHETE DO DIA PARA VOCÊ</div><p>“{getDailyNote()}”</p><small>— um novo a cada dia, do nosso jeito</small></motion.div>
         <motion.div className="invitation-access" initial={{ opacity: 0, x: 15 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .5 }}>
           <div className="invitation-access-top"><div className="invitation-eyebrow">ÁREA RESERVADA</div><span>♡</span></div>
           <h2>Tem mais um pedacinho<br />da nossa história aqui.</h2><p>Entra com a nossa frase secreta para abrir o álbum.</p>
           <div className="invitation-password-row"><Lock size={15} /><input type="password" placeholder="nossa senha secreta" value={passwordInput} onChange={e => { setPasswordInput(e.target.value); setErrorMsg("") }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); handleEnter() } }} /><button onClick={handleEnter} aria-label="Entrar no app"><ArrowRight size={18} /></button></div>
-          <p className={errorMsg ? "invitation-error" : "invitation-hint"}>{errorMsg || "dica: é exatamente o que você sente ♡"}</p>
+          <p className={errorMsg ? "invitation-error" : "invitation-hint"}>{errorMsg || "dica: é exatamente o que você sente"}</p>
           <button className="invitation-admin-link" onClick={() => setShowSetPasswordModal(true)}><Key size={12} /> configurar senha do casal</button>
+          {installPrompt && <button className="invitation-admin-link" onClick={async () => { installPrompt.prompt(); await installPrompt.userChoice.catch(() => {}); setInstallPrompt(null) }}>instalar nosso app na tela inicial</button>}
         </motion.div>
       </section>
     </main>
 
-    <footer className="invitation-footer"><span>♡ VITÓRIA & RICK</span><span>feito com cuidado para celebrar a gente</span><span>desde {annivInfo.dayOfAnniversary} · {annivInfo.currentMonthsCompleted} meses</span></footer>
+    <footer className="invitation-footer"><span>VITÓRIA & RICK</span><span>feito com cuidado para celebrar a gente</span><span>desde {annivInfo.dayOfAnniversary} · {annivInfo.currentMonthsCompleted} meses</span></footer>
 
     {showSetPasswordModal && <div className="invitation-modal-backdrop"><motion.div initial={{ scale: .94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="invitation-modal"><button className="invitation-modal-close" onClick={() => setShowSetPasswordModal(false)}><X size={18} /></button><div className="invitation-eyebrow"><Key size={13} /> CONFIGURAÇÃO</div><h3>Senha do casal</h3><p>Defina a frase que a Vitória deverá digitar para entrar. Ela é sincronizada com o app.</p><input type="text" value={newPasswordInput} onChange={e => setNewPasswordInput(e.target.value)} /><div className="invitation-modal-actions"><button onClick={() => setShowSetPasswordModal(false)}>cancelar</button><button className="invitation-primary" onClick={handleSavePassword}><Check size={14} /> salvar senha</button></div></motion.div></div>}
     {showTimeModal && <div className="invitation-modal-backdrop"><motion.div initial={{ scale: .94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="invitation-modal"><button className="invitation-modal-close" onClick={() => setShowTimeModal(false)}><X size={18} /></button><div className="invitation-eyebrow"><Clock size={13} /> CONTAGEM DO CASAL</div><h3>Ajustar as nossas datas</h3><p>O app recalcula os meses e o próximo encontro a partir dessas datas.</p><label>começamos em<input type="date" value={startDateInput} onChange={e => setStartDateInput(e.target.value)} /></label><label>próximo encontro<input type="datetime-local" value={timeInput} onChange={e => setTimeInput(e.target.value)} /></label><div className="invitation-modal-actions"><button onClick={() => setShowTimeModal(false)}>cancelar</button><button className="invitation-primary" onClick={handleSaveTime}><Check size={14} /> atualizar contagem</button></div></motion.div></div>}

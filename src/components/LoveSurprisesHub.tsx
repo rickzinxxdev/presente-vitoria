@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { 
-  Heart, Sparkles, Gift, Flame, MessageCircleHeart, RotateCw, 
+  Heart, Gift, Flame, MessageCircleHeart, RotateCw, 
   Crown, Star, Coffee, Film, Music, Check, Compass, Smile, Eye, 
   Infinity as InfinityIcon, Shield, Send
 } from "lucide-react"
+import { getCoupleInfo, drawLoveMotive } from "../lib/couple"
+const couple = getCoupleInfo()
 
 interface LoveSurprisesHubProps {
   onOpenLetter: () => void;
@@ -28,7 +30,7 @@ const loveReasons = [
   {
     id: 3,
     title: "Nossa Sintonia em TI & Vida",
-    icon: Sparkles,
+    icon: Heart,
     badge: "Almas Gêmeas",
     text: "A forma como pensamos igual, conversamos por horas sem cansar e compartilhamos a mesma paixão por tecnologia prova que fomos feitos um pro outro."
   },
@@ -56,12 +58,12 @@ const loveReasons = [
 ];
 
 const roulettePrizes = [
-  { id: 1, text: "Massagem relaxante de 30 min com carinho 💆‍♀️", icon: "💆‍♀️", color: "from-pink-500 to-rose-600" },
-  { id: 2, text: "Café da manhã especial preparado pelo Rick ☕🥐", icon: "☕", color: "from-amber-500 to-orange-600" },
-  { id: 3, text: "Noite de cinema com pipoca e brigadeiro de colher 🎬🍿", icon: "🍿", color: "from-purple-500 to-indigo-600" },
-  { id: 4, text: "Um beijo de cinema de 2 minutos sem parar 💋", icon: "💋", color: "from-red-500 to-pink-600" },
-  { id: 5, text: "Declaração apaixonada de 1 minuto no ouvido 🎙️❤️", icon: "🎙️", color: "from-rose-500 to-red-600" },
-  { id: 6, text: "Passeio romântico surpresa no próximo fim de semana 🌅✨", icon: "🌅", color: "from-blue-500 to-teal-600" }
+  { id: 1, text: "Massagem relaxante de 30 min com carinho", icon: Heart },
+  { id: 2, text: "Café da manhã especial preparado pelo Rick", icon: Coffee },
+  { id: 3, text: "Noite de cinema com pipoca e brigadeiro de colher", icon: Film },
+  { id: 4, text: "Um beijo de cinema de 2 minutos sem parar", icon: Flame },
+  { id: 5, text: "Declaração apaixonada de 1 minuto no ouvido", icon: MessageCircleHeart },
+  { id: 6, text: "Passeio romântico surpresa no próximo fim de semana", icon: Compass }
 ];
 
 const sweetQuotes = [
@@ -70,7 +72,7 @@ const sweetQuotes = [
   "O seu abraço é o único lugar no mundo onde tudo fica em silêncio e em paz.",
   "Com você, descobri que o amor de verdade não aperta, liberta e acolhe.",
   "Meu plano favorito para o resto da vida: fazer você a mulher mais feliz do mundo.",
-  "3 meses de nós é só a introdução do livro lindo que vamos escrever juntos."
+  `${couple.monthsLabel} de nós é só a introdução do livro lindo que vamos escrever juntos.`
 ];
 
 export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps) {
@@ -84,6 +86,7 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
 
   // Quote State
   const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
+  const [drawnMotive, setDrawnMotive] = useState<{ index: number; text: string } | null>(null);
 
   // Tempo e Batimentos calculados em tempo real (desde 29 de Junho de 2026)
   const [timeStats, setTimeStats] = useState({
@@ -144,32 +147,27 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto my-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#1c080e]/90 via-[#0e0a14]/90 to-[#12080c]/90 border border-red-500/30 backdrop-blur-2xl shadow-[0_20px_50px_rgba(244,63,94,0.15)] relative overflow-hidden">
-      
-      {/* Decorative ambient highlights */}
-      <div className="absolute top-0 right-1/4 w-72 h-72 bg-red-600/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-purple-600/10 rounded-full blur-[100px] pointer-events-none" />
+    <div className="w-full max-w-7xl mx-auto my-10 p-5 sm:p-8 rounded-[20px] bg-[#FFFDF9] border border-[#DDD2C4] text-[#221A17] relative overflow-hidden">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-red-500/20 pb-6 mb-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 border-b border-[#DDD2C4] pb-6 mb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 text-rose-300 text-[11px] font-black uppercase tracking-widest border border-red-500/30">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            Especial para Você • Nosso Espaço
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7A2438]">
+            Especial para você · Nosso espaço
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black italic font-heading text-white mt-1">
-            Surpresas & Momentos do Casal 💖
+          <h2 className="text-3xl sm:text-4xl font-serif font-medium tracking-tight text-[#221A17] mt-2">
+            Surpresas e momentos do casal
           </h2>
         </div>
 
         {/* Navigation Pills */}
-        <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-black/40 border border-white/10">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1 p-1 rounded-[20px] sm:rounded-full bg-[#EFE7DA] border border-[#DDD2C4] w-full sm:w-auto">
           <button
             onClick={() => setActiveTab('reasons')}
-            className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+            className={`min-h-[44px] px-3 sm:px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'reasons'
-                ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-lg shadow-red-600/30'
-                : 'text-white/70 hover:text-white hover:bg-white/5'
+                ? 'bg-[#221A17] text-[#FFFDF9]'
+                : 'text-[#7A6A62] hover:text-[#221A17]'
             }`}
           >
             <Heart className="w-3.5 h-3.5" /> Motivos do Rick
@@ -177,35 +175,35 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
 
           <button
             onClick={() => setActiveTab('roulette')}
-            className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+            className={`min-h-[44px] px-3 sm:px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'roulette'
-                ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-lg shadow-red-600/30'
-                : 'text-white/70 hover:text-white hover:bg-white/5'
+                ? 'bg-[#221A17] text-[#FFFDF9]'
+                : 'text-[#7A6A62] hover:text-[#221A17]'
             }`}
           >
-            <Gift className="w-3.5 h-3.5" /> Roleta de Mimos
+            <Gift className="w-3.5 h-3.5" /> Roleta de mimos
           </button>
 
           <button
             onClick={() => setActiveTab('stats')}
-            className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+            className={`min-h-[44px] px-3 sm:px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'stats'
-                ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-lg shadow-red-600/30'
-                : 'text-white/70 hover:text-white hover:bg-white/5'
+                ? 'bg-[#221A17] text-[#FFFDF9]'
+                : 'text-[#7A6A62] hover:text-[#221A17]'
             }`}
           >
-            <Flame className="w-3.5 h-3.5" /> Nossos Batimentos
+            <Flame className="w-3.5 h-3.5" /> Nossos batimentos
           </button>
 
           <button
             onClick={() => setActiveTab('quotes')}
-            className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+            className={`min-h-[44px] px-3 sm:px-4 py-2 rounded-full text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'quotes'
-                ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-lg shadow-red-600/30'
-                : 'text-white/70 hover:text-white hover:bg-white/5'
+                ? 'bg-[#221A17] text-[#FFFDF9]'
+                : 'text-[#7A6A62] hover:text-[#221A17]'
             }`}
           >
-            <MessageCircleHeart className="w-3.5 h-3.5" /> Mensagem do Dia
+            <MessageCircleHeart className="w-3.5 h-3.5" /> Mensagem do dia
           </button>
         </div>
       </div>
@@ -217,9 +215,20 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
           animate={{ opacity: 1, y: 0 }}
           className="space-y-4"
         >
-          <div className="flex items-center justify-between text-xs text-rose-200/80 mb-2">
+          <div className="rounded-[18px] border border-[#DDD2C4] bg-[#EFE7DA] p-5 sm:p-6 text-center space-y-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7A2438]">Motivos pra te amar</p>
+            {drawnMotive ? (
+              <p className="text-lg sm:text-xl font-serif leading-relaxed text-[#221A17]">“{drawnMotive.text}”</p>
+            ) : (
+              <p className="text-sm text-[#7A6A62]">Aperta o botão e sorteia um motivo. Tem um monte guardado pra você.</p>
+            )}
+            <button type="button" onClick={() => setDrawnMotive(prev => drawLoveMotive(prev?.index ?? -1))} className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#7A2438] hover:bg-[#5E1B2C] text-[#FFFDF9] text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer">
+              {drawnMotive ? "Sortear outro motivo" : "Sortear um motivo"}
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#7A6A62] mb-2">
             <span>Toque em cada cartão para virar e ver o motivo do meu amor por ti:</span>
-            <span className="font-bold text-amber-400">6 Razões Especiais ✨</span>
+            <span className="font-semibold uppercase tracking-[0.14em] text-[11px] text-[#7A2438]">6 razões especiais</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -240,46 +249,46 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
                   >
                     {/* Front Face */}
                     <div 
-                      className="absolute inset-0 backface-hidden p-6 rounded-2xl bg-gradient-to-br from-white/10 via-black/40 to-red-950/40 border border-white/15 backdrop-blur-md flex flex-col justify-between hover:border-red-500/50 transition-colors shadow-lg"
+                      className="absolute inset-0 backface-hidden p-6 rounded-[18px] bg-[#FFFDF9] border border-[#DDD2C4] flex flex-col justify-between hover:border-[#7A2438] transition-colors"
                       style={{ backfaceVisibility: 'hidden' }}
                     >
                       <div className="flex items-center justify-between">
-                        <div className="w-10 h-10 rounded-xl bg-red-500/20 border border-red-500/30 flex items-center justify-center text-red-400 group-hover:scale-110 transition-transform">
-                          <IconComp className="w-5 h-5" />
+                        <div className="w-10 h-10 rounded-full bg-[#EFE7DA] border border-[#DDD2C4] flex items-center justify-center text-[#7A2438]">
+                          <IconComp className="w-5 h-5" strokeWidth={1.5} />
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full bg-red-500/20 text-rose-300 text-[10px] font-black uppercase tracking-wider border border-red-500/30">
+                        <span className="px-2.5 py-1 rounded-full bg-[#EFE7DA] text-[#7A2438] text-[10px] font-semibold uppercase tracking-[0.14em] border border-[#DDD2C4]">
                           {reason.badge}
                         </span>
                       </div>
 
                       <div>
-                        <h4 className="text-lg font-black font-heading italic text-white group-hover:text-red-300 transition-colors">
+                        <h4 className="text-lg font-serif font-medium text-[#221A17]">
                           {reason.title}
                         </h4>
-                        <p className="text-[11px] text-white/50 mt-1 flex items-center gap-1">
-                          <RotateCw className="w-3 h-3 text-red-400" /> Toque para ler o detalhe
+                        <p className="text-[11px] uppercase tracking-[0.14em] text-[#7A6A62] mt-2 flex items-center gap-1.5">
+                          <RotateCw className="w-3.5 h-3.5 text-[#7A2438]" strokeWidth={1.5} /> Toque para ler o detalhe
                         </p>
                       </div>
                     </div>
 
                     {/* Back Face */}
                     <div 
-                      className="absolute inset-0 backface-hidden p-6 rounded-2xl bg-gradient-to-br from-red-950 via-rose-950 to-black border-2 border-red-500/60 backdrop-blur-md flex flex-col justify-between text-white shadow-2xl"
+                      className="absolute inset-0 backface-hidden p-6 rounded-[18px] bg-[#EFE7DA] border border-[#DDD2C4] flex flex-col justify-between text-[#221A17]"
                       style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                     >
-                      <div className="flex items-center justify-between border-b border-red-500/30 pb-2">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-red-400">
+                      <div className="flex items-center justify-between border-b border-[#DDD2C4] pb-2">
+                        <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#7A2438]">
                           {reason.badge}
                         </span>
-                        <Heart className="w-4 h-4 fill-red-500 text-red-500 animate-pulse" />
+                        <Heart className="w-4 h-4 text-[#7A2438]" strokeWidth={1.5} />
                       </div>
 
-                      <p className="text-xs sm:text-sm text-rose-100 font-serif leading-relaxed italic">
+                      <p className="text-sm sm:text-base text-[#221A17] font-serif leading-relaxed">
                         "{reason.text}"
                       </p>
 
-                      <div className="text-[10px] text-amber-300 font-bold text-right">
-                        Com todo amor, Rick ❤️
+                      <div className="text-[11px] uppercase tracking-[0.14em] text-[#7A2438] font-semibold text-right">
+                        Com todo amor, Rick
                       </div>
                     </div>
                   </motion.div>
@@ -298,10 +307,10 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
           className="flex flex-col items-center justify-center text-center max-w-xl mx-auto py-4 space-y-6"
         >
           <div>
-            <h3 className="text-xl sm:text-2xl font-black font-heading italic text-white">
-              Roleta de Mimos da Vitória 🎁
+            <h3 className="text-2xl sm:text-3xl font-serif font-medium tracking-tight text-[#221A17]">
+              Roleta de mimos da Vitória
             </h3>
-            <p className="text-xs sm:text-sm text-rose-200/80 mt-1">
+            <p className="text-sm text-[#7A6A62] mt-1">
               Gire a roleta e ganhe um momento ou carinho especial válido para nós dois!
             </p>
           </div>
@@ -309,7 +318,7 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
           {/* Wheel Display */}
           <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
             {/* Pointer at top */}
-            <div className="absolute -top-3 z-30 w-6 h-6 text-amber-400 flex items-center justify-center drop-shadow-[0_0_10px_rgba(251,191,36,0.8)]">
+            <div className="absolute -top-3 z-30 w-6 h-6 text-[#7A2438] flex items-center justify-center text-sm">
               ▼
             </div>
 
@@ -317,7 +326,7 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
             <motion.div
               animate={{ rotate: rotationDegrees }}
               transition={{ duration: isSpinning ? 3.5 : 0, ease: "easeOut" }}
-              className="w-full h-full rounded-full border-4 border-amber-400/80 shadow-[0_0_40px_rgba(244,63,94,0.4)] relative overflow-hidden bg-gradient-to-tr from-red-900 via-rose-800 to-red-950 flex items-center justify-center"
+              className="w-full h-full rounded-full border border-[#DDD2C4] bg-[#EFE7DA] relative overflow-hidden flex items-center justify-center"
             >
               {roulettePrizes.map((prize, idx) => {
                 const angle = (360 / roulettePrizes.length) * idx;
@@ -327,16 +336,16 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
                     className="absolute w-full h-full flex items-start justify-center pt-3"
                     style={{ transform: `rotate(${angle}deg)` }}
                   >
-                    <span className="text-xl sm:text-2xl drop-shadow-md select-none">
-                      {prize.icon}
+                    <span className="text-[#7A2438] select-none">
+                      <prize.icon className="w-6 h-6" strokeWidth={1.5} />
                     </span>
                   </div>
                 );
               })}
 
               {/* Center Hub */}
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-300 to-amber-600 border-2 border-white shadow-xl flex items-center justify-center z-20">
-                <Heart className="w-7 h-7 fill-red-700 text-red-700" />
+              <div className="w-16 h-16 rounded-full bg-[#7A2438] border border-[#DDD2C4] flex items-center justify-center z-20">
+                <Heart className="w-7 h-7 text-[#FFFDF9]" strokeWidth={1.5} />
               </div>
             </motion.div>
           </div>
@@ -346,14 +355,14 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
             type="button"
             disabled={isSpinning}
             onClick={handleSpinRoulette}
-            className={`px-8 py-3.5 rounded-full font-black uppercase text-xs sm:text-sm tracking-widest transition-all shadow-xl flex items-center gap-2 cursor-pointer ${
+            className={`min-h-[48px] px-8 py-3.5 rounded-full font-semibold uppercase text-xs sm:text-sm tracking-[0.14em] transition-colors flex items-center gap-2 cursor-pointer ${
               isSpinning
-                ? 'bg-gray-700 text-gray-400 cursor-not-allowed'
-                : 'bg-gradient-to-r from-red-600 via-rose-600 to-red-700 hover:from-red-500 hover:to-rose-500 text-white shadow-red-600/40 hover:scale-105'
+                ? 'bg-[#EFE7DA] text-[#7A6A62] cursor-not-allowed'
+                : 'bg-[#7A2438] hover:bg-[#5E1B2C] text-[#FFFDF9]'
             }`}
           >
             <RotateCw className={`w-4 h-4 ${isSpinning ? 'animate-spin' : ''}`} />
-            {isSpinning ? 'Girando com Amor...' : 'Girar Roleta de Carinhos'}
+            {isSpinning ? 'Girando com amor...' : 'Girar roleta de carinhos'}
           </button>
 
           {/* Selected Prize Result Announcement */}
@@ -361,17 +370,17 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="p-5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-red-500/20 to-rose-500/20 border border-amber-400/40 text-white shadow-xl w-full"
+              className="p-5 sm:p-6 rounded-[18px] bg-[#EFE7DA] border border-[#DDD2C4] text-[#221A17] w-full"
             >
-              <span className="text-2xl mb-1 block">{selectedPrize.icon}</span>
-              <p className="text-xs uppercase font-bold text-amber-300 tracking-wider">
-                Mimo Sorteado para a Vitória:
+              <selectedPrize.icon className="w-7 h-7 mx-auto mb-2 text-[#7A2438]" strokeWidth={1.5} />
+              <p className="text-[11px] uppercase font-semibold text-[#7A2438] tracking-[0.18em]">
+                Mimo sorteado para a Vitória
               </p>
-              <p className="text-base sm:text-lg font-black font-heading italic mt-1 text-white">
+              <p className="text-lg sm:text-xl font-serif font-medium mt-2 text-[#221A17]">
                 {selectedPrize.text}
               </p>
-              <p className="text-[11px] text-rose-200 mt-2 font-medium">
-                Válido para ser cobrado do Rick a qualquer momento! ❤️
+              <p className="text-xs text-[#7A6A62] mt-2">
+                Válido para ser cobrado do Rick a qualquer momento!
               </p>
             </motion.div>
           )}
@@ -386,55 +395,55 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
           className="space-y-6"
         >
           <div className="text-center max-w-lg mx-auto">
-            <h3 className="text-xl sm:text-2xl font-black font-heading italic text-white">
-              Nossa Linha do Tempo em Números ⏳
+            <h3 className="text-2xl sm:text-3xl font-serif font-medium tracking-tight text-[#221A17]">
+              Nossa linha do tempo em números
             </h3>
-            <p className="text-xs sm:text-sm text-rose-200/80 mt-1">
+            <p className="text-sm text-[#7A6A62] mt-1">
               Cada batimento e cada segundo ao seu lado desde o dia 29:
             </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 text-center flex flex-col items-center justify-center">
-              <span className="text-3xl sm:text-4xl font-black font-heading text-red-400">
+            <div className="p-5 rounded-[18px] bg-[#FFFDF9] border border-[#DDD2C4] text-center flex flex-col items-center justify-center min-w-0">
+              <span className="text-3xl sm:text-4xl font-serif font-medium text-[#221A17] tabular-nums">
                 {timeStats.days}
               </span>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-white/60 tracking-wider mt-1">
-                Dias de Amor Puro
+              <span className="text-[10px] sm:text-[11px] uppercase font-semibold text-[#7A6A62] tracking-[0.14em] mt-1.5">
+                Dias de amor puro
               </span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 text-center flex flex-col items-center justify-center">
-              <span className="text-3xl sm:text-4xl font-black font-heading text-amber-400">
+            <div className="p-5 rounded-[18px] bg-[#FFFDF9] border border-[#DDD2C4] text-center flex flex-col items-center justify-center min-w-0">
+              <span className="text-3xl sm:text-4xl font-serif font-medium text-[#221A17] tabular-nums">
                 {timeStats.hours.toLocaleString()}
               </span>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-white/60 tracking-wider mt-1">
-                Horas Juntos
+              <span className="text-[10px] sm:text-[11px] uppercase font-semibold text-[#7A6A62] tracking-[0.14em] mt-1.5">
+                Horas juntos
               </span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 text-center flex flex-col items-center justify-center">
-              <span className="text-3xl sm:text-4xl font-black font-heading text-rose-400">
+            <div className="p-5 rounded-[18px] bg-[#FFFDF9] border border-[#DDD2C4] text-center flex flex-col items-center justify-center min-w-0">
+              <span className="text-3xl sm:text-4xl font-serif font-medium text-[#221A17] tabular-nums">
                 {timeStats.minutes.toLocaleString()}
               </span>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-white/60 tracking-wider mt-1">
-                Minutos Conectados
+              <span className="text-[10px] sm:text-[11px] uppercase font-semibold text-[#7A6A62] tracking-[0.14em] mt-1.5">
+                Minutos conectados
               </span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 text-center flex flex-col items-center justify-center">
-              <span className="text-2xl sm:text-3xl font-black font-heading text-pink-400 flex items-center gap-1">
-                <Heart className="w-5 h-5 fill-pink-500 animate-ping" />
+            <div className="p-5 rounded-[18px] bg-[#FFFDF9] border border-[#DDD2C4] text-center flex flex-col items-center justify-center min-w-0">
+              <span className="text-2xl sm:text-3xl font-serif font-medium text-[#7A2438] flex items-center gap-1.5 tabular-nums break-all">
+                <Heart className="w-5 h-5 shrink-0" strokeWidth={1.5} />
                 {timeStats.heartbeats.toLocaleString()}
               </span>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-white/60 tracking-wider mt-1">
-                Batimentos de Amor
+              <span className="text-[10px] sm:text-[11px] uppercase font-semibold text-[#7A6A62] tracking-[0.14em] mt-1.5">
+                Batimentos de amor
               </span>
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-red-950/60 to-black/60 border border-red-500/30 text-center">
-            <p className="text-xs sm:text-sm text-rose-100 italic font-serif">
+          <div className="p-5 sm:p-6 rounded-[18px] bg-[#EFE7DA] border border-[#DDD2C4] text-center">
+            <p className="text-base sm:text-lg text-[#221A17] font-serif leading-relaxed">
               "Distância nenhuma apaga o que nós construímos. Eu andaria quilômetros e quilômetros só pra ver esse seu sorriso de novo."
             </p>
           </div>
@@ -448,18 +457,18 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-col items-center justify-center text-center max-w-xl mx-auto py-6 space-y-6"
         >
-          <div className="w-12 h-12 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 shadow-lg">
-            <MessageCircleHeart className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-full bg-[#EFE7DA] border border-[#DDD2C4] flex items-center justify-center text-[#7A2438]">
+            <MessageCircleHeart className="w-6 h-6" strokeWidth={1.5} />
           </div>
 
-          <div className="p-6 rounded-3xl bg-white/5 border border-white/15 backdrop-blur-xl shadow-2xl w-full relative">
-            <p className="text-xs uppercase font-bold text-amber-400 tracking-widest mb-3">
+          <div className="p-6 sm:p-8 rounded-[20px] bg-[#FFFDF9] border border-[#DDD2C4] w-full relative">
+            <p className="text-[11px] uppercase font-semibold text-[#7A2438] tracking-[0.18em] mb-3">
               Declaração do Rick
             </p>
-            <p className="text-base sm:text-xl font-serif italic text-white leading-relaxed">
+            <p className="text-lg sm:text-2xl font-serif text-[#221A17] leading-relaxed">
               "{sweetQuotes[currentQuoteIndex]}"
             </p>
-            <p className="text-xs text-rose-300 mt-4 font-bold">
+            <p className="text-xs uppercase tracking-[0.14em] text-[#7A6A62] mt-4 font-semibold">
               — Sempre seu, Henrique (Rick)
             </p>
           </div>
@@ -467,10 +476,9 @@ export default function LoveSurprisesHub({ onOpenLetter }: LoveSurprisesHubProps
           <button
             type="button"
             onClick={handleNextQuote}
-            className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-black uppercase tracking-widest text-white transition-all flex items-center gap-2 hover:scale-105 cursor-pointer shadow-lg"
+            className="min-h-[48px] px-6 py-3 rounded-full bg-[#221A17] hover:bg-[#7A2438] text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFDF9] transition-colors flex items-center gap-2 cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            Sortear Nova Mensagem de Amor
+            Sortear nova mensagem de amor
           </button>
         </motion.div>
       )}
