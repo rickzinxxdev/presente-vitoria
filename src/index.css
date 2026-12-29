@@ -689,3 +689,13 @@ button{text-transform:none!important}
 .romantic-animation-frame__paused{position:absolute;inset:0;display:grid;place-items:center;background:rgba(34,26,23,.45);color:var(--paper);font-family:"Fraunces",Georgia,serif;font-size:20px}
 .romantic-animation-stage__meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px;color:#C9B8AC;font-size:13px;letter-spacing:.06em}
 .romantic-video-stage__back,.romantic-video-stage__sound,.romantic-video-stage__continue{letter-spacing:.01em;font-weight:600}
+
+/* Declaração em fotos — fotos do casal + legenda nova */
+.romantic-animation-frame__tag{top:14px;bottom:auto}
+.romantic-animation-frame__caption{position:absolute;left:0;right:0;bottom:0;padding:56px 22px 26px;background:linear-gradient(to top,rgba(20,12,10,.88) 0%,rgba(20,12,10,.55) 55%,transparent 100%);pointer-events:none}
+.romantic-animation-frame__caption p{margin:0 auto;max-width:640px;color:var(--paper);font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(17px,2.6vw,23px);line-height:1.45;text-align:center;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.romantic-animation-frame--loading{display:grid;place-items:center;aspect-ratio:16/9;color:#C9B8AC;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:19px}
+@media(max-width:600px){.romantic-animation-frame__caption{padding:44px 16px 22px}.romantic-animation-frame__caption p{font-size:17px}}
+.romantic-animation-frame__backdrop{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(28px) brightness(.55);transform:scale(1.15)}
+.romantic-animation-frame img{position:relative;z-index:1;object-fit:contain}
+.romantic-animation-frame__tag,.romantic-animation-frame__caption,.romantic-animation-frame__progress,.romantic-animation-frame__paused{z-index:2}
