@@ -22,10 +22,12 @@ export default function App() {
   return (
     <main className="relative overflow-hidden select-none selection:bg-[#EAD9D2] bg-[#F7F2EA] text-[#221A17]">
       
-      {/* Trilha Sonora do Casal (Luan Santana - Dia, Lugar e Hora): Pausa ao entrar na galeria e volta ao sair */}
-      <MusicPlayer 
-        url="https://youtu.be/Bag1gUxuU0g?si=lStPItZRe1EhCcpt" 
-        playing={isPlaying && stage !== 'gallery' && stage !== 'romanticVideo' && stage !== 'letter'}
+      {/* Trilha Sonora do Casal (Luan Santana - Dia, Lugar e Hora): pausa só
+          na galeria (player próprio) e na declaração (voz + música dela);
+          na carta animada toca, que é onde o botão de som aparece. */}
+      <MusicPlayer
+        url="https://youtu.be/Bag1gUxuU0g?si=lStPItZRe1EhCcpt"
+        playing={isPlaying && stage !== 'gallery' && stage !== 'romanticVideo'}
       />
 
       <AnimatePresence mode="wait">
@@ -78,7 +80,7 @@ export default function App() {
           >
             <RomanticVideoStage
               onBack={() => setStage('gallery')}
-              onProceed={() => setStage('letter')}
+              onProceed={() => { setStage('letter'); setIsPlaying(true); }}
             />
           </motion.div>
         )}
@@ -111,7 +113,7 @@ export default function App() {
           >
             <FinalStage 
               onGoToGallery={() => setStage('gallery')}
-              onGoToLetter={() => setStage('letter')}
+              onGoToLetter={() => { setStage('letter'); setIsPlaying(true); }}
             />
           </motion.div>
         )}

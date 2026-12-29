@@ -143,6 +143,16 @@ export default function MusicPlayer({ url, playing }: MusicPlayerProps) {
       if (playing) {
         if (typeof player.playVideo === 'function') {
           player.playVideo();
+          // Ao voltar de uma tela que pausou a trilha (galeria/declaração),
+          // o primeiro play pode cair no meio da transição e ser ignorado;
+          // tenta de novo enquanto o estado continuar "tocando".
+          [600, 1500].forEach((ms) => setTimeout(() => {
+            if (playingRef.current && playerRef.current &&
+                typeof playerRef.current.getPlayerState === 'function' &&
+                playerRef.current.getPlayerState() !== 1) {
+              try { playerRef.current.playVideo(); } catch (e) {}
+            }
+          }, ms));
         }
         if (keepAliveAudioRef.current) {
           keepAliveAudioRef.current.play().catch(() => {});
