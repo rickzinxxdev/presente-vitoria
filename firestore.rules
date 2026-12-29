@@ -10,5 +10,26 @@ service cloud.firestore {
     match /dates/{dateId} {
       allow read, write: if true;
     }
+    // Espaço do casal (CoupleHub): sem estas regras, cartas, diário,
+    // missões e pontos eram bloqueados com PERMISSION_DENIED.
+    // O app não tem login; a carta vai criptografada do navegador
+    // e só abre com a senha que quem enviou conta.
+    match /couple_letters/{letterId} {
+      allow read, create: if true;
+      allow update, delete: if false;
+    }
+    match /couple_activity/{activityId} {
+      allow read, create: if true;
+      allow update, delete: if false;
+    }
+    match /couple_missions/{missionId} {
+      allow read, write: if true;
+    }
+    match /couple/{docId} {
+      allow read, write: if true;
+    }
+    match /settings/{docId} {
+      allow read, write: if true;
+    }
   }
 }
